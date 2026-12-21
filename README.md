@@ -11,7 +11,7 @@
 | 平台 | 安装包 | 适用版本 |
 | --- | --- | --- |
 | Windows 10/11 x64 | `HermesRemote-Setup-2026.12.21.163.exe` | 安装后含主面板、后台服务、手机接入网关和防火墙规则 |
-| Android 8.0+ | `HermesRemote-0.79.apk` | 应用名「远控」，手机控制端 |
+| Android 8.0+ | `HermesRemote-0.79-android.apk` | 应用名「远控」，手机控制端 |
 
 ### Windows 安装说明
 
@@ -27,7 +27,7 @@
 
 ### Android 安装说明
 
-1. 下载 `HermesRemote-0.79.apk`，在手机上允许「安装未知应用」后安装。
+1. 下载 `HermesRemote-0.79-android.apk`，在手机上允许「安装未知应用」后安装。
 2. 应用名显示为「远控」。
 3. 使用方式：
    - **密码连接**：输入被控端设备码和 6 位密码直接连接；
