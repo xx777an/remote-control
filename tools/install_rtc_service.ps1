@@ -2,7 +2,7 @@ param(
     [ValidateSet('install','uninstall','status')]
     [string]$Action = 'status',
     [string]$ServiceName = 'HermesRtcSystemService',
-    [string]$AppRoot = 'C:\rtc-numeric\RemoteClientLanTrial',
+    [string]$AppRoot = '',
     [string]$QueueDir = 'C:\ProgramData\HermesRtc\syshost',
     [string]$DataDir = 'C:\ProgramData\HermesRtc\service',
     [string]$PackageDir = $PSScriptRoot,
@@ -17,6 +17,16 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $AppRoot) {
+    $rootHint = Join-Path $PackageDir 'app-root.txt'
+    if (Test-Path -LiteralPath $rootHint) {
+        $candidate = (Get-Content -LiteralPath $rootHint -Raw -Encoding UTF8).Trim()
+        if ($candidate -and (Test-Path -LiteralPath $candidate)) { $AppRoot = $candidate }
+    }
+    if (-not $AppRoot) { $AppRoot = Join-Path ($env:SystemDrive + '\') 'rtc-numeric\RemoteClientLanTrial' }
+
+}
 
 function Write-Utf8([string]$path, [string]$text) {
     $dir = Split-Path -Parent $path
@@ -68,6 +78,7 @@ function Wait-FileText([string]$path, [string]$pattern, [int]$seconds = 25) {
 function Do-Install {
     Assert-Admin
     if (-not (Test-Path $AppRoot)) { throw "AppRoot not found: $AppRoot" }
+    try { Write-Utf8 (Join-Path $PackageDir 'app-root.txt') $AppRoot } catch { }
     $serviceExe = Join-Path $AppRoot 'RtcSystemService.exe'
     $pkgExe = Join-Path $PackageDir 'RtcSystemService.exe'
     if (-not (Test-Path $pkgExe)) { $pkgExe = $serviceExe }

@@ -85,3 +85,7 @@ Thumbs.db
 # large test fixtures from spike runs
 spikes/006-webrtc/*.jsonl
 spikes/006-webrtc/*result*.json
+
+# installer build outputs
+dist/
+installer/windows/out/
