@@ -1,0 +1,441 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>video{display:block;max-width:100%;height:auto}button{margin:4px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><title>WebRTC 链路测试</title><h1>WebRTC 链路测试</h1><p>这是链路测试，不会读取桌面或控制电脑。</p><button id="send" disabled>发送测试消息</button><pre id="log"></pre><script src="/clipboard_fixture.js"></script><script src="/file_fixture.js"></script><script>
+'use strict';
+const out = document.querySelector('#log');
+const button = document.querySelector('#send');
+const log = text => { out.textContent += text + '\n'; };
+const [role, token, relayUser, relayPassword] = location.hash.slice(1).split(':');
+const turn = new URLSearchParams(location.search).get('localTurn');
+if (!['host', 'viewer'].includes(role) || !token) {
+  if (location.protocol === 'https:' && new URLSearchParams(location.search).get('join') === '1') {
+    const form = document.createElement('form');
+    const input = document.createElement('input');
+    input.placeholder = '粘贴临时测试码';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    const submit = document.createElement('button');
+    submit.textContent = '连接';
+    form.append(input, submit);
+    out.before(form);
+    form.onsubmit = event => {
+      event.preventDefault();
+      const code = input.value.trim();
+      if (!/^[a-f0-9]{48}:wanprobe:[a-f0-9]{48}$/.test(code)) { log('测试码格式不对，请完整复制。'); return; }
+      const requestedMode = new URLSearchParams(location.search).get('mode');
+      const mode = ['direct', 'relay-tcp', 'fallback'].includes(requestedMode) ? requestedMode : 'auto';
+      const demo = new URLSearchParams(location.search).get('demo') === 'native' ? '&demo=native' : '';
+      location.replace(location.pathname + '?mode=' + mode + demo + '#viewer:' + code);
+    };
+  } else log('这里只检查网页能否打开。连接测试需要完整的临时链接。');
+  throw new Error('缺少测试角色或授权');
+}
+let signalOpened = false;
+const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/signal?` + new URLSearchParams({role, token}));
+ws.onopen = () => { signalOpened = true; log('信令已连接'); };
+let pc, channel;
+const params = new URLSearchParams(location.search);
+const mode = params.get('mode');
+const fixture = params.get('fixture') === 'no-direct';
+const fallback = mode === 'fallback' && (turn || (relayUser && relayPassword));
+let retryTimer, paired = false, retried = false, opened = false;
+const requestedDemo = new URLSearchParams(location.search).get('demo');
+const wanNative = location.origin === 'https://hs.xjann.cn:18765' && requestedDemo === 'native';
+const demoMode = location.hostname === '127.0.0.1' || wanNative ? requestedDemo : null;
+const canvasDemo = demoMode === 'canvas';
+const shareDemo = demoMode === 'share';
+const nativeDemo = demoMode === 'native';
+let nativeCanvas, nativeButtons = [];
+const nativeCommands = new Set();
+if (nativeDemo) document.querySelector('p').textContent = '只采集和操作专用 Windows 测试窗口。看到蓝色画面后，点击「点击 Windows 测试按钮」，确认画面是否变绿。';
+let shareButton, sharedStream, shareReady = false, sharePending = false;
+let demoVideo, demoToggle, demoStream, demoTimer, demoGreen = false;
+if ((canvasDemo || shareDemo || nativeDemo) && role === 'viewer') {
+  demoVideo = document.createElement('video');
+  demoVideo.autoplay = demoVideo.muted = demoVideo.playsInline = true;
+  demoVideo.width = 320;
+  demoToggle = document.createElement('button');
+  demoToggle.id = 'demo-toggle';
+  demoToggle.textContent = '切换测试画面颜色';
+  demoToggle.disabled = true;
+  demoToggle.onclick = () => {
+    if (channel?.readyState === 'open') channel.send('demo:toggle-color');
+  };
+  out.before(demoVideo);
+  if (canvasDemo) out.before(demoToggle);
+  if (nativeDemo) for (const [id, text] of [['click', '点击 Windows 测试按钮'], ['text', '输入测试文字']]) {
+    if (wanNative && id !== 'click') continue;
+    const control = document.createElement('button');
+    control.id = 'native-' + id;
+    control.textContent = text;
+    control.disabled = true;
+    control.onclick = () => { if (channel?.readyState === 'open') channel.send('fixture:' + id); };
+    nativeButtons.push(control);
+    out.before(control);
+  }
+}
+if (shareDemo) document.querySelector('p').textContent = '仅本机测试。被控端手动选择要共享的窗口或标签页；不控制键鼠。';
+if (shareDemo && role === 'host') {
+  shareButton = document.createElement('button');
+  shareButton.id = 'share';
+  shareButton.textContent = '选择要共享的画面';
+  shareButton.disabled = true;
+  out.before(shareButton);
+  shareButton.onclick = async () => {
+    if (!shareReady || sharePending || !pc) return;
+    const current = pc;
+    sharePending = true;
+    shareButton.disabled = true;
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({video: { displaySurface: 'browser' }, audio: false, monitorTypeSurfaces: 'exclude'});
+      if (pc !== current || ws.readyState !== WebSocket.OPEN) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      sharedStream = stream;
+      const track = stream.getVideoTracks()[0];
+      if (!['browser', 'window'].includes(track.getSettings().displaySurface)) {
+        stream.getTracks().forEach(t => t.stop());
+        sharedStream = null;
+        log('本测试只允许共享窗口或标签页');
+        return;
+      }
+      track.addEventListener('ended', () => { if (pc === current) ws.close(); }, {once: true});
+      current.addTrack(track, stream);
+      attach(current.createDataChannel('probe'));
+      await publish(current, await current.createOffer());
+    } catch (err) {
+      log('共享未开始：' + err.name);
+      if (pc === current && sharedStream) ws.close();
+    } finally {
+      sharePending = false;
+      shareButton.disabled = !shareReady || !!sharedStream;
+    }
+  };
+}
+function startDemo(connection) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 320;
+  canvas.height = 180;
+  const ctx = canvas.getContext('2d');
+  let tick = 0;
+  const paint = () => {
+    ctx.fillStyle = demoGreen ? '#00e000' : '#0000e0';
+    ctx.fillRect(0, 0, 320, 180);
+    ctx.fillStyle = 'white';
+    ctx.fillRect(tick++ % 300, 5, 16, 5);
+  };
+  demoGreen = false;
+  paint();
+  demoStream = canvas.captureStream(12);
+  for (const track of demoStream.getVideoTracks()) connection.addTrack(track, demoStream);
+  demoTimer = setInterval(paint, 85);
+}
+let controlAllowed = false;
+let clipUI;
+if (canvasDemo && location.hostname === '127.0.0.1' && params.get('clipboardFixture') === '1' && typeof ClipboardFixture !== 'undefined') {
+  const box = document.createElement('section');
+  const label = document.createElement('p');
+  label.textContent = '纯文本剪贴板模拟：只收发当前输入框，不访问系统剪贴板。';
+  const toggle = document.createElement('button');
+  toggle.id = 'clip-enable';
+  const text = document.createElement('textarea');
+  text.id = 'clip-text';
+  const send = document.createElement('button');
+  send.id = 'clip-send';
+  send.textContent = '发送测试文字';
+  const received = document.createElement('pre');
+  received.id = 'clip-received';
+  received.dataset.count = '0';
+  const allowed = () => controlAllowed && ws.readyState === WebSocket.OPEN && channel?.readyState === 'open';
+  const clip = new ClipboardFixture(packet => { if (allowed()) channel.send(packet); }, data => {
+    received.textContent = data;
+    received.dataset.count = String(Number(received.dataset.count) + 1);
+  });
+  const render = () => {
+    toggle.disabled = !allowed();
+    toggle.textContent = clip.local ? '关闭剪贴板测试' : '启用剪贴板测试';
+    send.disabled = !allowed() || !clip.local || !clip.remote;
+    if (send.disabled) received.textContent = '';
+  };
+  toggle.onclick = () => { if (allowed()) { clip.enable(!clip.local); render(); } };
+  send.onclick = () => { if (!send.disabled && channel.bufferedAmount <= 65536) clip.copy(text.value); };
+  clipUI = {render, receive: packet => { if (allowed()) { clip.receive(packet); render(); } },
+    reset: () => { clip.reset(); text.value = ''; received.dataset.count = '0'; render(); }};
+  box.append(label, toggle, text, send, received);
+  out.before(box);
+  render();
+}
+let fileUI;
+if (canvasDemo && location.hostname === '127.0.0.1' && params.get('fileFixture') === '1' && typeof FileTransferFixture !== 'undefined') {
+  const box = document.createElement('section');
+  const label = document.createElement('p');
+  label.textContent = '文件传输模拟：只在浏览器内存里合成数据，不读写磁盘。';
+  const toggle = document.createElement('button');
+  toggle.id = 'file-enable';
+  const start = document.createElement('button');
+  start.id = 'file-send';
+  start.textContent = '发送 1 MiB 合成文件';
+  const stop = document.createElement('button');
+  stop.id = 'file-cancel';
+  stop.textContent = '取消传输';
+  const status = document.createElement('pre');
+  status.id = 'file-status';
+  status.dataset.state = 'idle';
+  const allowed = () => controlAllowed && ws.readyState === WebSocket.OPEN && channel?.readyState === 'open';
+  const held = new Set();
+  const hex = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  const transfer = new FileTransferFixture(frame => { if (allowed()) channel.send(frame); }, event => {
+    if (event.type === 'progress') {
+      status.dataset.state = 'progress';
+      status.dataset.received = String(event.received ?? event.sent ?? 0);
+      status.textContent = `进度 ${status.dataset.received}/${event.total}`;
+    } else if (event.type === 'accepted') {
+      status.dataset.state = 'accepted';
+    } else if (event.type === 'complete') {
+      held.add(event.name);
+      status.dataset.state = 'complete';
+      status.dataset.name = event.name;
+      status.textContent = '接收完成 ' + event.name;
+      hex(event.bytes).then(digest => { status.dataset.sha256 = digest; });
+    } else if (event.type === 'cancelled') {
+      status.dataset.state = 'cancelled';
+      status.textContent = '已取消';
+    } else if (event.type === 'rejected') {
+      status.dataset.state = 'rejected';
+      status.dataset.reason = event.reason;
+      status.textContent = '被拒绝：' + event.reason;
+    } else if (event.type === 'corrupt') {
+      status.dataset.state = 'corrupt';
+      status.textContent = '校验失败';
+    } else if (event.type === 'sent') {
+      status.dataset.state = 'sent';
+    } else if (event.type === 'delivered') {
+      status.dataset.state = 'delivered';
+    }
+  }, {exists: name => held.has(name), chunk: 16384});
+  const synthetic = size => {
+    const bytes = new Uint8Array(size);
+    for (let i = 0; i < size; i += 1) bytes[i] = (i * 31 + 7) & 0xff;
+    return bytes;
+  };
+  const render = () => {
+    toggle.disabled = !allowed();
+    toggle.textContent = transfer.local ? '关闭文件传输' : '启用文件传输';
+    start.disabled = !allowed() || !transfer.local || !transfer.remote;
+    stop.disabled = !(allowed() && (transfer.pending || transfer.outbound || transfer.inbound));
+  };
+  toggle.onclick = () => { if (allowed()) { transfer.enable(!transfer.local); render(); } };
+  start.onclick = async () => {
+    if (start.disabled) return;
+    const bytes = synthetic(1048576);
+    status.dataset.state = 'offering';
+    status.dataset.expected = await hex(bytes);
+    status.dataset.sha256 = '';
+    await transfer.offer('fixture-1mib.bin', bytes);
+    render();
+  };
+  stop.onclick = () => {
+    const id = (transfer.pending || transfer.outbound || transfer.inbound || {}).id;
+    if (id) transfer.cancel(id);
+    render();
+  };
+  window.fileApi = {
+    enable: () => {
+      if (toggle.disabled || !allowed()) return false;
+      toggle.click();
+      render();
+      return Boolean(transfer.local);
+    },
+    send: async (name, size) => {
+      const bytes = synthetic(size);
+      status.dataset.expected = await hex(bytes);
+      status.dataset.sha256 = '';
+      status.dataset.state = 'offering';
+      const id = await transfer.offer(name, bytes);
+      render();
+      return id;
+    },
+    cancel: () => { stop.disabled = false; stop.click(); return status.dataset.state; },
+    state: () => ({...status.dataset, local: Boolean(transfer.local), remote: Boolean(transfer.remote)}),
+  };
+  fileUI = {render, receive: packet => { if (allowed()) { transfer.receive(packet); render(); } },
+    reset: () => { transfer.reset(); render(); }};
+  box.append(label, toggle, start, stop, status);
+  out.before(box);
+  render();
+}
+function attach(dc) {
+  channel = dc;
+  dc.onopen = () => { if (channel !== dc) return; opened = true; clearTimeout(retryTimer); log('数据通道已打开'); button.disabled = false;    if (demoToggle) demoToggle.disabled = !controlAllowed; nativeButtons.forEach(b => b.disabled = !controlAllowed); clipUI?.render(); fileUI?.render(); };
+  dc.onclose = () => { if (channel !== dc) return; button.disabled = true; if (demoToggle) demoToggle.disabled = true; nativeButtons.forEach(b => b.disabled = true); clipUI?.reset(); };
+  dc.binaryType = 'arraybuffer';
+  dc.onmessage = e => {
+    if (channel !== dc || !pc) return;
+    if (typeof e.data === 'string' && e.data.startsWith('clipboard:')) { clipUI?.receive(e.data); return; }
+    if (fileUI && (typeof e.data !== 'string' || e.data.startsWith('file:'))) { fileUI.receive(e.data); return; }
+    if (e.data === 'fixture:input' && role === 'host' && params.get('inputToken') && controlAllowed) {
+      fetch('/fixture-input', {method: 'POST', headers: {'X-Hermes-Fixture': params.get('inputToken'), 'Content-Type': 'application/json'}, body: '{}'})
+        .then(response => response.json())
+        .then(result => {
+          log('固定输入结果：' + (result.error ? result.error : `${result.text} at ${JSON.stringify(result.click)}`));
+          if (channel?.readyState === 'open') channel.send('fixture:input-result:' + (result.error ? 'ERROR' : 'OK'));
+        })
+        .catch(error => log('固定输入失败：' + error));
+      return;
+    }
+    if (canvasDemo && role === 'host' && e.data === 'demo:toggle-color') {
+      if (controlAllowed && ws.readyState === WebSocket.OPEN) demoGreen = !demoGreen;
+    } else if (nativeDemo && role === 'host' && (e.data === 'fixture:click' || (!wanNative && e.data === 'fixture:text'))) {
+      if (controlAllowed && ws.readyState === WebSocket.OPEN) nativeCommands.add(e.data);
+    }
+    else log('收到：' + e.data);
+  };
+}
+function reset() {
+  clearTimeout(retryTimer);
+  if (pc) pc.close();
+  pc = null;
+  channel = null;
+  clipUI?.reset();
+  fileUI?.reset();
+  nativeCanvas = null;
+  nativeCommands.clear();
+  nativeButtons.forEach(b => b.disabled = true);
+  clearInterval(demoTimer);
+  demoStream?.getTracks().forEach(track => track.stop());
+  demoStream = null;
+  sharedStream?.getTracks().forEach(track => track.stop());
+  sharedStream = null;
+  shareReady = false;
+  if (shareButton) shareButton.disabled = true;
+  if (demoVideo) demoVideo.srcObject = null;
+  if (demoToggle) demoToggle.disabled = true;
+  button.disabled = true;
+}
+async function stats(connection) {
+  const report = await connection.getStats();
+  if (pc !== connection) return;
+  for (const row of report.values()) {
+    if (row.type !== 'transport' || !row.selectedCandidatePairId) continue;
+    const pair = report.get(row.selectedCandidatePairId);
+    if (!pair) continue;
+    const a = report.get(pair.localCandidateId)?.candidateType;
+    const b = report.get(pair.remoteCandidateId)?.candidateType;
+    log(`ICE: ${a} → ${b}`);
+  }
+}
+async function publish(connection, desc) {
+  await connection.setLocalDescription(desc);
+  if (connection.iceGatheringState !== 'complete') await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { connection.removeEventListener('icegatheringstatechange', done); reject(new Error('收集 ICE 超时')); }, 8000);
+    function done() {
+      if (connection.iceGatheringState !== 'complete') return;
+      clearTimeout(timer);
+      connection.removeEventListener('icegatheringstatechange', done);
+      resolve();
+    }
+    connection.addEventListener('icegatheringstatechange', done);
+    done();
+  });
+  if (pc !== connection || ws.readyState !== WebSocket.OPEN) return;
+  const {type, sdp} = connection.localDescription;
+  const tag = retried ? {retry: true} : {};
+  if (fixture) {
+    // Test only: both peers withhold non-relay candidates while ICE policy stays all.
+    const lines = sdp.split('\r\n');
+    const kept = lines.filter(line => !line.startsWith('a=candidate:') || /\btyp relay\b/.test(line));
+    log('测试夹具：仅发布中继候选（' + kept.filter(line => line.startsWith('a=candidate:')).length + '）');
+    ws.send(JSON.stringify({type, sdp: kept.join('\r\n'), ...tag}));
+  } else ws.send(JSON.stringify({type, sdp, ...tag}));
+}
+async function retryViaTcp(current) {
+  if (!fallback || retried || !paired || pc !== current || opened || channel?.readyState === 'open' || ws.readyState !== WebSocket.OPEN) return;
+  retried = true;
+  log('直连未成功，自动改用 TCP TURN');
+  await startPeer();
+}
+async function startPeer() {
+      reset();
+      const rtc = turn ? {iceTransportPolicy: fixture ? 'all' : 'relay', iceServers: [{urls: `turn:127.0.0.1:${fixture ? 18767 : 18766}?transport=tcp`, username: 'probe', credential: turn}]} : {iceServers: []};
+      if (relayUser && relayPassword) {
+        rtc.iceServers.push({urls: `stun:${location.hostname}:18766`});
+        const tcp = `turn:${location.hostname}:18766?transport=tcp`;
+        if (mode === 'relay-tcp') rtc.iceServers = [{urls: tcp, username: relayUser, credential: relayPassword}];
+        else if (mode !== 'direct') rtc.iceServers.push({urls: [`turn:${location.hostname}:18766?transport=udp`, tcp], username: relayUser, credential: relayPassword});
+        rtc.iceTransportPolicy = ['relay', 'relay-tcp'].includes(mode) ? 'relay' : 'all';
+      }
+      if (fallback) rtc.iceServers = retried
+        ? [{urls: `turn:${location.hostname}:18766?transport=tcp`, username: turn ? 'probe' : relayUser, credential: turn || relayPassword}]
+        : turn ? [] : [{urls: `stun:${location.hostname}:18766`}];
+      if (fallback) rtc.iceTransportPolicy = retried ? 'relay' : 'all';
+      const current = pc = new RTCPeerConnection(rtc);
+      if (fixture || wanNative) {
+        current.onicecandidateerror = event => log(`ICE 服务器错误：${event.errorCode} (${event.url?.startsWith('turn:') ? 'TURN' : 'STUN'})`);
+      }
+      if (wanNative) current.onicegatheringstatechange = () => {
+        if (pc !== current || current.iceGatheringState !== 'complete') return;
+        const types = (current.localDescription?.sdp || '').split(String.fromCharCode(10)).filter(l => l.startsWith('a=candidate:')).map(l => l.split(' ')[7]);
+        log('本端 ICE 候选：' + ([...new Set(types)].join(', ') || '无'));
+      };
+      current.onconnectionstatechange = () => {
+        if (pc !== current) return;
+        log(current.connectionState);
+        if (current.connectionState === 'connected') stats(current).catch(e => log(e.message));
+        if (role === 'host' && current.connectionState === 'failed') retryViaTcp(current).catch(e => log('错误：' + e.name));
+      };
+      current.ondatachannel = e => { if (pc === current) attach(e.channel); };
+      if (canvasDemo && role === 'host') startDemo(current);
+      if (nativeDemo && role === 'host') {
+        nativeCanvas = document.createElement('canvas');
+        nativeCanvas.width = 320;
+        nativeCanvas.height = 180;
+        demoStream = nativeCanvas.captureStream();
+        current.addTrack(demoStream.getVideoTracks()[0], demoStream);
+      }
+      if (demoVideo) current.ontrack = e => {
+        if (pc === current) demoVideo.srcObject = e.streams[0] ?? new MediaStream([e.track]);
+      };
+      if (shareButton) {
+        shareReady = true;
+        shareButton.disabled = sharePending;
+      } else if (role === 'host') {
+        attach(current.createDataChannel('probe'));
+        try { await publish(current, await current.createOffer()); }
+        catch (err) {
+          if (!fallback || retried || pc !== current) throw err;
+          await retryViaTcp(current);
+        }
+        if (fallback && !retried && pc === current) {
+          retryTimer = setTimeout(() => retryViaTcp(current).catch(e => log('错误：' + e.name)), 10000);
+        }
+      }
+}
+ws.onmessage = async e => {
+  try {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'waiting') log('等待另一端');
+    if (msg.type === 'peer-left') { paired = false; controlAllowed = false; reset(); log('另一端已退出'); }
+    if (msg.type === 'ready') {
+      paired = true;
+      // Older unscoped fixtures do not advertise a control field.
+      controlAllowed = !Object.hasOwn(msg, 'control') || msg.control === true;
+      retried = false;
+      opened = false;
+      await startPeer();
+    }
+    if (msg.type === 'offer' && pc && role === 'viewer') {
+      if (msg.retry === true && fallback && !retried) {
+        retried = true;
+        log('直连未成功，自动改用 TCP TURN');
+        await startPeer();
+      } else if ((msg.retry === true) !== retried) return;
+      const current = pc;
+      await current.setRemoteDescription(msg);
+      if (pc === current) await publish(current, await current.createAnswer());
+    }
+    if (msg.type === 'answer' && pc && role === 'host' && (msg.retry === true) === retried) await pc.setRemoteDescription(msg);
+  } catch (err) { log('错误：' + err.message); }
+};
+button.onclick = () => { if (channel?.readyState === 'open') channel.send('来自 ' + role + ' 的测试消息'); };
+ws.onclose = event => { controlAllowed = false; reset(); log(signalOpened ? `信令已断开（${event.code}）` : '信令握手未成功'); };
+</script></html>

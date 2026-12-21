@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-18 13:24:34",
+ "auth": true,
+ "quota_mb": 0.001,
+ "tcp": {
+  "idle_codes": 0,
+  "pairs_active": 0,
+  "auth_fail": 3
+ },
+ "udp": {
+  "hosts": 1,
+  "controllers": 1,
+  "dropped": 0,
+  "auth_fail": 3,
+  "quota_dropped": 0,
+  "bytes_by_code": {
+   "123456789": 1040
+  }
+ }
+}

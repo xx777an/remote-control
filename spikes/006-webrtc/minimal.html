@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><video muted autoplay></video><canvas width=320 height=180></canvas><script>
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));async function run(){
+ const units=await(await fetch('units')).json(), sample=await(await fetch('sample')).arrayBuffer();
+ const a=new RTCPeerConnection({iceServers:[],encodedInsertableStreams:true}), b=new RTCPeerConnection({iceServers:[]});const v=document.querySelector('video');b.ontrack=e=>{v.srcObject=new MediaStream([e.track]);v.play()};
+ const c=document.querySelector('canvas'),g=c.getContext('2d'),track=c.captureStream(15).getVideoTracks()[0];let tick=0,idx=0;const timer=setInterval(()=>{g.fillStyle=`hsl(${tick++%360} 100% 50%)`;g.fillRect(0,0,320,180)},65);
+ try{const tr=a.addTransceiver(track,{direction:'sendonly'}), codecs=RTCRtpSender.getCapabilities('video').codecs.filter(x=>x.mimeType==='video/H264'&&x.sdpFmtpLine.includes('packetization-mode=1')).sort((x,y)=>Number(y.sdpFmtpLine.includes('6400'))-Number(x.sdpFmtpLine.includes('6400')));if(!codecs.length)throw Error('no H264 codec');tr.setCodecPreferences(codecs);
+ const io=tr.sender.createEncodedStreams();io.readable.pipeThrough(new TransformStream({transform(frame,out){if(idx>=units.length||(!idx&&frame.type!=='key'))return;const u=units[idx++];frame.data=sample.slice(+u.pos,+u.pos+(+u.size));out.enqueue(frame)}})).pipeTo(io.writable).catch(()=>{});
+ async function desc(p,d){await p.setLocalDescription(d);for(let i=0;i<90&&p.iceGatheringState!=='complete';i++)await sleep(50);return p.localDescription}
+ await b.setRemoteDescription(await desc(a,await a.createOffer()));await a.setRemoteDescription(await desc(b,await b.createAnswer()));let report={};for(let i=0;i<160;i++){await sleep(100);const stats=await b.getStats();for(const s of stats.values())if(s.type==='inbound-rtp'){report={sent:idx,received:s.framesReceived,decoded:s.framesDecoded,width:s.frameWidth,height:s.frameHeight,lost:s.packetsLost,codec:stats.get(s.codecId)?.mimeType,decoder:s.decoderImplementation};}if(report.decoded===units.length)break;}return {...report,ok:report.decoded===units.length&&report.width===1920&&report.height===1080&&report.codec==='video/H264'};
+ }finally{clearInterval(timer);a.close();b.close();track.stop()}}
+run().catch(e=>({error:String(e)})).then(r=>fetch('result',{method:'POST',body:JSON.stringify(r)}));</script>

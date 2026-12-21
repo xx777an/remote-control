@@ -1,0 +1,7676 @@
+{
+  "tx": {
+    "rows": [
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861569464.388,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "framesEncoded": 0,
+          "framesSent": 0,
+          "headerBytesSent": 0,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 0,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 1.039,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "totalEncodeTime": 0,
+          "totalPacketSendDelay": 0
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861570466.95,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 73534,
+          "packetsSent": 64,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 22,
+          "framesPerSecond": 67,
+          "framesSent": 22,
+          "headerBytesSent": 1792,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 437,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 2.042,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 715833,
+          "totalEncodeTime": 0.106,
+          "totalPacketSendDelay": 11.024564
+        },
+        "state": "connected",
+        "incoming": 29,
+        "sent": 22,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861571468.919,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 547633,
+          "packetsSent": 496,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 81,
+          "framesPerSecond": 59,
+          "framesSent": 81,
+          "headerBytesSent": 13640,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 1384,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 3.044,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 930000,
+          "totalEncodeTime": 0.292,
+          "totalPacketSendDelay": 330.635713
+        },
+        "state": "connected",
+        "incoming": 88,
+        "sent": 81,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861572470.981,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 1311774,
+          "packetsSent": 1222,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 140,
+          "framesPerSecond": 59,
+          "framesSent": 140,
+          "headerBytesSent": 31128,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 2328,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 4.046,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1005000,
+          "totalEncodeTime": 0.532,
+          "totalPacketSendDelay": 1168.351751
+        },
+        "state": "connected",
+        "incoming": 147,
+        "sent": 140,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861573473.109,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 2157306,
+          "packetsSent": 2019,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 199,
+          "framesPerSecond": 59,
+          "framesSent": 199,
+          "headerBytesSent": 50320,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 3272,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 5.048,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1081000,
+          "totalEncodeTime": 0.817,
+          "totalPacketSendDelay": 2122.5913259999998
+        },
+        "state": "connected",
+        "incoming": 206,
+        "sent": 199,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861574474.796,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 3258309,
+          "packetsSent": 3059,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 258,
+          "framesPerSecond": 59,
+          "framesSent": 258,
+          "headerBytesSent": 75376,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 4216,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 6.049,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1169000,
+          "totalEncodeTime": 1.129,
+          "totalPacketSendDelay": 3429.638144
+        },
+        "state": "connected",
+        "incoming": 265,
+        "sent": 258,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861575476.379,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 4575798,
+          "packetsSent": 4265,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 317,
+          "framesPerSecond": 59,
+          "framesSent": 317,
+          "headerBytesSent": 104384,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 5160,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 7.051,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1263000,
+          "totalEncodeTime": 1.475,
+          "totalPacketSendDelay": 4881.033468
+        },
+        "state": "connected",
+        "incoming": 324,
+        "sent": 317,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861576481.898,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 6014246,
+          "packetsSent": 5587,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 376,
+          "framesPerSecond": 59,
+          "framesSent": 376,
+          "headerBytesSent": 136192,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 6104,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 8.056,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1365000,
+          "totalEncodeTime": 1.788,
+          "totalPacketSendDelay": 6616.0435879999995
+        },
+        "state": "connected",
+        "incoming": 384,
+        "sent": 376,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861577483.988,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 7484376,
+          "packetsSent": 6937,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 435,
+          "framesPerSecond": 58,
+          "framesSent": 435,
+          "headerBytesSent": 168672,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 7048,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 9.059,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1476000,
+          "totalEncodeTime": 2.14,
+          "totalPacketSendDelay": 8365.096151
+        },
+        "state": "connected",
+        "incoming": 443,
+        "sent": 435,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861578485.49,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 8910144,
+          "packetsSent": 8241,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 494,
+          "framesPerSecond": 58,
+          "framesSent": 494,
+          "headerBytesSent": 200032,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 7992,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 10.06,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1594000,
+          "totalEncodeTime": 2.486,
+          "totalPacketSendDelay": 10121.872284
+        },
+        "state": "connected",
+        "incoming": 502,
+        "sent": 494,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861579487.102,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 10393947,
+          "packetsSent": 9605,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 553,
+          "framesPerSecond": 59,
+          "framesSent": 553,
+          "headerBytesSent": 232848,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 8936,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 11.062,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1722000,
+          "totalEncodeTime": 2.835,
+          "totalPacketSendDelay": 11904.318295
+        },
+        "state": "connected",
+        "incoming": 561,
+        "sent": 553,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861580488.096,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 11882272,
+          "packetsSent": 10968,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 612,
+          "framesPerSecond": 59,
+          "framesSent": 612,
+          "headerBytesSent": 265640,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 9880,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 12.063,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 1860000,
+          "totalEncodeTime": 3.134,
+          "totalPacketSendDelay": 13741.68674
+        },
+        "state": "connected",
+        "incoming": 620,
+        "sent": 612,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861581489.271,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 13369497,
+          "packetsSent": 12335,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 671,
+          "framesPerSecond": 59,
+          "framesSent": 671,
+          "headerBytesSent": 298528,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 10824,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 13.064,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2009000,
+          "totalEncodeTime": 3.431,
+          "totalPacketSendDelay": 15528.764787
+        },
+        "state": "connected",
+        "incoming": 679,
+        "sent": 671,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861582490.223,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 14853267,
+          "packetsSent": 13689,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 729,
+          "framesPerSecond": 58,
+          "framesSent": 729,
+          "headerBytesSent": 331104,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 11752,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 14.065,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2175000,
+          "totalEncodeTime": 3.689,
+          "totalPacketSendDelay": 17356.113131
+        },
+        "state": "connected",
+        "incoming": 738,
+        "sent": 729,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861583491.629,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 16275624,
+          "packetsSent": 14996,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 788,
+          "framesPerSecond": 59,
+          "framesSent": 788,
+          "headerBytesSent": 362552,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 12696,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 15.066,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2349000,
+          "totalEncodeTime": 3.955,
+          "totalPacketSendDelay": 19077.177684
+        },
+        "state": "connected",
+        "incoming": 797,
+        "sent": 788,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861584494.524,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 17750310,
+          "packetsSent": 16346,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 846,
+          "framesPerSecond": 58,
+          "framesSent": 846,
+          "headerBytesSent": 395032,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 13624,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 16.069,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2531000,
+          "totalEncodeTime": 4.237,
+          "totalPacketSendDelay": 20892.925167999998
+        },
+        "state": "connected",
+        "incoming": 855,
+        "sent": 846,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861585495.612,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 19232962,
+          "packetsSent": 17708,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 905,
+          "framesPerSecond": 59,
+          "framesSent": 905,
+          "headerBytesSent": 427800,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 14568,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 17.07,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2733000,
+          "totalEncodeTime": 4.543,
+          "totalPacketSendDelay": 22682.475522
+        },
+        "state": "connected",
+        "incoming": 915,
+        "sent": 905,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861586497.121,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 20711052,
+          "packetsSent": 19058,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 964,
+          "framesPerSecond": 59,
+          "framesSent": 964,
+          "headerBytesSent": 460280,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 15512,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 18.072,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 2952000,
+          "totalEncodeTime": 4.889,
+          "totalPacketSendDelay": 24497.024469
+        },
+        "state": "connected",
+        "incoming": 974,
+        "sent": 964,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861587498.926,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 22139092,
+          "packetsSent": 20370,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1023,
+          "framesPerSecond": 59,
+          "framesSent": 1023,
+          "headerBytesSent": 491848,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 16456,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 19.074,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 3188000,
+          "totalEncodeTime": 5.227,
+          "totalPacketSendDelay": 26212.814199
+        },
+        "state": "connected",
+        "incoming": 1032,
+        "sent": 1023,
+        "peak": 10,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861588501.434,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 23621736,
+          "packetsSent": 21727,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1081,
+          "framesPerSecond": 57,
+          "framesSent": 1081,
+          "headerBytesSent": 524496,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 17384,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 20.076,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 3443000,
+          "totalEncodeTime": 5.562,
+          "totalPacketSendDelay": 28044.079856
+        },
+        "state": "connected",
+        "incoming": 1092,
+        "sent": 1081,
+        "peak": 11,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861589503.902,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 25110100,
+          "packetsSent": 23095,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1140,
+          "framesPerSecond": 58,
+          "framesSent": 1140,
+          "headerBytesSent": 557408,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 18328,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 21.078,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 3719000,
+          "totalEncodeTime": 5.87,
+          "totalPacketSendDelay": 29840.781046
+        },
+        "state": "connected",
+        "incoming": 1151,
+        "sent": 1140,
+        "peak": 11,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861590504.811,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 26585921,
+          "packetsSent": 24445,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1198,
+          "framesPerSecond": 58,
+          "framesSent": 1198,
+          "headerBytesSent": 589888,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 19256,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 22.079,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 4016000,
+          "totalEncodeTime": 6.146,
+          "totalPacketSendDelay": 31658.335297999998
+        },
+        "state": "connected",
+        "incoming": 1210,
+        "sent": 1198,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861591508.672,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 28013960,
+          "packetsSent": 25757,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1257,
+          "framesPerSecond": 59,
+          "framesSent": 1257,
+          "headerBytesSent": 621440,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 20200,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 23.083,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 4338000,
+          "totalEncodeTime": 6.421,
+          "totalPacketSendDelay": 33380.895866
+        },
+        "state": "connected",
+        "incoming": 1269,
+        "sent": 1257,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861592509.963,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 29488625,
+          "packetsSent": 27107,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1317,
+          "framesPerSecond": 60,
+          "framesSent": 1317,
+          "headerBytesSent": 653920,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 21160,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 24.084,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 4685000,
+          "totalEncodeTime": 6.717,
+          "totalPacketSendDelay": 35197.326655
+        },
+        "state": "connected",
+        "incoming": 1328,
+        "sent": 1317,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861593512.184,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 30979259,
+          "packetsSent": 28477,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1376,
+          "framesPerSecond": 60,
+          "framesSent": 1376,
+          "headerBytesSent": 686880,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 22104,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 25.087,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 5060000,
+          "totalEncodeTime": 6.986,
+          "totalPacketSendDelay": 36991.249908
+        },
+        "state": "connected",
+        "incoming": 1387,
+        "sent": 1376,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861594515.925,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 32469890,
+          "packetsSent": 29845,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1435,
+          "framesPerSecond": 60,
+          "framesSent": 1435,
+          "headerBytesSent": 719792,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 23048,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 26.09,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 5464000,
+          "totalEncodeTime": 7.279,
+          "totalPacketSendDelay": 38833.423351
+        },
+        "state": "connected",
+        "incoming": 1446,
+        "sent": 1435,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861595518.462,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 34037884,
+          "packetsSent": 31285,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1462,
+          "framesPerSecond": 27,
+          "framesSent": 1462,
+          "headerBytesSent": 754432,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 23480,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 27.093,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 5902000,
+          "totalEncodeTime": 7.443,
+          "totalPacketSendDelay": 40671.991579
+        },
+        "state": "connected",
+        "incoming": 1473,
+        "sent": 1462,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "OT01V430464840",
+          "timestamp": 1795861596524.214,
+          "type": "outbound-rtp",
+          "codecId": "COT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "bytesSent": 35106501,
+          "packetsSent": 32260,
+          "active": true,
+          "encodingIndex": 0,
+          "firCount": 0,
+          "frameHeight": 96,
+          "frameWidth": 160,
+          "framesEncoded": 1462,
+          "framesSent": 1462,
+          "headerBytesSent": 777896,
+          "hugeFramesSent": 0,
+          "keyFramesEncoded": 1,
+          "mediaSourceId": "SV1",
+          "mid": "0",
+          "nackCount": 0,
+          "packetsSentWithEct1": 0,
+          "pliCount": 0,
+          "qpSum": 23480,
+          "qualityLimitationDurations": {
+            "bandwidth": 0,
+            "cpu": 0,
+            "none": 28.099,
+            "other": 0
+          },
+          "qualityLimitationReason": "none",
+          "qualityLimitationResolutionChanges": 0,
+          "remoteId": "RIV430464840",
+          "retransmittedBytesSent": 0,
+          "retransmittedPacketsSent": 0,
+          "targetBitrate": 12506000,
+          "totalEncodeTime": 7.443,
+          "totalPacketSendDelay": 41889.363659999995
+        },
+        "state": "connected",
+        "incoming": 1473,
+        "sent": 1462,
+        "peak": 12,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      }
+    ],
+    "marks": [],
+    "err": ""
+  },
+  "rx": {
+    "rows": [
+      {
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861568560.488,
+          "type": "inbound-rtp",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0,
+          "packetsLost": 0,
+          "packetsReceived": 44,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 50214,
+          "firCount": 0,
+          "framesAssembledFromMultiplePackets": 0,
+          "framesDecoded": 0,
+          "framesDropped": 0,
+          "framesReceived": 0,
+          "freezeCount": 0,
+          "headerBytesReceived": 1232,
+          "jitterBufferDelay": 0,
+          "jitterBufferEmittedCount": 0,
+          "jitterBufferMinimumDelay": 0,
+          "jitterBufferTargetDelay": 0,
+          "keyFramesDecoded": 0,
+          "lastPacketReceivedTimestamp": 1795861568539.344,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 0,
+          "totalDecodeTime": 0,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 0,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 0,
+          "totalSquaredInterFrameDelay": 0,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 0,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861569560.876,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.013,
+          "packetsLost": 0,
+          "packetsReceived": 451,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 496147,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 18,
+          "framesDecoded": 18,
+          "framesDropped": 0,
+          "framesPerSecond": 26,
+          "framesReceived": 19,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234100974,-693,-561,-552,-550,-1,-693,-693,86229017,86229565,86229566,86229577,86229565,0,1",
+          "headerBytesReceived": 12544,
+          "jitterBufferDelay": 1.389989,
+          "jitterBufferEmittedCount": 18,
+          "jitterBufferMinimumDelay": 2.691365,
+          "jitterBufferTargetDelay": 2.691365,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861569529.29,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 468,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 1.0965559999999999,
+          "totalDecodeTime": 0.053512,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 0.676,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 1.4444219999999999,
+          "totalSquaredInterFrameDelay": 0.031022000000000004,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 17,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861570562.053,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 1155,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 1241975,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 56,
+          "framesDecoded": 56,
+          "framesDropped": 0,
+          "framesPerSecond": 38,
+          "framesReceived": 64,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234192864,86229892,86229903,86229905,86229906,86231124,86229892,86229892,86231126,86231126,86231252,86231254,86231280,0,1",
+          "headerBytesReceived": 29504,
+          "jitterBufferDelay": 5.7373579999999995,
+          "jitterBufferEmittedCount": 56,
+          "jitterBufferMinimumDelay": 9.153417,
+          "jitterBufferTargetDelay": 9.153417,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861570553.105,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 1456,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 1.960747,
+          "totalDecodeTime": 0.139513,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 1.677,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 5.878538,
+          "totalSquaredInterFrameDelay": 0.06251699999999996,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 52,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861571563.508,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 1953,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 2079954,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 112,
+          "framesDecoded": 112,
+          "framesDropped": 0,
+          "framesPerSecond": 56,
+          "framesReceived": 120,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234266304,86230709,86230718,86230721,86230722,86231940,86230709,86230709,86231899,86231941,86232111,86232113,86232131,0,1",
+          "headerBytesReceived": 48736,
+          "jitterBufferDelay": 15.680159,
+          "jitterBufferEmittedCount": 112,
+          "jitterBufferMinimumDelay": 18.867151,
+          "jitterBufferTargetDelay": 18.867151,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861571530.71,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 2912,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 2.895924,
+          "totalDecodeTime": 0.25441199999999997,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 2.661,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 15.937370999999999,
+          "totalSquaredInterFrameDelay": 0.0828670000000001,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 102,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861572563.885,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 2969,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 3160449,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 166,
+          "framesDecoded": 166,
+          "framesDropped": 0,
+          "framesPerSecond": 54,
+          "framesReceived": 186,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234302844,86231115,86231126,86231130,86231130,86232627,86231115,86231115,86232593,86232628,86232688,86232690,86232706,0,1",
+          "headerBytesReceived": 73200,
+          "jitterBufferDelay": 25.660718,
+          "jitterBufferEmittedCount": 166,
+          "jitterBufferMinimumDelay": 26.71109,
+          "jitterBufferTargetDelay": 26.71109,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861572545.2542,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 4316,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 3.705119,
+          "totalDecodeTime": 0.356049,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 3.675,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 26.020598,
+          "totalSquaredInterFrameDelay": 0.12619700000000023,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 149,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861573564.909,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 4166,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 4463322,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 226,
+          "framesDecoded": 226,
+          "framesDropped": 0,
+          "framesPerSecond": 60,
+          "framesReceived": 238,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234376374,86231932,86231943,86231947,86231947,86233037,86231932,86231932,86233039,86233040,86233423,86233424,86233436,0,1",
+          "headerBytesReceived": 102008,
+          "jitterBufferDelay": 43.671364,
+          "jitterBufferEmittedCount": 226,
+          "jitterBufferMinimumDelay": 34.880786,
+          "jitterBufferTargetDelay": 34.880786,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861573556.3901,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 5876,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 4.793495,
+          "totalDecodeTime": 0.450615,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 4.675,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 44.126923999999995,
+          "totalSquaredInterFrameDelay": 0.1442230000000005,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 205,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861574565.724,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 5470,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 5886811,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 282,
+          "framesDecoded": 282,
+          "framesDropped": 0,
+          "framesPerSecond": 56,
+          "framesReceived": 295,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234522894,86233561,86233571,86233577,86233577,86234898,86233561,86233561,86234859,86234898,86235079,86235080,86235090,0,1",
+          "headerBytesReceived": 133368,
+          "jitterBufferDelay": 53.525873999999995,
+          "jitterBufferEmittedCount": 282,
+          "jitterBufferMinimumDelay": 42.534420999999995,
+          "jitterBufferTargetDelay": 42.534420999999995,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861574565.1091,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 7332,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 5.7324209999999995,
+          "totalDecodeTime": 0.553342,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 5.661,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 54.085418,
+          "totalSquaredInterFrameDelay": 0.16449100000000072,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 256,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861575567.284,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 6774,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 7306867,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 341,
+          "framesDecoded": 341,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 351,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234541254,86233764,86233774,86233780,86233780,86235099,86233764,86233764,86235064,86235100,86235282,86235283,86235295,0,1",
+          "headerBytesReceived": 164744,
+          "jitterBufferDelay": 65.671069,
+          "jitterBufferEmittedCount": 341,
+          "jitterBufferMinimumDelay": 50.515947999999995,
+          "jitterBufferTargetDelay": 50.515947999999995,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861575541.367,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 8866,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 6.702214,
+          "totalDecodeTime": 0.6443169999999999,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 6.676,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 66.322847,
+          "totalSquaredInterFrameDelay": 0.18332000000000095,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 312,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861576568.051,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 8131,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 8789532,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 398,
+          "framesDecoded": 398,
+          "framesDropped": 0,
+          "framesPerSecond": 57,
+          "framesReceived": 411,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234669684,86235191,86235202,86235208,86235208,86236641,86235191,86235191,86236644,86236645,86236735,86236737,86236752,0,1",
+          "headerBytesReceived": 197392,
+          "jitterBufferDelay": 75.394252,
+          "jitterBufferEmittedCount": 398,
+          "jitterBufferMinimumDelay": 58.302417,
+          "jitterBufferTargetDelay": 58.302417,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861576548.873,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 10348,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 7.624267,
+          "totalDecodeTime": 0.747455,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 7.676,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 76.150378,
+          "totalSquaredInterFrameDelay": 0.20329800000000117,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 365,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861577568.876,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 9494,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 10273322,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 457,
+          "framesDecoded": 457,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 470,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234761394,86236209,86236219,86236225,86236226,86237565,86236209,86236209,86237527,86237567,86237751,86237753,86237774,0,1",
+          "headerBytesReceived": 230184,
+          "jitterBufferDelay": 88.328552,
+          "jitterBufferEmittedCount": 457,
+          "jitterBufferMinimumDelay": 66.34613399999999,
+          "jitterBufferTargetDelay": 66.34613399999999,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861577558.685,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 11882,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 8.62341,
+          "totalDecodeTime": 0.838455,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 8.675,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 89.17692,
+          "totalSquaredInterFrameDelay": 0.22130700000000145,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 421,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861578569.223,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 10831,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 11733207,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 516,
+          "framesDecoded": 516,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 528,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234871194,86237430,86237441,86237447,86237448,86238780,86237430,86237430,86238782,86238782,86238985,86238986,86239003,0,1",
+          "headerBytesReceived": 262352,
+          "jitterBufferDelay": 99.197051,
+          "jitterBufferEmittedCount": 516,
+          "jitterBufferMinimumDelay": 74.223811,
+          "jitterBufferTargetDelay": 74.223811,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861578568.57,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 13416,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 9.634748,
+          "totalDecodeTime": 0.948206,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 9.675,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 100.15634,
+          "totalSquaredInterFrameDelay": 0.23952500000000176,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 476,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861579570.349,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 12171,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 13191967,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 575,
+          "framesDecoded": 575,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 587,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3234908004,86237839,86237848,86237855,86237856,86239185,86237839,86237839,86239186,86239188,86239391,86239393,86239410,0,1",
+          "headerBytesReceived": 294592,
+          "jitterBufferDelay": 112.155867,
+          "jitterBufferEmittedCount": 575,
+          "jitterBufferMinimumDelay": 81.923313,
+          "jitterBufferTargetDelay": 81.923313,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861579539.919,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 14950,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 10.555303,
+          "totalDecodeTime": 1.0408389999999998,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 10.676,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 113.208912,
+          "totalSquaredInterFrameDelay": 0.2576840000000014,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 533,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861580571.753,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 13523,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 14672350,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 634,
+          "framesDecoded": 634,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 646,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235072884,86239671,86239681,86239687,86239687,86241001,86239671,86239671,86241004,86241005,86241219,86241221,86241238,0,1",
+          "headerBytesReceived": 327120,
+          "jitterBufferDelay": 122.994968,
+          "jitterBufferEmittedCount": 635,
+          "jitterBufferMinimumDelay": 89.616862,
+          "jitterBufferTargetDelay": 89.616862,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861580550.529,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 16484,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 11.488821,
+          "totalDecodeTime": 1.15482,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 11.675,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 123.943112,
+          "totalSquaredInterFrameDelay": 0.2756770000000003,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 590,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861581572.485,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 14888,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 16158414,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 694,
+          "framesDecoded": 694,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 705,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235164594,86240689,86240699,86240704,86240704,86242048,86240689,86240689,86242012,86242051,86242236,86242238,86242250,0,1",
+          "headerBytesReceived": 359960,
+          "jitterBufferDelay": 135.352737,
+          "jitterBufferEmittedCount": 694,
+          "jitterBufferMinimumDelay": 97.046059,
+          "jitterBufferTargetDelay": 97.046059,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861581558.878,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 18044,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 12.531271,
+          "totalDecodeTime": 1.249209,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 12.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 136.61682399999998,
+          "totalSquaredInterFrameDelay": 0.29409499999999916,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 646,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861582573.048,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 16206,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 17597838,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 752,
+          "framesDecoded": 752,
+          "framesDropped": 0,
+          "framesPerSecond": 58,
+          "framesReceived": 763,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235201314,86241098,86241110,86241114,86241114,86242454,86241098,86241098,86242417,86242455,86242642,86242643,86242659,0,1",
+          "headerBytesReceived": 391672,
+          "jitterBufferDelay": 145.486913,
+          "jitterBufferEmittedCount": 752,
+          "jitterBufferMinimumDelay": 104.226226,
+          "jitterBufferTargetDelay": 104.226226,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861582572.406,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 19552,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 13.503302,
+          "totalDecodeTime": 1.3562049999999999,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 13.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 146.859237,
+          "totalSquaredInterFrameDelay": 0.31359699999999807,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 697,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861583573.824,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 17546,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 19056592,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 811,
+          "framesDecoded": 811,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 821,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235329654,86242524,86242533,86242539,86242540,86243870,86242524,86242524,86243871,86243872,86244065,86244066,86244078,0,1",
+          "headerBytesReceived": 423896,
+          "jitterBufferDelay": 157.61639,
+          "jitterBufferEmittedCount": 811,
+          "jitterBufferMinimumDelay": 111.400475,
+          "jitterBufferTargetDelay": 111.400475,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861583571.892,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 21086,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 14.471480999999999,
+          "totalDecodeTime": 1.448605,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 14.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 159.082335,
+          "totalSquaredInterFrameDelay": 0.3316989999999969,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 752,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861584574.686,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 18892,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 20530135,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 869,
+          "framesDecoded": 869,
+          "framesDropped": 0,
+          "framesPerSecond": 58,
+          "framesReceived": 880,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235403184,86243340,86243351,86243355,86243356,86244843,86243340,86243340,86244845,86244845,86244876,86244877,86244895,0,1",
+          "headerBytesReceived": 456280,
+          "jitterBufferDelay": 167.344459,
+          "jitterBufferEmittedCount": 869,
+          "jitterBufferMinimumDelay": 118.34725399999999,
+          "jitterBufferTargetDelay": 118.34725399999999,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861584556.229,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 22594,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 15.444716,
+          "totalDecodeTime": 1.5570519999999999,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 15.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 168.920039,
+          "totalSquaredInterFrameDelay": 0.35196299999999586,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 804,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861585575.173,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 20261,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 22020747,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 929,
+          "framesDecoded": 929,
+          "framesDropped": 0,
+          "framesPerSecond": 60,
+          "framesReceived": 939,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235439814,86243748,86243759,86243763,86243764,86245087,86243748,86243748,86245088,86245089,86245282,86245283,86245299,0,1",
+          "headerBytesReceived": 489216,
+          "jitterBufferDelay": 179.28575899999998,
+          "jitterBufferEmittedCount": 929,
+          "jitterBufferMinimumDelay": 125.413349,
+          "jitterBufferTargetDelay": 125.413349,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861585560.4622,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 24154,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 16.370395,
+          "totalDecodeTime": 1.6507649999999998,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 16.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 180.956478,
+          "totalSquaredInterFrameDelay": 0.3695209999999946,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 860,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861586575.61,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 21609,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 23493158,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 987,
+          "framesDecoded": 987,
+          "framesDropped": 0,
+          "framesPerSecond": 58,
+          "framesReceived": 998,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235586334,86245377,86245387,86245393,86245393,86246863,86245377,86245377,86246865,86246865,86246908,86246909,86246919,0,1",
+          "headerBytesReceived": 521648,
+          "jitterBufferDelay": 188.444257,
+          "jitterBufferEmittedCount": 987,
+          "jitterBufferMinimumDelay": 132.172305,
+          "jitterBufferTargetDelay": 132.172305,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861586574.954,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 25662,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 17.345491,
+          "totalDecodeTime": 1.758913,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 17.676,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 190.22440999999998,
+          "totalSquaredInterFrameDelay": 0.38819599999999344,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 916,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861587576.485,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 22931,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 24932570,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1047,
+          "framesDecoded": 1047,
+          "framesDropped": 0,
+          "framesPerSecond": 60,
+          "framesReceived": 1056,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235641414,86245988,86245999,86246004,86246005,86247350,86245988,86245988,86247313,86247352,86247516,86247518,86247530,0,1",
+          "headerBytesReceived": 553456,
+          "jitterBufferDelay": 199.74624899999998,
+          "jitterBufferEmittedCount": 1047,
+          "jitterBufferMinimumDelay": 139.11380699999998,
+          "jitterBufferTargetDelay": 139.11380699999998,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861587545.003,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 27222,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 18.356298,
+          "totalDecodeTime": 1.852175,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 18.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 201.620985,
+          "totalSquaredInterFrameDelay": 0.4063879999999922,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 973,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861588576.976,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 24282,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 26409525,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1105,
+          "framesDecoded": 1105,
+          "framesDropped": 0,
+          "framesPerSecond": 58,
+          "framesReceived": 1115,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235733214,86247008,86247018,86247024,86247025,86248358,86247008,86247008,86248321,86248360,86248532,86248534,86248544,0,1",
+          "headerBytesReceived": 585960,
+          "jitterBufferDelay": 208.57843699999998,
+          "jitterBufferEmittedCount": 1105,
+          "jitterBufferMinimumDelay": 145.782063,
+          "jitterBufferTargetDelay": 145.782063,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861588559.714,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 28730,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 19.251345999999998,
+          "totalDecodeTime": 1.95813,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 19.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 210.560305,
+          "totalSquaredInterFrameDelay": 0.4274879999999911,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1026,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861589577.875,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 25647,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 27894474,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1164,
+          "framesDecoded": 1164,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 1174,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235806384,86247821,86247829,86247835,86247835,86249171,86247821,86247821,86249139,86249175,86249344,86249346,86249358,0,1",
+          "headerBytesReceived": 618800,
+          "jitterBufferDelay": 219.416812,
+          "jitterBufferEmittedCount": 1164,
+          "jitterBufferMinimumDelay": 152.569065,
+          "jitterBufferTargetDelay": 152.569065,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861589567.839,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 30264,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 20.184768,
+          "totalDecodeTime": 2.046472,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 20.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 221.488291,
+          "totalSquaredInterFrameDelay": 0.44560799999998996,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1081,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861590578.347,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 26944,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 29311116,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1222,
+          "framesDecoded": 1222,
+          "framesDropped": 0,
+          "framesPerSecond": 58,
+          "framesReceived": 1230,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3235952994,86249451,86249461,86249465,86249465,86250953,86249451,86249451,86250958,86250959,86250977,86250979,86250981,0,1",
+          "headerBytesReceived": 650008,
+          "jitterBufferDelay": 227.98054199999999,
+          "jitterBufferEmittedCount": 1222,
+          "jitterBufferMinimumDelay": 159.15624699999998,
+          "jitterBufferTargetDelay": 159.15624699999998,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861590542.8171,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 31772,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 21.117839,
+          "totalDecodeTime": 2.1540939999999997,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 21.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 230.160888,
+          "totalSquaredInterFrameDelay": 0.46870399999998896,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1133,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861591580.592,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 28314,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 30801750,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1281,
+          "framesDecoded": 1281,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 1290,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3236044704,86250469,86250478,86250483,86250483,86251794,86250469,86250469,86251796,86251797,86251985,86251987,86251998,0,1",
+          "headerBytesReceived": 682968,
+          "jitterBufferDelay": 238.580783,
+          "jitterBufferEmittedCount": 1281,
+          "jitterBufferMinimumDelay": 165.784686,
+          "jitterBufferTargetDelay": 165.784686,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861591548.349,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 33306,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 22.007685,
+          "totalDecodeTime": 2.24418,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 22.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 240.852261,
+          "totalSquaredInterFrameDelay": 0.4869239999999878,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1189,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861592582.038,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 29678,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 32288947,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1340,
+          "framesDecoded": 1340,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 1349,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3236136234,86251486,86251495,86251500,86251500,86253008,86251486,86251486,86253010,86253010,86253013,86253015,86253009,0,1",
+          "headerBytesReceived": 715784,
+          "jitterBufferDelay": 246.931842,
+          "jitterBufferEmittedCount": 1340,
+          "jitterBufferMinimumDelay": 172.321328,
+          "jitterBufferTargetDelay": 172.321328,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861592556.997,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 34840,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 22.940445,
+          "totalDecodeTime": 2.351924,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 23.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 249.312477,
+          "totalSquaredInterFrameDelay": 0.5077269999999872,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1243,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861593582.815,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.017,
+          "packetsLost": 0,
+          "packetsReceived": 31119,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 33856956,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1400,
+          "framesDecoded": 1400,
+          "framesDropped": 0,
+          "framesPerSecond": 60,
+          "framesReceived": 1412,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3236191134,86252096,86252107,86252112,86252113,86253454,86252096,86252096,86253415,86253455,86253594,86253596,86253618,0,1",
+          "headerBytesReceived": 750448,
+          "jitterBufferDelay": 257.638391,
+          "jitterBufferEmittedCount": 1400,
+          "jitterBufferMinimumDelay": 178.90076299999998,
+          "jitterBufferTargetDelay": 178.90076299999998,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861593570.262,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 36400,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 23.851184,
+          "totalDecodeTime": 2.44455,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 24.69,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 260.11302,
+          "totalSquaredInterFrameDelay": 0.5253039999999887,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1298,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      },
+      {
+        "r": {
+          "id": "IT01V430464840",
+          "timestamp": 1795861594584.277,
+          "type": "inbound-rtp",
+          "codecId": "CIT01_118_level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f",
+          "kind": "video",
+          "mediaType": "video",
+          "ssrc": 430464840,
+          "transportId": "T01",
+          "jitter": 0.016,
+          "packetsLost": 0,
+          "packetsReceived": 32260,
+          "packetsReceivedWithCe": 0,
+          "packetsReceivedWithEct1": 0,
+          "bytesReceived": 35106501,
+          "firCount": 0,
+          "frameHeight": 1080,
+          "frameWidth": 1920,
+          "framesAssembledFromMultiplePackets": 1459,
+          "framesDecoded": 1459,
+          "framesDropped": 0,
+          "framesPerSecond": 59,
+          "framesReceived": 1462,
+          "freezeCount": 0,
+          "googTimingFrameInfo": "3236319474,86253522,86253535,86253539,86253539,86254919,86253522,86253522,86254921,86254921,86255016,86255018,86255027,0,1",
+          "headerBytesReceived": 777896,
+          "jitterBufferDelay": 269.93131999999997,
+          "jitterBufferEmittedCount": 1459,
+          "jitterBufferMinimumDelay": 185.2824,
+          "jitterBufferTargetDelay": 185.2824,
+          "keyFramesDecoded": 1,
+          "lastPacketReceivedTimestamp": 1795861594333.487,
+          "mid": "0",
+          "nackCount": 0,
+          "pauseCount": 0,
+          "pliCount": 0,
+          "qpSum": 37934,
+          "remoteId": "ROV430464840",
+          "totalAssemblyTime": 24.762380999999998,
+          "totalDecodeTime": 2.560105,
+          "totalFreezesDuration": 0,
+          "totalInterFrameDelay": 25.691,
+          "totalPausesDuration": 0,
+          "totalProcessingDelay": 272.522679,
+          "totalSquaredInterFrameDelay": 0.5434489999999896,
+          "trackIdentifier": "04e618bd-6d45-4732-b90e-727da131c162"
+        },
+        "state": "connected",
+        "incoming": 0,
+        "sent": 0,
+        "peak": 0,
+        "pcount": 1356,
+        "err": "",
+        "candidates": [
+          "host",
+          "host",
+          "udp"
+        ]
+      }
+    ],
+    "marks": [
+      [
+        6267.1,
+        1115.6000000000004
+      ],
+      [
+        6317.2,
+        1150.7000000000007
+      ],
+      [
+        6350.4,
+        1165.8999999999996
+      ],
+      [
+        6400.5,
+        1183.3000000000002
+      ],
+      [
+        6417.1,
+        1198.8000000000002
+      ],
+      [
+        6467.1,
+        1214
+      ],
+      [
+        6483.8,
+        1231.3000000000002
+      ],
+      [
+        6500.5,
+        1230
+      ],
+      [
+        6550.5,
+        1246.8999999999996
+      ],
+      [
+        6600.4,
+        1263.1999999999998
+      ],
+      [
+        6617.1,
+        1262.6000000000004
+      ],
+      [
+        6667.1,
+        1280.1000000000004
+      ],
+      [
+        6683.8,
+        1278.3000000000002
+      ],
+      [
+        6733.8,
+        1293.4000000000005
+      ],
+      [
+        6783.7,
+        1311.4000000000005
+      ],
+      [
+        6833.8,
+        1326.3000000000002
+      ],
+      [
+        6850.5,
+        1326.8999999999996
+      ],
+      [
+        6867.1,
+        1327.6000000000004
+      ],
+      [
+        6883.8,
+        1327.3000000000002
+      ],
+      [
+        6933.8,
+        1344.3000000000002
+      ],
+      [
+        6983.7,
+        1358.1999999999998
+      ],
+      [
+        7033.8,
+        1359.6000000000004
+      ],
+      [
+        7050.4,
+        1375.8999999999996
+      ],
+      [
+        7067.1,
+        1373.5
+      ],
+      [
+        7083.8,
+        1375.3000000000002
+      ],
+      [
+        7100.4,
+        1373.8999999999996
+      ],
+      [
+        7117.1,
+        1374.6000000000004
+      ],
+      [
+        7133.8,
+        1373.3000000000002
+      ],
+      [
+        7150.4,
+        1371.8999999999996
+      ],
+      [
+        7167.1,
+        1372.6000000000004
+      ],
+      [
+        7183.8,
+        1372.1999999999998
+      ],
+      [
+        7233.7,
+        1388.1999999999998
+      ],
+      [
+        7250.4,
+        1388
+      ],
+      [
+        7267.1,
+        1388.6000000000004
+      ],
+      [
+        7283.8,
+        1387.1999999999998
+      ],
+      [
+        7300.4,
+        1386
+      ],
+      [
+        7350.5,
+        1385.4000000000005
+      ],
+      [
+        7367.1,
+        1384.7000000000007
+      ],
+      [
+        7383.7,
+        1385.1999999999998
+      ],
+      [
+        7433.8,
+        1384.3000000000002
+      ],
+      [
+        7483.7,
+        1384.5
+      ],
+      [
+        7500.4,
+        1398.8999999999996
+      ],
+      [
+        7517,
+        1399.6000000000004
+      ],
+      [
+        7533.7,
+        1399.1999999999998
+      ],
+      [
+        7550.4,
+        1397.8999999999996
+      ],
+      [
+        7567.1,
+        1398.7000000000007
+      ],
+      [
+        7583.7,
+        1380.1999999999998
+      ],
+      [
+        7633.8,
+        1380.1999999999998
+      ],
+      [
+        7667.1,
+        1395.6000000000004
+      ],
+      [
+        7683.7,
+        1396.1999999999998
+      ],
+      [
+        7700.4,
+        1394.8999999999996
+      ],
+      [
+        7733.8,
+        1395.7000000000007
+      ],
+      [
+        7750.4,
+        1393.8999999999996
+      ],
+      [
+        7767.1,
+        1394.7000000000007
+      ],
+      [
+        7800.3,
+        1411.8999999999996
+      ],
+      [
+        7833.7,
+        1410.1999999999998
+      ],
+      [
+        7867.1,
+        1410.8999999999996
+      ],
+      [
+        7883.7,
+        1393.5
+      ],
+      [
+        7900.4,
+        1408.8999999999996
+      ],
+      [
+        7917.1,
+        1409.5
+      ],
+      [
+        7933.7,
+        1408.1999999999998
+      ],
+      [
+        7950.4,
+        1409
+      ],
+      [
+        7983.7,
+        1407.6000000000004
+      ],
+      [
+        8000.4,
+        1407.8999999999996
+      ],
+      [
+        8017,
+        1407.6000000000004
+      ],
+      [
+        8050.4,
+        1406.8000000000002
+      ],
+      [
+        8067,
+        1406.6000000000004
+      ],
+      [
+        8083.7,
+        1408.1999999999998
+      ],
+      [
+        8133.7,
+        1405.5
+      ],
+      [
+        8150.4,
+        1421.8999999999996
+      ],
+      [
+        8167,
+        1420.5
+      ],
+      [
+        8183.8,
+        1421.1999999999998
+      ],
+      [
+        8233.7,
+        1436.2000000000007
+      ],
+      [
+        8400.3,
+        1552
+      ],
+      [
+        8417.1,
+        1552.6000000000004
+      ],
+      [
+        8467.1,
+        1568.5
+      ],
+      [
+        8517.1,
+        1585.6000000000004
+      ],
+      [
+        8533.7,
+        1583.2000000000007
+      ],
+      [
+        8550.3,
+        1583.8999999999996
+      ],
+      [
+        8567,
+        1584.6000000000004
+      ],
+      [
+        8583.7,
+        1583.300000000001
+      ],
+      [
+        8600.3,
+        1567.7999999999993
+      ],
+      [
+        8617,
+        1566.5
+      ],
+      [
+        8633.7,
+        1567.2000000000007
+      ],
+      [
+        8650.3,
+        1566.8999999999996
+      ],
+      [
+        8683.7,
+        1563.2000000000007
+      ],
+      [
+        8700.3,
+        1564
+      ],
+      [
+        8717,
+        1563.6000000000004
+      ],
+      [
+        8733.7,
+        1563.2000000000007
+      ],
+      [
+        8750.4,
+        1563
+      ],
+      [
+        8767.1,
+        1563.6000000000004
+      ],
+      [
+        8783.7,
+        1561.300000000001
+      ],
+      [
+        8800.3,
+        1543.8999999999996
+      ],
+      [
+        8817,
+        1544.6000000000004
+      ],
+      [
+        8850.4,
+        1526.8999999999996
+      ],
+      [
+        8867,
+        1525.5
+      ],
+      [
+        8883.7,
+        1508.5
+      ],
+      [
+        8900.4,
+        1509.7999999999993
+      ],
+      [
+        8917.1,
+        1508.6000000000004
+      ],
+      [
+        8933.7,
+        1508.2000000000007
+      ],
+      [
+        8950.3,
+        1506.7999999999993
+      ],
+      [
+        8967,
+        1506.6000000000004
+      ],
+      [
+        8983.7,
+        1508.2000000000007
+      ],
+      [
+        9017,
+        1505.5
+      ],
+      [
+        9033.7,
+        1504.2000000000007
+      ],
+      [
+        9050.3,
+        1504.7999999999993
+      ],
+      [
+        9067,
+        1504.6000000000004
+      ],
+      [
+        9100.4,
+        1486.7999999999993
+      ],
+      [
+        9117,
+        1487.5
+      ],
+      [
+        9133.6,
+        1486.2000000000007
+      ],
+      [
+        9167.1,
+        1502.5
+      ],
+      [
+        9183.7,
+        1502.300000000001
+      ],
+      [
+        9200.3,
+        1485.8999999999996
+      ],
+      [
+        9233.7,
+        1485.6000000000004
+      ],
+      [
+        9250.3,
+        1501.7999999999993
+      ],
+      [
+        9267,
+        1501.5
+      ],
+      [
+        9300.3,
+        1499.8999999999996
+      ],
+      [
+        9333.7,
+        1500.2000000000007
+      ],
+      [
+        9350.3,
+        1482.8999999999996
+      ],
+      [
+        9367,
+        1482.5
+      ],
+      [
+        9383.7,
+        1483.2000000000007
+      ],
+      [
+        9400.4,
+        1481.7999999999993
+      ],
+      [
+        9417,
+        1480.6000000000004
+      ],
+      [
+        9450.3,
+        1480.8999999999996
+      ],
+      [
+        9483.7,
+        1481.6000000000004
+      ],
+      [
+        9500.3,
+        1479.8999999999996
+      ],
+      [
+        9517,
+        1480.5
+      ],
+      [
+        9533.7,
+        1480.2000000000007
+      ],
+      [
+        9550.4,
+        1479.8999999999996
+      ],
+      [
+        9566.9,
+        1479.5
+      ],
+      [
+        9583.7,
+        1479.2000000000007
+      ],
+      [
+        9600.3,
+        1476.7999999999993
+      ],
+      [
+        9617,
+        1477.5
+      ],
+      [
+        9633.7,
+        1478.2000000000007
+      ],
+      [
+        9666.9,
+        1477.5
+      ],
+      [
+        9683.7,
+        1476.2000000000007
+      ],
+      [
+        9700.3,
+        1477.7999999999993
+      ],
+      [
+        9717,
+        1476.5
+      ],
+      [
+        9750.3,
+        1475.8999999999996
+      ],
+      [
+        9767,
+        1474.5
+      ],
+      [
+        9800.4,
+        1474.2000000000007
+      ],
+      [
+        9816.9,
+        1490.5
+      ],
+      [
+        9833.6,
+        1473.1000000000004
+      ],
+      [
+        9850.3,
+        1472.7999999999993
+      ],
+      [
+        9883.6,
+        1472.1000000000004
+      ],
+      [
+        9917,
+        1471.5
+      ],
+      [
+        9933.7,
+        1471.2000000000007
+      ],
+      [
+        9950.3,
+        1470.8999999999996
+      ],
+      [
+        9983.7,
+        1471.300000000001
+      ],
+      [
+        10000.3,
+        1469.8999999999996
+      ],
+      [
+        10017,
+        1469.5
+      ],
+      [
+        10050.3,
+        1485.8999999999996
+      ],
+      [
+        10066.9,
+        1485.5
+      ],
+      [
+        10100.3,
+        1469.2000000000007
+      ],
+      [
+        10117,
+        1467.7999999999993
+      ],
+      [
+        10133.6,
+        1467.6000000000004
+      ],
+      [
+        10150.3,
+        1468.8999999999996
+      ],
+      [
+        10166.9,
+        1467.5
+      ],
+      [
+        10183.6,
+        1467.2000000000007
+      ],
+      [
+        10217,
+        1482.6000000000004
+      ],
+      [
+        10233.6,
+        1482.2000000000007
+      ],
+      [
+        10250.3,
+        1482.7999999999993
+      ],
+      [
+        10267,
+        1483.6000000000004
+      ],
+      [
+        10283.7,
+        1483.1000000000004
+      ],
+      [
+        10317,
+        1498.5
+      ],
+      [
+        10333.6,
+        1499.2000000000007
+      ],
+      [
+        10383.6,
+        1496.2000000000007
+      ],
+      [
+        10400.3,
+        1496.7999999999993
+      ],
+      [
+        10433.6,
+        1512.300000000001
+      ],
+      [
+        10450.2,
+        1512.7999999999993
+      ],
+      [
+        10467,
+        1511.3999999999996
+      ],
+      [
+        10483.6,
+        1512.1000000000004
+      ],
+      [
+        10500.3,
+        1511.7999999999993
+      ],
+      [
+        10516.9,
+        1512.3999999999996
+      ],
+      [
+        10533.6,
+        1511.2000000000007
+      ],
+      [
+        10550.3,
+        1510.7999999999993
+      ],
+      [
+        10567,
+        1511.5
+      ],
+      [
+        10616.9,
+        1508.7999999999993
+      ],
+      [
+        10633.6,
+        1509.1000000000004
+      ],
+      [
+        10650.2,
+        1509.8999999999996
+      ],
+      [
+        10666.9,
+        1509.3999999999996
+      ],
+      [
+        10683.6,
+        1509.2000000000007
+      ],
+      [
+        10700.3,
+        1507.7999999999993
+      ],
+      [
+        10717,
+        1507.3999999999996
+      ],
+      [
+        10733.6,
+        1509.1000000000004
+      ],
+      [
+        10783.6,
+        1523.3999999999996
+      ],
+      [
+        10800.3,
+        1523.7999999999993
+      ],
+      [
+        10817,
+        1522.5
+      ],
+      [
+        10833.6,
+        1524.1000000000004
+      ],
+      [
+        10850.3,
+        1505.7999999999993
+      ],
+      [
+        10866.9,
+        1504.5
+      ],
+      [
+        10917,
+        1521.5
+      ],
+      [
+        10933.7,
+        1521.2000000000007
+      ],
+      [
+        10950.3,
+        1521.800000000001
+      ],
+      [
+        10966.9,
+        1521.5
+      ],
+      [
+        10983.6,
+        1520.1000000000004
+      ],
+      [
+        11000.3,
+        1521.7999999999993
+      ],
+      [
+        11016.9,
+        1519.5
+      ],
+      [
+        11033.6,
+        1520.2000000000007
+      ],
+      [
+        11050.3,
+        1519.7000000000007
+      ],
+      [
+        11083.6,
+        1519.3999999999996
+      ],
+      [
+        11100.3,
+        1519.7999999999993
+      ],
+      [
+        11116.9,
+        1518.6000000000004
+      ],
+      [
+        11133.6,
+        1518.2000000000007
+      ],
+      [
+        11150.3,
+        1518.7000000000007
+      ],
+      [
+        11167,
+        1518.5
+      ],
+      [
+        11183.6,
+        1518.1000000000004
+      ],
+      [
+        11200.2,
+        1516.7000000000007
+      ],
+      [
+        11216.9,
+        1515.3999999999996
+      ],
+      [
+        11250.3,
+        1516.1000000000004
+      ],
+      [
+        11266.9,
+        1532.3999999999996
+      ],
+      [
+        11283.6,
+        1532.1000000000004
+      ],
+      [
+        11300.3,
+        1531.8999999999996
+      ],
+      [
+        11333.6,
+        1513
+      ],
+      [
+        11350.3,
+        1512.7999999999993
+      ],
+      [
+        11366.9,
+        1512.5
+      ],
+      [
+        11383.6,
+        1514.1000000000004
+      ],
+      [
+        11416.9,
+        1529.3999999999996
+      ],
+      [
+        11433.6,
+        1530.1000000000004
+      ],
+      [
+        11450.2,
+        1529.7999999999993
+      ],
+      [
+        11466.9,
+        1528.3999999999996
+      ],
+      [
+        11500.3,
+        1527.8999999999996
+      ],
+      [
+        11516.9,
+        1528.3999999999996
+      ],
+      [
+        11533.6,
+        1527.1000000000004
+      ],
+      [
+        11550.2,
+        1527.800000000001
+      ],
+      [
+        11583.6,
+        1526.3999999999996
+      ],
+      [
+        11600.2,
+        1526.7999999999993
+      ],
+      [
+        11616.9,
+        1526.5
+      ],
+      [
+        11633.6,
+        1525.1000000000004
+      ],
+      [
+        11650.3,
+        1526.7999999999993
+      ],
+      [
+        11666.9,
+        1523.3999999999996
+      ],
+      [
+        11683.6,
+        1525.2000000000007
+      ],
+      [
+        11700.3,
+        1524.7999999999993
+      ],
+      [
+        11733.5,
+        1524.3999999999996
+      ],
+      [
+        11750.2,
+        1522.800000000001
+      ],
+      [
+        11766.9,
+        1521.3999999999996
+      ],
+      [
+        11816.9,
+        1539.3999999999996
+      ],
+      [
+        11833.5,
+        1539.1000000000004
+      ],
+      [
+        11866.9,
+        1520.7000000000007
+      ],
+      [
+        11883.6,
+        1521.1000000000004
+      ],
+      [
+        11900.2,
+        1519.7000000000007
+      ],
+      [
+        11916.9,
+        1520.3999999999996
+      ],
+      [
+        11933.6,
+        1521
+      ],
+      [
+        11950.3,
+        1519.7000000000007
+      ],
+      [
+        11983.5,
+        1536.2000000000007
+      ],
+      [
+        12000.2,
+        1535.800000000001
+      ],
+      [
+        12016.9,
+        1535.3999999999996
+      ],
+      [
+        12050.2,
+        1534.800000000001
+      ],
+      [
+        12066.9,
+        1533.3999999999996
+      ],
+      [
+        12100.3,
+        1516.7000000000007
+      ],
+      [
+        12133.6,
+        1517.1000000000004
+      ],
+      [
+        12166.9,
+        1533.3999999999996
+      ],
+      [
+        12200.2,
+        1530.800000000001
+      ],
+      [
+        12216.9,
+        1530.3999999999996
+      ],
+      [
+        12233.6,
+        1529
+      ],
+      [
+        12250.2,
+        1530.7000000000007
+      ],
+      [
+        12266.9,
+        1529.3999999999996
+      ],
+      [
+        12283.5,
+        1530.1000000000004
+      ],
+      [
+        12316.9,
+        1546.3999999999996
+      ],
+      [
+        12333.6,
+        1528.1000000000004
+      ],
+      [
+        12350.2,
+        1527.7000000000007
+      ],
+      [
+        12366.9,
+        1528.2999999999993
+      ],
+      [
+        12383.6,
+        1526.1000000000004
+      ],
+      [
+        12416.8,
+        1527.800000000001
+      ],
+      [
+        12450.2,
+        1543.7000000000007
+      ],
+      [
+        12483.6,
+        1542
+      ],
+      [
+        12500.2,
+        1542.7000000000007
+      ],
+      [
+        12533.5,
+        1558
+      ],
+      [
+        12550.2,
+        1559.7000000000007
+      ],
+      [
+        12566.9,
+        1559.3999999999996
+      ],
+      [
+        12583.6,
+        1558
+      ],
+      [
+        12600.2,
+        1540.7000000000007
+      ],
+      [
+        12616.8,
+        1540.2999999999993
+      ],
+      [
+        12633.5,
+        1540.1000000000004
+      ],
+      [
+        12683.5,
+        1557.1000000000004
+      ],
+      [
+        12700.2,
+        1556.7000000000007
+      ],
+      [
+        12716.8,
+        1555.5
+      ],
+      [
+        12733.6,
+        1556.1000000000004
+      ],
+      [
+        12750.2,
+        1555.7000000000007
+      ],
+      [
+        12766.8,
+        1554.5
+      ],
+      [
+        12783.5,
+        1554
+      ],
+      [
+        12800.2,
+        1553.7000000000007
+      ],
+      [
+        12816.9,
+        1554.2999999999993
+      ],
+      [
+        12833.5,
+        1553.2000000000007
+      ],
+      [
+        12850.2,
+        1554.800000000001
+      ],
+      [
+        12866.8,
+        1553.2999999999993
+      ],
+      [
+        12883.6,
+        1552
+      ],
+      [
+        12900.2,
+        1553.7000000000007
+      ],
+      [
+        12916.9,
+        1553.3999999999996
+      ],
+      [
+        12933.5,
+        1551
+      ],
+      [
+        12966.9,
+        1549.2999999999993
+      ],
+      [
+        12983.5,
+        1549
+      ],
+      [
+        13000.2,
+        1548.6000000000004
+      ],
+      [
+        13016.8,
+        1550.3999999999996
+      ],
+      [
+        13033.5,
+        1550
+      ],
+      [
+        13066.8,
+        1566.2999999999993
+      ],
+      [
+        13083.5,
+        1549
+      ],
+      [
+        13116.9,
+        1546.7000000000007
+      ],
+      [
+        13133.5,
+        1549.1000000000004
+      ],
+      [
+        13150.2,
+        1547.800000000001
+      ],
+      [
+        13166.8,
+        1545.3999999999996
+      ],
+      [
+        13183.5,
+        1547
+      ],
+      [
+        13216.8,
+        1544.800000000001
+      ],
+      [
+        13233.5,
+        1546.2999999999993
+      ],
+      [
+        13250.1,
+        1546
+      ],
+      [
+        13266.8,
+        1560.2999999999993
+      ],
+      [
+        13283.5,
+        1561.1000000000004
+      ],
+      [
+        13300.2,
+        1559.7000000000007
+      ],
+      [
+        13316.8,
+        1560.2999999999993
+      ],
+      [
+        13333.5,
+        1543
+      ],
+      [
+        13350.2,
+        1542.800000000001
+      ],
+      [
+        13366.9,
+        1543.2999999999993
+      ],
+      [
+        13383.5,
+        1542
+      ],
+      [
+        13400.2,
+        1542.7000000000007
+      ],
+      [
+        13433.5,
+        1558
+      ],
+      [
+        13466.8,
+        1559.3999999999996
+      ],
+      [
+        13483.5,
+        1558
+      ],
+      [
+        13516.8,
+        1556.7000000000007
+      ],
+      [
+        13533.5,
+        1558
+      ],
+      [
+        13550.2,
+        1558.7000000000007
+      ],
+      [
+        13566.8,
+        1558.2999999999993
+      ],
+      [
+        13583.5,
+        1558.1000000000004
+      ],
+      [
+        13600.1,
+        1556.7000000000007
+      ],
+      [
+        13633.5,
+        1540.2999999999993
+      ],
+      [
+        13650.2,
+        1555.6000000000004
+      ],
+      [
+        13666.8,
+        1555.3999999999996
+      ],
+      [
+        13683.5,
+        1554
+      ],
+      [
+        13716.8,
+        1554.3999999999996
+      ],
+      [
+        13733.5,
+        1554
+      ],
+      [
+        13766.9,
+        1553.800000000001
+      ],
+      [
+        13783.5,
+        1554.1000000000004
+      ],
+      [
+        13800.1,
+        1553.6000000000004
+      ],
+      [
+        13833.5,
+        1553.2999999999993
+      ],
+      [
+        13850.2,
+        1551.800000000001
+      ],
+      [
+        13866.9,
+        1551.3999999999996
+      ],
+      [
+        13883.4,
+        1552.1000000000004
+      ],
+      [
+        13900.1,
+        1552.6000000000004
+      ],
+      [
+        13933.5,
+        1552
+      ],
+      [
+        13950.1,
+        1550.7000000000007
+      ],
+      [
+        13966.8,
+        1550.2999999999993
+      ],
+      [
+        13983.4,
+        1550.8999999999996
+      ],
+      [
+        14000.2,
+        1548.7000000000007
+      ],
+      [
+        14016.8,
+        1549.2999999999993
+      ],
+      [
+        14050.1,
+        1565.7000000000007
+      ],
+      [
+        14066.9,
+        1564.2999999999993
+      ],
+      [
+        14083.5,
+        1549
+      ],
+      [
+        14100.2,
+        1548.6000000000004
+      ],
+      [
+        14116.8,
+        1547.2999999999993
+      ],
+      [
+        14133.5,
+        1548
+      ],
+      [
+        14150.1,
+        1548.6000000000004
+      ],
+      [
+        14166.8,
+        1547.2999999999993
+      ],
+      [
+        14200.1,
+        1545.7000000000007
+      ],
+      [
+        14216.9,
+        1547.3999999999996
+      ],
+      [
+        14233.5,
+        1547
+      ],
+      [
+        14266.8,
+        1563.2999999999993
+      ],
+      [
+        14283.4,
+        1562
+      ],
+      [
+        14300.2,
+        1562.7000000000007
+      ],
+      [
+        14333.5,
+        1561.2999999999993
+      ],
+      [
+        14350.1,
+        1542.8999999999996
+      ],
+      [
+        14366.8,
+        1543.2999999999993
+      ],
+      [
+        14383.4,
+        1543.8999999999996
+      ],
+      [
+        14416.8,
+        1560.2999999999993
+      ],
+      [
+        14433.5,
+        1558.8999999999996
+      ],
+      [
+        14450.1,
+        1557.6000000000004
+      ],
+      [
+        14466.8,
+        1557.2999999999993
+      ],
+      [
+        14500.1,
+        1575.7000000000007
+      ],
+      [
+        14516.8,
+        1573.3999999999996
+      ],
+      [
+        14550.1,
+        1573.1000000000004
+      ],
+      [
+        14566.8,
+        1572.2000000000007
+      ],
+      [
+        14583.4,
+        1573.8999999999996
+      ],
+      [
+        14600.1,
+        1555.6000000000004
+      ],
+      [
+        14616.8,
+        1556.2999999999993
+      ],
+      [
+        14633.4,
+        1557
+      ],
+      [
+        14650.1,
+        1555.6000000000004
+      ],
+      [
+        14666.8,
+        1556.2999999999993
+      ],
+      [
+        14700.1,
+        1556
+      ],
+      [
+        14716.7,
+        1570.3999999999996
+      ],
+      [
+        14750.1,
+        1570.6000000000004
+      ],
+      [
+        14766.8,
+        1571.2999999999993
+      ],
+      [
+        14783.5,
+        1570.1000000000004
+      ],
+      [
+        14816.7,
+        1570.3999999999996
+      ],
+      [
+        14833.5,
+        1552
+      ],
+      [
+        14850.1,
+        1552.7000000000007
+      ],
+      [
+        14866.8,
+        1551.2999999999993
+      ],
+      [
+        14883.5,
+        1550.8999999999996
+      ],
+      [
+        14916.8,
+        1566.3999999999996
+      ],
+      [
+        14933.5,
+        1565.8999999999996
+      ],
+      [
+        14966.7,
+        1566.2000000000007
+      ],
+      [
+        14983.4,
+        1565
+      ],
+      [
+        15016.8,
+        1564.6000000000004
+      ],
+      [
+        15033.4,
+        1565
+      ],
+      [
+        15050.1,
+        1563.7000000000007
+      ],
+      [
+        15066.7,
+        1564.3999999999996
+      ],
+      [
+        15100.1,
+        1562.6000000000004
+      ],
+      [
+        15133.4,
+        1562
+      ],
+      [
+        15150.1,
+        1563.6000000000004
+      ],
+      [
+        15183.4,
+        1563
+      ],
+      [
+        15200.1,
+        1562.6000000000004
+      ],
+      [
+        15233.4,
+        1561.8999999999996
+      ],
+      [
+        15250.1,
+        1561.6000000000004
+      ],
+      [
+        15266.8,
+        1560.2999999999993
+      ],
+      [
+        15300.1,
+        1559.7000000000007
+      ],
+      [
+        15316.8,
+        1557.2000000000007
+      ],
+      [
+        15333.4,
+        1557.8999999999996
+      ],
+      [
+        15350.1,
+        1558.7000000000007
+      ],
+      [
+        15366.8,
+        1558.2999999999993
+      ],
+      [
+        15383.4,
+        1558.8999999999996
+      ],
+      [
+        15400.1,
+        1558.6000000000004
+      ],
+      [
+        15433.4,
+        1557.3999999999996
+      ],
+      [
+        15450,
+        1555.6000000000004
+      ],
+      [
+        15466.7,
+        1555.2000000000007
+      ],
+      [
+        15483.4,
+        1555.8999999999996
+      ],
+      [
+        15500,
+        1555.5
+      ],
+      [
+        15533.4,
+        1554.2999999999993
+      ],
+      [
+        15550.1,
+        1554
+      ],
+      [
+        15566.7,
+        1570.2999999999993
+      ],
+      [
+        15583.4,
+        1570.8999999999996
+      ],
+      [
+        15600.1,
+        1552.6000000000004
+      ],
+      [
+        15616.8,
+        1553.3999999999996
+      ],
+      [
+        15650,
+        1551.6000000000004
+      ],
+      [
+        15666.7,
+        1552.2999999999993
+      ],
+      [
+        15683.5,
+        1551
+      ],
+      [
+        15700.1,
+        1550.7000000000007
+      ],
+      [
+        15733.4,
+        1550.8999999999996
+      ],
+      [
+        15766.8,
+        1567.3999999999996
+      ],
+      [
+        15783.4,
+        1566.8999999999996
+      ],
+      [
+        15800.1,
+        1566.5
+      ],
+      [
+        15816.8,
+        1564.2000000000007
+      ],
+      [
+        15833.4,
+        1564.8999999999996
+      ],
+      [
+        15850.1,
+        1547.6000000000004
+      ],
+      [
+        15866.7,
+        1548.2000000000007
+      ],
+      [
+        15883.4,
+        1548
+      ],
+      [
+        15900.1,
+        1546.6000000000004
+      ],
+      [
+        15916.7,
+        1546.2999999999993
+      ],
+      [
+        15933.4,
+        1546.8999999999996
+      ],
+      [
+        15966.7,
+        1562.2000000000007
+      ],
+      [
+        15983.4,
+        1563
+      ],
+      [
+        16000.1,
+        1562.6000000000004
+      ],
+      [
+        16016.7,
+        1562.2999999999993
+      ],
+      [
+        16033.4,
+        1561.8999999999996
+      ],
+      [
+        16050.1,
+        1560.5
+      ],
+      [
+        16066.7,
+        1561.2999999999993
+      ],
+      [
+        16083.4,
+        1543
+      ],
+      [
+        16100.1,
+        1543.6000000000004
+      ],
+      [
+        16133.4,
+        1543.3999999999996
+      ],
+      [
+        16150.1,
+        1543.6000000000004
+      ],
+      [
+        16183.4,
+        1558.8999999999996
+      ],
+      [
+        16216.7,
+        1559.3999999999996
+      ],
+      [
+        16233.4,
+        1557.8999999999996
+      ],
+      [
+        16250.1,
+        1558.6000000000004
+      ],
+      [
+        16283.3,
+        1556.8999999999996
+      ],
+      [
+        16316.7,
+        1556.2000000000007
+      ],
+      [
+        16333.4,
+        1555.8999999999996
+      ],
+      [
+        16366.7,
+        1556.300000000001
+      ],
+      [
+        16383.4,
+        1555.7999999999993
+      ],
+      [
+        16400,
+        1555.5
+      ],
+      [
+        16433.4,
+        1554.9000000000015
+      ],
+      [
+        16450,
+        1553.5
+      ],
+      [
+        16466.7,
+        1552.2000000000007
+      ],
+      [
+        16483.4,
+        1551.9000000000015
+      ],
+      [
+        16500.1,
+        1551.699999999999
+      ],
+      [
+        16533.3,
+        1567.9000000000015
+      ],
+      [
+        16550.1,
+        1568.5
+      ],
+      [
+        16566.7,
+        1567.2000000000007
+      ],
+      [
+        16600.1,
+        1550.5999999999985
+      ],
+      [
+        16616.7,
+        1552.2000000000007
+      ],
+      [
+        16633.4,
+        1550.7999999999993
+      ],
+      [
+        16650.1,
+        1550.5
+      ],
+      [
+        16666.7,
+        1551.2000000000007
+      ],
+      [
+        16683.3,
+        1551.7999999999993
+      ],
+      [
+        16700,
+        1550.5999999999985
+      ],
+      [
+        16733.4,
+        1566.9000000000015
+      ],
+      [
+        16750,
+        1567.5
+      ],
+      [
+        16783.3,
+        1566.7999999999993
+      ],
+      [
+        16800,
+        1566.6000000000004
+      ],
+      [
+        16816.7,
+        1566.2000000000007
+      ],
+      [
+        16833.3,
+        1549.0000000000018
+      ],
+      [
+        16850,
+        1549.5
+      ],
+      [
+        16866.7,
+        1549.2000000000007
+      ],
+      [
+        16883.4,
+        1549.9000000000015
+      ],
+      [
+        16900.1,
+        1547.5
+      ],
+      [
+        16933.3,
+        1546.7999999999993
+      ],
+      [
+        16966.7,
+        1564.2000000000007
+      ],
+      [
+        17000.1,
+        1563.5999999999985
+      ],
+      [
+        17033.3,
+        1562.7999999999993
+      ],
+      [
+        17050,
+        1562.5
+      ],
+      [
+        17083.3,
+        1561.9000000000015
+      ],
+      [
+        17100,
+        1545.5
+      ],
+      [
+        17133.3,
+        1544.9000000000015
+      ],
+      [
+        17166.7,
+        1560.2000000000007
+      ],
+      [
+        17183.4,
+        1558.9000000000015
+      ],
+      [
+        17216.7,
+        1559.0999999999985
+      ],
+      [
+        17233.3,
+        1557.9000000000015
+      ],
+      [
+        17266.7,
+        1558.2000000000007
+      ],
+      [
+        17283.3,
+        1557.8999999999996
+      ],
+      [
+        17300,
+        1557.5
+      ],
+      [
+        17333.3,
+        1556.8999999999996
+      ],
+      [
+        17350,
+        1556.5
+      ],
+      [
+        17366.7,
+        1541.0999999999985
+      ],
+      [
+        17400.1,
+        1556.6000000000004
+      ],
+      [
+        17416.7,
+        1555.2000000000007
+      ],
+      [
+        17450,
+        1555.5
+      ],
+      [
+        17466.6,
+        1556.2000000000007
+      ],
+      [
+        17500,
+        1555.6000000000004
+      ],
+      [
+        17516.7,
+        1554.2000000000007
+      ],
+      [
+        17550,
+        1554.5999999999985
+      ],
+      [
+        17583.3,
+        1552.9000000000015
+      ],
+      [
+        17616.6,
+        1552.0999999999985
+      ],
+      [
+        17633.4,
+        1551.8999999999996
+      ],
+      [
+        17650,
+        1552.5
+      ],
+      [
+        17666.7,
+        1551.2000000000007
+      ],
+      [
+        17683.3,
+        1551.7999999999993
+      ],
+      [
+        17700,
+        1550.6000000000004
+      ],
+      [
+        17716.7,
+        1549.0999999999985
+      ],
+      [
+        17733.3,
+        1549.8999999999996
+      ],
+      [
+        17766.7,
+        1549.5
+      ],
+      [
+        17783.3,
+        1550.2000000000007
+      ],
+      [
+        17800,
+        1566.5
+      ],
+      [
+        17816.7,
+        1566.2000000000007
+      ],
+      [
+        17833.4,
+        1564.9000000000015
+      ],
+      [
+        17866.6,
+        1547.199999999999
+      ],
+      [
+        17900,
+        1546.5
+      ],
+      [
+        17916.7,
+        1547.0999999999985
+      ],
+      [
+        17933.3,
+        1545.8999999999978
+      ],
+      [
+        17950,
+        1547.5
+      ],
+      [
+        17983.3,
+        1544.8999999999978
+      ],
+      [
+        18016.6,
+        1562.0999999999985
+      ],
+      [
+        18033.3,
+        1561.7999999999993
+      ],
+      [
+        18049.9,
+        1561.5999999999985
+      ],
+      [
+        18066.7,
+        1561.2000000000007
+      ],
+      [
+        18083.3,
+        1559.7999999999993
+      ],
+      [
+        18100,
+        1543.5
+      ],
+      [
+        18116.7,
+        1543.2000000000007
+      ],
+      [
+        18133.3,
+        1542.7999999999993
+      ],
+      [
+        18166.6,
+        1541.2000000000007
+      ],
+      [
+        18183.3,
+        1541.8999999999978
+      ],
+      [
+        18233.3,
+        1556.7999999999993
+      ],
+      [
+        18250,
+        1556.5
+      ],
+      [
+        18266.6,
+        1556.0999999999985
+      ],
+      [
+        18283.3,
+        1554.7999999999993
+      ],
+      [
+        18300,
+        1552.5
+      ],
+      [
+        18316.7,
+        1553.0999999999985
+      ],
+      [
+        18350,
+        1536.5
+      ],
+      [
+        18383.3,
+        1536
+      ],
+      [
+        18416.6,
+        1552.2000000000007
+      ],
+      [
+        18449.9,
+        1550.7999999999993
+      ],
+      [
+        18466.7,
+        1552.0999999999985
+      ],
+      [
+        18483.3,
+        1550.8999999999978
+      ],
+      [
+        18500,
+        1551.5
+      ],
+      [
+        18516.7,
+        1551.0999999999985
+      ],
+      [
+        18533.3,
+        1549.7999999999993
+      ],
+      [
+        18550,
+        1550.5
+      ],
+      [
+        18600,
+        1548.4000000000015
+      ],
+      [
+        18616.7,
+        1549.0999999999985
+      ],
+      [
+        18633.3,
+        1546.7999999999993
+      ],
+      [
+        18649.9,
+        1548.5
+      ],
+      [
+        18666.6,
+        1547.0999999999985
+      ],
+      [
+        18683.2,
+        1547.7000000000007
+      ],
+      [
+        18700,
+        1546.4000000000015
+      ],
+      [
+        18716.6,
+        1547.0999999999985
+      ],
+      [
+        18733.2,
+        1546.8999999999978
+      ],
+      [
+        18766.6,
+        1561.0999999999985
+      ],
+      [
+        18783.3,
+        1559.7999999999993
+      ],
+      [
+        18800,
+        1560.5999999999985
+      ],
+      [
+        18816.6,
+        1542.0999999999985
+      ],
+      [
+        18849.9,
+        1541.5
+      ],
+      [
+        18866.6,
+        1541.199999999997
+      ],
+      [
+        18883.3,
+        1541.7999999999993
+      ],
+      [
+        18900,
+        1540.4000000000015
+      ],
+      [
+        18916.7,
+        1541.199999999997
+      ],
+      [
+        18933.3,
+        1539.7000000000007
+      ],
+      [
+        18949.9,
+        1539.5
+      ],
+      [
+        18966.6,
+        1541.0999999999985
+      ],
+      [
+        19016.6,
+        1555.0999999999985
+      ],
+      [
+        19033.3,
+        1555.8999999999978
+      ],
+      [
+        19049.9,
+        1555.5
+      ],
+      [
+        19083.3,
+        1554.7000000000007
+      ],
+      [
+        19100,
+        1537.5
+      ],
+      [
+        19116.6,
+        1537.0999999999985
+      ],
+      [
+        19149.9,
+        1535.4000000000015
+      ],
+      [
+        19183.3,
+        1552.8999999999978
+      ],
+      [
+        19216.6,
+        1552.0999999999985
+      ],
+      [
+        19233.3,
+        1552.7999999999993
+      ],
+      [
+        19249.9,
+        1551.4000000000015
+      ],
+      [
+        19266.6,
+        1552.0999999999985
+      ],
+      [
+        19283.3,
+        1550.7999999999993
+      ],
+      [
+        19316.6,
+        1551.4000000000015
+      ],
+      [
+        19333.3,
+        1550.7999999999993
+      ],
+      [
+        19349.9,
+        1534.4000000000015
+      ],
+      [
+        19400,
+        1548.5999999999985
+      ],
+      [
+        19416.6,
+        1549.0999999999985
+      ],
+      [
+        19450,
+        1548.8999999999978
+      ],
+      [
+        19466.6,
+        1546
+      ],
+      [
+        19483.3,
+        1547.7999999999993
+      ],
+      [
+        19516.6,
+        1546.199999999997
+      ],
+      [
+        19533.3,
+        1546.7999999999993
+      ],
+      [
+        19549.9,
+        1546.4000000000015
+      ],
+      [
+        19566.6,
+        1545.0999999999985
+      ],
+      [
+        19599.9,
+        1545.4000000000015
+      ],
+      [
+        19633.3,
+        1546.0999999999985
+      ],
+      [
+        19649.9,
+        1544.4000000000015
+      ],
+      [
+        19666.6,
+        1545.0999999999985
+      ],
+      [
+        19699.9,
+        1544.5
+      ],
+      [
+        19716.6,
+        1543.0999999999985
+      ],
+      [
+        19733.2,
+        1544.7999999999993
+      ],
+      [
+        19749.9,
+        1543.4000000000015
+      ],
+      [
+        19783.3,
+        1543.0999999999985
+      ],
+      [
+        19799.9,
+        1542.7999999999993
+      ],
+      [
+        19816.6,
+        1543.0999999999985
+      ],
+      [
+        19849.9,
+        1542.5
+      ],
+      [
+        19866.6,
+        1543.0999999999985
+      ],
+      [
+        19883.3,
+        1542.7999999999993
+      ],
+      [
+        19916.6,
+        1541.0999999999985
+      ],
+      [
+        19933.3,
+        1540.7999999999993
+      ],
+      [
+        19949.9,
+        1540.5
+      ],
+      [
+        19966.6,
+        1540
+      ],
+      [
+        19983.3,
+        1539.8999999999978
+      ],
+      [
+        19999.9,
+        1540.4000000000015
+      ],
+      [
+        20016.6,
+        1539.0999999999985
+      ],
+      [
+        20033.2,
+        1538.8999999999978
+      ],
+      [
+        20066.6,
+        1554.0999999999985
+      ],
+      [
+        20083.3,
+        1553.7000000000007
+      ],
+      [
+        20099.9,
+        1554.4000000000015
+      ],
+      [
+        20116.5,
+        1537
+      ],
+      [
+        20133.3,
+        1536.7000000000007
+      ],
+      [
+        20166.5,
+        1535.4000000000015
+      ],
+      [
+        20183.2,
+        1536.0999999999985
+      ],
+      [
+        20199.9,
+        1533.5
+      ],
+      [
+        20216.5,
+        1534
+      ],
+      [
+        20249.9,
+        1551.4000000000015
+      ],
+      [
+        20283.2,
+        1550.0999999999985
+      ],
+      [
+        20299.9,
+        1550.4000000000015
+      ],
+      [
+        20316.5,
+        1550.0999999999985
+      ],
+      [
+        20333.2,
+        1549.7000000000007
+      ],
+      [
+        20349.9,
+        1533.4000000000015
+      ],
+      [
+        20383.3,
+        1531.7000000000007
+      ],
+      [
+        20416.5,
+        1532.199999999997
+      ],
+      [
+        20433.2,
+        1530.7000000000007
+      ],
+      [
+        20466.5,
+        1547.199999999997
+      ],
+      [
+        20516.6,
+        1545.0999999999985
+      ],
+      [
+        20533.2,
+        1545.7000000000007
+      ],
+      [
+        20549.9,
+        1544.4000000000015
+      ],
+      [
+        20566.6,
+        1544.0999999999985
+      ],
+      [
+        20583.2,
+        1544.7000000000007
+      ],
+      [
+        20616.6,
+        1544.2999999999993
+      ],
+      [
+        20649.9,
+        1542.4000000000015
+      ],
+      [
+        20666.6,
+        1543.0999999999985
+      ],
+      [
+        20683.3,
+        1542.7000000000007
+      ],
+      [
+        20716.5,
+        1543.0999999999985
+      ],
+      [
+        20733.2,
+        1542.7000000000007
+      ],
+      [
+        20749.9,
+        1541.4000000000015
+      ],
+      [
+        20766.6,
+        1542.0999999999985
+      ],
+      [
+        20799.9,
+        1540.4000000000015
+      ],
+      [
+        20833.2,
+        1538.7000000000007
+      ],
+      [
+        20866.5,
+        1538.199999999997
+      ],
+      [
+        20883.2,
+        1535.7000000000007
+      ],
+      [
+        20899.9,
+        1536.2999999999993
+      ],
+      [
+        20916.5,
+        1537
+      ],
+      [
+        20933.2,
+        1536.7000000000007
+      ],
+      [
+        20949.9,
+        1536.5
+      ],
+      [
+        20966.5,
+        1536.0999999999985
+      ],
+      [
+        20983.2,
+        1536.7000000000007
+      ],
+      [
+        20999.9,
+        1536.5
+      ],
+      [
+        21049.8,
+        1551.4000000000015
+      ],
+      [
+        21066.6,
+        1553
+      ],
+      [
+        21099.8,
+        1535.4000000000015
+      ],
+      [
+        21133.2,
+        1534
+      ],
+      [
+        21149.8,
+        1533.7999999999993
+      ],
+      [
+        21166.5,
+        1534
+      ],
+      [
+        21199.8,
+        1532.7999999999993
+      ],
+      [
+        21216.5,
+        1534.4000000000015
+      ],
+      [
+        21233.2,
+        1532.7000000000007
+      ],
+      [
+        21266.5,
+        1532.4000000000015
+      ],
+      [
+        21283.2,
+        1547.7000000000007
+      ],
+      [
+        21299.9,
+        1547.4000000000015
+      ],
+      [
+        21316.5,
+        1547.0999999999985
+      ],
+      [
+        21333.1,
+        1546.7000000000007
+      ],
+      [
+        21366.6,
+        1529.2999999999993
+      ],
+      [
+        21383.2,
+        1530
+      ],
+      [
+        21399.8,
+        1528.7000000000007
+      ],
+      [
+        21416.5,
+        1528
+      ],
+      [
+        21433.2,
+        1528.7000000000007
+      ],
+      [
+        21449.8,
+        1528.2999999999993
+      ],
+      [
+        21466.5,
+        1528
+      ],
+      [
+        21499.9,
+        1542.2999999999993
+      ],
+      [
+        21533.2,
+        1545
+      ],
+      [
+        21549.8,
+        1543.4000000000015
+      ],
+      [
+        21566.5,
+        1544
+      ],
+      [
+        21599.9,
+        1526.2999999999993
+      ],
+      [
+        21616.5,
+        1526.0999999999985
+      ],
+      [
+        21633.2,
+        1524.5999999999985
+      ],
+      [
+        21649.9,
+        1525.4000000000015
+      ],
+      [
+        21683.1,
+        1525.0999999999985
+      ],
+      [
+        21699.8,
+        1540.2999999999993
+      ],
+      [
+        21716.5,
+        1541
+      ],
+      [
+        21749.8,
+        1540.7000000000007
+      ],
+      [
+        21766.5,
+        1539
+      ],
+      [
+        21783.2,
+        1539.7000000000007
+      ],
+      [
+        21799.8,
+        1540.4000000000015
+      ],
+      [
+        21816.5,
+        1538
+      ],
+      [
+        21833.2,
+        1521.5999999999985
+      ],
+      [
+        21866.5,
+        1539
+      ],
+      [
+        21883.2,
+        1536.7000000000007
+      ],
+      [
+        21899.9,
+        1538.3999999999978
+      ],
+      [
+        21933.1,
+        1537.0999999999985
+      ],
+      [
+        21949.8,
+        1537.2999999999993
+      ],
+      [
+        21966.5,
+        1537
+      ],
+      [
+        21999.8,
+        1537.4000000000015
+      ],
+      [
+        22033.1,
+        1537
+      ],
+      [
+        22049.8,
+        1535.2999999999993
+      ],
+      [
+        22083.1,
+        1534
+      ],
+      [
+        22099.8,
+        1534.5999999999985
+      ],
+      [
+        22116.4,
+        1519.2999999999993
+      ],
+      [
+        22149.8,
+        1533.2999999999993
+      ],
+      [
+        22166.5,
+        1532
+      ],
+      [
+        22183.1,
+        1532.7000000000007
+      ],
+      [
+        22216.5,
+        1531.3999999999978
+      ],
+      [
+        22233.2,
+        1532
+      ],
+      [
+        22249.8,
+        1530.2999999999993
+      ],
+      [
+        22283.2,
+        1530.7000000000007
+      ],
+      [
+        22299.8,
+        1530.2999999999993
+      ],
+      [
+        22333.2,
+        1531
+      ],
+      [
+        22349.8,
+        1531.7000000000007
+      ],
+      [
+        22366.4,
+        1529
+      ],
+      [
+        22383.1,
+        1529.7000000000007
+      ],
+      [
+        22399.8,
+        1529.2999999999993
+      ],
+      [
+        22416.5,
+        1529
+      ],
+      [
+        22433.1,
+        1527.5999999999985
+      ],
+      [
+        22466.4,
+        1527.2999999999993
+      ],
+      [
+        22483.1,
+        1528.5999999999985
+      ],
+      [
+        22499.8,
+        1529.2999999999993
+      ],
+      [
+        22516.5,
+        1529
+      ],
+      [
+        22533.2,
+        1528.7999999999993
+      ],
+      [
+        22549.8,
+        1528.2999999999993
+      ],
+      [
+        22583.1,
+        1543.5999999999985
+      ],
+      [
+        22599.8,
+        1526.2999999999993
+      ],
+      [
+        22616.5,
+        1527
+      ],
+      [
+        22666.4,
+        1558
+      ],
+      [
+        22683.1,
+        1557.7000000000007
+      ],
+      [
+        22716.5,
+        1540
+      ],
+      [
+        22733.1,
+        1539.5999999999985
+      ],
+      [
+        22749.8,
+        1539.2999999999993
+      ],
+      [
+        22766.4,
+        1539.0999999999985
+      ],
+      [
+        22783.1,
+        1536.699999999997
+      ],
+      [
+        22816.5,
+        1536.9000000000015
+      ],
+      [
+        22833.2,
+        1535.699999999997
+      ],
+      [
+        22849.8,
+        1535.2999999999993
+      ],
+      [
+        22883.2,
+        1535.699999999997
+      ],
+      [
+        22899.8,
+        1534.3999999999978
+      ],
+      [
+        22933.1,
+        1535.5999999999985
+      ],
+      [
+        22949.8,
+        1534.2999999999993
+      ],
+      [
+        22966.5,
+        1535
+      ],
+      [
+        22983.1,
+        1534.5999999999985
+      ],
+      [
+        23016.5,
+        1534
+      ],
+      [
+        23033.1,
+        1533.7000000000007
+      ],
+      [
+        23049.8,
+        1530.2000000000007
+      ],
+      [
+        23083.1,
+        1532.9000000000015
+      ],
+      [
+        23099.8,
+        1530.2999999999993
+      ],
+      [
+        23133.2,
+        1532.5999999999985
+      ],
+      [
+        23149.8,
+        1530.2999999999993
+      ],
+      [
+        23166.4,
+        1531
+      ],
+      [
+        23199.7,
+        1530.2999999999993
+      ],
+      [
+        23216.4,
+        1530
+      ],
+      [
+        23233.1,
+        1528.5999999999985
+      ],
+      [
+        23266.5,
+        1528.9000000000015
+      ],
+      [
+        23299.8,
+        1544.2999999999993
+      ],
+      [
+        23333.1,
+        1545
+      ],
+      [
+        23349.7,
+        1527.2000000000007
+      ],
+      [
+        23366.5,
+        1527.9000000000015
+      ],
+      [
+        23383.1,
+        1526.5999999999985
+      ],
+      [
+        23399.8,
+        1525.2999999999993
+      ],
+      [
+        23416.4,
+        1526.9000000000015
+      ],
+      [
+        23449.8,
+        1526.5999999999985
+      ],
+      [
+        23466.4,
+        1524
+      ],
+      [
+        23499.8,
+        1539.2999999999993
+      ],
+      [
+        23516.5,
+        1540.9000000000015
+      ],
+      [
+        23533.1,
+        1539.5999999999985
+      ],
+      [
+        23549.8,
+        1539.2999999999993
+      ],
+      [
+        23583.1,
+        1538.699999999997
+      ],
+      [
+        23599.7,
+        1522.2000000000007
+      ],
+      [
+        23616.4,
+        1521
+      ],
+      [
+        23633.1,
+        1521.5999999999985
+      ],
+      [
+        23666.4,
+        1521.2000000000007
+      ],
+      [
+        23683.1,
+        1519.5
+      ],
+      [
+        23733.1,
+        1536.5999999999985
+      ],
+      [
+        23766.4,
+        1536.9000000000015
+      ],
+      [
+        23799.7,
+        1535.5999999999985
+      ],
+      [
+        23816.4,
+        1534
+      ],
+      [
+        23833.1,
+        1534.5999999999985
+      ],
+      [
+        23849.7,
+        1519.3999999999978
+      ],
+      [
+        23883,
+        1516.5999999999985
+      ],
+      [
+        23916.4,
+        1518
+      ],
+      [
+        23949.7,
+        1532.2999999999993
+      ],
+      [
+        23966.4,
+        1532.9000000000015
+      ],
+      [
+        23983.1,
+        1532.5999999999985
+      ],
+      [
+        23999.8,
+        1533.2000000000007
+      ],
+      [
+        24016.5,
+        1531.9000000000015
+      ],
+      [
+        24033.1,
+        1530.5999999999985
+      ],
+      [
+        24066.4,
+        1531.9000000000015
+      ],
+      [
+        24083.1,
+        1530.699999999997
+      ],
+      [
+        24099.7,
+        1514.2000000000007
+      ],
+      [
+        24116.4,
+        1513.9000000000015
+      ],
+      [
+        24133,
+        1512.5999999999985
+      ],
+      [
+        24166.4,
+        1528.9000000000015
+      ],
+      [
+        24183.1,
+        1529.5999999999985
+      ],
+      [
+        24199.8,
+        1528.2999999999993
+      ],
+      [
+        24216.4,
+        1528.9000000000015
+      ],
+      [
+        24233,
+        1528.5999999999985
+      ],
+      [
+        24249.7,
+        1527.2000000000007
+      ],
+      [
+        24266.4,
+        1526.9000000000015
+      ],
+      [
+        24299.8,
+        1525.2000000000007
+      ],
+      [
+        24316.4,
+        1526.9000000000015
+      ],
+      [
+        24349.7,
+        1525.2999999999993
+      ],
+      [
+        24366.4,
+        1524.9000000000015
+      ],
+      [
+        24399.7,
+        1525.2000000000007
+      ],
+      [
+        24416.4,
+        1525
+      ],
+      [
+        24449.7,
+        1524.5999999999985
+      ],
+      [
+        24466.4,
+        1522.9000000000015
+      ],
+      [
+        24483,
+        1523.5
+      ],
+      [
+        24499.8,
+        1522.2000000000007
+      ],
+      [
+        24516.4,
+        1523
+      ],
+      [
+        24533,
+        1521.5999999999985
+      ],
+      [
+        24549.7,
+        1521.2000000000007
+      ],
+      [
+        24583.1,
+        1536.5999999999985
+      ],
+      [
+        24599.8,
+        1519.2999999999993
+      ],
+      [
+        24633.1,
+        1519.5999999999985
+      ],
+      [
+        24649.7,
+        1519.2000000000007
+      ],
+      [
+        24683,
+        1519
+      ],
+      [
+        24733.1,
+        1535.699999999997
+      ],
+      [
+        24766.4,
+        1534.9000000000015
+      ],
+      [
+        24783.1,
+        1535.5
+      ],
+      [
+        24799.7,
+        1534.2000000000007
+      ],
+      [
+        24833,
+        1534.5
+      ],
+      [
+        24849.7,
+        1533.2000000000007
+      ],
+      [
+        24866.4,
+        1516.7999999999993
+      ],
+      [
+        24883,
+        1516.5999999999985
+      ],
+      [
+        24916.4,
+        1515.2000000000007
+      ],
+      [
+        24933.1,
+        1516.9000000000015
+      ],
+      [
+        24949.7,
+        1531.2000000000007
+      ],
+      [
+        24966.3,
+        1530.9000000000015
+      ],
+      [
+        24983,
+        1532.5999999999985
+      ],
+      [
+        24999.7,
+        1531.2000000000007
+      ],
+      [
+        25016.3,
+        1530.7999999999993
+      ],
+      [
+        25033,
+        1531.5
+      ],
+      [
+        25049.7,
+        1531.2000000000007
+      ],
+      [
+        25083.1,
+        1513.699999999997
+      ],
+      [
+        25116.3,
+        1512
+      ],
+      [
+        25149.7,
+        1512.5999999999985
+      ],
+      [
+        25166.4,
+        1528.7999999999993
+      ],
+      [
+        25199.7,
+        1529.5999999999985
+      ],
+      [
+        25216.4,
+        1528.9000000000015
+      ],
+      [
+        25233.1,
+        1529.5999999999985
+      ],
+      [
+        25266.3,
+        1527.9000000000015
+      ],
+      [
+        25299.7,
+        1527.2000000000007
+      ],
+      [
+        25333,
+        1525.5999999999985
+      ],
+      [
+        25366.4,
+        1523.7999999999993
+      ],
+      [
+        25383,
+        1524.699999999997
+      ],
+      [
+        25399.7,
+        1526.2000000000007
+      ],
+      [
+        25433,
+        1523.8999999999978
+      ],
+      [
+        25449.7,
+        1524.5999999999985
+      ],
+      [
+        25466.4,
+        1523.9000000000015
+      ],
+      [
+        25483,
+        1523.5999999999985
+      ],
+      [
+        25499.7,
+        1523.2000000000007
+      ],
+      [
+        25533.1,
+        1522.9000000000015
+      ],
+      [
+        25549.7,
+        1538.2999999999993
+      ],
+      [
+        25566.4,
+        1538
+      ],
+      [
+        25599.7,
+        1537.2999999999993
+      ],
+      [
+        25616.4,
+        1517.9000000000015
+      ],
+      [
+        25633.1,
+        1517.5
+      ],
+      [
+        25649.7,
+        1517.2999999999993
+      ],
+      [
+        25666.3,
+        1516.9000000000015
+      ],
+      [
+        25699.7,
+        1517.0999999999985
+      ],
+      [
+        25733,
+        1517.5
+      ],
+      [
+        25783,
+        1533.5999999999985
+      ],
+      [
+        25799.6,
+        1533.2000000000007
+      ],
+      [
+        25816.3,
+        1532.7999999999993
+      ],
+      [
+        25849.6,
+        1532.2000000000007
+      ],
+      [
+        25866.3,
+        1514.9000000000015
+      ],
+      [
+        25883,
+        1513.5
+      ],
+      [
+        25899.6,
+        1513.0999999999985
+      ],
+      [
+        25933,
+        1512.5999999999985
+      ],
+      [
+        25966.3,
+        1512.2000000000007
+      ],
+      [
+        25983,
+        1530.5999999999985
+      ],
+      [
+        25999.7,
+        1531.2999999999993
+      ],
+      [
+        26016.4,
+        1530.7999999999993
+      ],
+      [
+        26033,
+        1529.5
+      ],
+      [
+        26049.6,
+        1527.2000000000007
+      ],
+      [
+        26083,
+        1526.5999999999985
+      ],
+      [
+        26099.7,
+        1511.2999999999993
+      ],
+      [
+        26116.3,
+        1510
+      ],
+      [
+        26149.6,
+        1509.0999999999985
+      ],
+      [
+        26183,
+        1524.5999999999985
+      ],
+      [
+        26199.6,
+        1524.2000000000007
+      ],
+      [
+        26216.3,
+        1524.7999999999993
+      ],
+      [
+        26233,
+        1524.5
+      ],
+      [
+        26249.6,
+        1524.2000000000007
+      ],
+      [
+        26283,
+        1523.7999999999993
+      ],
+      [
+        26299.7,
+        1521.2000000000007
+      ],
+      [
+        26332.9,
+        1523.4000000000015
+      ],
+      [
+        26349.6,
+        1506.0999999999985
+      ],
+      [
+        26383,
+        1506
+      ],
+      [
+        26399.6,
+        1522.0999999999985
+      ],
+      [
+        26416.3,
+        1521
+      ],
+      [
+        26433,
+        1520.4000000000015
+      ],
+      [
+        26449.6,
+        1519.0999999999985
+      ],
+      [
+        26466.3,
+        1518.7999999999993
+      ],
+      [
+        26483,
+        1518.5999999999985
+      ],
+      [
+        26499.7,
+        1518.0999999999985
+      ],
+      [
+        26516.3,
+        1518.7999999999993
+      ],
+      [
+        26533,
+        1518.5
+      ],
+      [
+        26549.7,
+        1519.0999999999985
+      ],
+      [
+        26583,
+        1518.5999999999985
+      ],
+      [
+        26599.6,
+        1517.0999999999985
+      ],
+      [
+        26616.3,
+        1516.7999999999993
+      ],
+      [
+        26633,
+        1517.5
+      ],
+      [
+        26666.3,
+        1516.7999999999993
+      ],
+      [
+        26683,
+        1517.5
+      ],
+      [
+        26699.6,
+        1518.0999999999985
+      ],
+      [
+        26716.3,
+        1517.8999999999978
+      ],
+      [
+        26799.7,
+        1532.0999999999985
+      ],
+      [
+        26816.3,
+        1530.7999999999993
+      ],
+      [
+        26833,
+        1512.4000000000015
+      ],
+      [
+        26866.3,
+        1514.2000000000007
+      ],
+      [
+        26883,
+        1513.7999999999993
+      ],
+      [
+        26899.7,
+        1514.2999999999993
+      ],
+      [
+        26916.3,
+        1512.8999999999978
+      ],
+      [
+        26949.7,
+        1513.0999999999985
+      ],
+      [
+        26966.3,
+        1512.7999999999993
+      ],
+      [
+        26999.6,
+        1527.0999999999985
+      ],
+      [
+        27032.9,
+        1527.4000000000015
+      ],
+      [
+        27049.7,
+        1528.2000000000007
+      ],
+      [
+        27083,
+        1526.5
+      ],
+      [
+        27116.3,
+        1508.7999999999993
+      ],
+      [
+        27149.6,
+        1509.5
+      ],
+      [
+        27166.3,
+        1509.199999999997
+      ],
+      [
+        27183,
+        1524.5
+      ],
+      [
+        27199.6,
+        1523.199999999997
+      ],
+      [
+        27216.3,
+        1523.7999999999993
+      ],
+      [
+        27249.6,
+        1523.2000000000007
+      ],
+      [
+        27266.3,
+        1522.7999999999993
+      ],
+      [
+        27283,
+        1519.5
+      ],
+      [
+        27299.6,
+        1522.2000000000007
+      ],
+      [
+        27316.3,
+        1521.8999999999978
+      ],
+      [
+        27332.9,
+        1521.4000000000015
+      ],
+      [
+        27349.6,
+        1521.0999999999985
+      ],
+      [
+        27366.3,
+        1519.7999999999993
+      ],
+      [
+        27383,
+        1521.5999999999985
+      ],
+      [
+        27399.6,
+        1520.0999999999985
+      ],
+      [
+        27416.3,
+        1519.7999999999993
+      ],
+      [
+        27433,
+        1519.5
+      ],
+      [
+        27466.3,
+        1518.7999999999993
+      ],
+      [
+        27482.9,
+        1516.4000000000015
+      ],
+      [
+        27499.6,
+        1518.199999999997
+      ],
+      [
+        27516.3,
+        1518.7999999999993
+      ],
+      [
+        27532.9,
+        1518.4000000000015
+      ],
+      [
+        27549.6,
+        1518.0999999999985
+      ],
+      [
+        27566.3,
+        1517.7999999999993
+      ],
+      [
+        27599.6,
+        1517.0999999999985
+      ],
+      [
+        27616.3,
+        1517.7999999999993
+      ],
+      [
+        27649.6,
+        1516.0999999999985
+      ],
+      [
+        27666.3,
+        1516.7999999999993
+      ],
+      [
+        27699.6,
+        1516.0999999999985
+      ],
+      [
+        27732.9,
+        1515.4000000000015
+      ],
+      [
+        27749.6,
+        1516
+      ],
+      [
+        27766.3,
+        1515.7999999999993
+      ],
+      [
+        27783,
+        1515.4000000000015
+      ],
+      [
+        27816.2,
+        1530.7999999999993
+      ],
+      [
+        27832.9,
+        1531.5
+      ],
+      [
+        27849.6,
+        1531.199999999997
+      ],
+      [
+        27866.2,
+        1512.7999999999993
+      ],
+      [
+        27882.9,
+        1513.5
+      ],
+      [
+        27899.5,
+        1513.0999999999985
+      ],
+      [
+        27916.3,
+        1512.7999999999993
+      ],
+      [
+        27932.9,
+        1510.4000000000015
+      ],
+      [
+        27949.6,
+        1510.0999999999985
+      ],
+      [
+        27966.2,
+        1510.7999999999993
+      ],
+      [
+        27982.9,
+        1510.5
+      ],
+      [
+        27999.5,
+        1510.0999999999985
+      ],
+      [
+        28016.2,
+        1510.7000000000007
+      ],
+      [
+        28049.6,
+        1526
+      ],
+      [
+        28066.3,
+        1525.7000000000007
+      ],
+      [
+        28099.5,
+        1509.0999999999985
+      ],
+      [
+        28116.2,
+        1509.7999999999993
+      ],
+      [
+        28132.9,
+        1507.4000000000015
+      ],
+      [
+        28149.5,
+        1508.199999999997
+      ],
+      [
+        28183,
+        1507.4000000000015
+      ],
+      [
+        28199.6,
+        1508.199999999997
+      ],
+      [
+        28216.2,
+        1504.7999999999993
+      ],
+      [
+        28232.9,
+        1505.4000000000015
+      ],
+      [
+        28249.6,
+        1507.199999999997
+      ],
+      [
+        28282.9,
+        1522.4000000000015
+      ],
+      [
+        28299.6,
+        1522.199999999997
+      ],
+      [
+        28316.3,
+        1519.7999999999993
+      ],
+      [
+        28332.9,
+        1521.5
+      ],
+      [
+        28349.6,
+        1520.0999999999985
+      ],
+      [
+        28366.2,
+        1502.7999999999993
+      ],
+      [
+        28382.9,
+        1502.4000000000015
+      ],
+      [
+        28399.6,
+        1502.0999999999985
+      ],
+      [
+        28416.3,
+        1502.7000000000007
+      ],
+      [
+        28449.5,
+        1502.199999999997
+      ],
+      [
+        28482.9,
+        1516.5
+      ],
+      [
+        28516.3,
+        1516.7999999999993
+      ],
+      [
+        28532.9,
+        1517.5
+      ],
+      [
+        28549.6,
+        1517
+      ],
+      [
+        28566.2,
+        1517.7000000000007
+      ],
+      [
+        28582.9,
+        1517.4000000000015
+      ],
+      [
+        28616.2,
+        1498.7999999999993
+      ],
+      [
+        28632.9,
+        1499.4000000000015
+      ],
+      [
+        28649.6,
+        1501.0999999999985
+      ],
+      [
+        28682.9,
+        1516.5
+      ],
+      [
+        28716.2,
+        1516.0999999999985
+      ],
+      [
+        28732.9,
+        1515.4000000000015
+      ],
+      [
+        28766.2,
+        1514
+      ],
+      [
+        28816.2,
+        1564.7000000000007
+      ],
+      [
+        28849.6,
+        1514.0999999999985
+      ],
+      [
+        28866.2,
+        1511.7000000000007
+      ],
+      [
+        28882.9,
+        1512.4000000000015
+      ],
+      [
+        28899.6,
+        1512.199999999997
+      ],
+      [
+        28916.2,
+        1512.7999999999993
+      ],
+      [
+        28932.9,
+        1511.4000000000015
+      ],
+      [
+        28966.2,
+        1511
+      ],
+      [
+        28982.9,
+        1510.5
+      ],
+      [
+        28999.6,
+        1510
+      ],
+      [
+        29016.2,
+        1509.7999999999993
+      ],
+      [
+        29049.6,
+        1509.4000000000015
+      ],
+      [
+        29082.9,
+        1525.4000000000015
+      ],
+      [
+        29099.6,
+        1508
+      ],
+      [
+        29116.2,
+        1506.7999999999993
+      ],
+      [
+        29149.6,
+        1507.0999999999985
+      ],
+      [
+        29166.2,
+        1506.7000000000007
+      ],
+      [
+        29182.8,
+        1507.4000000000015
+      ],
+      [
+        29199.5,
+        1506
+      ],
+      [
+        29232.9,
+        1505.4000000000015
+      ],
+      [
+        29249.6,
+        1506.0999999999985
+      ],
+      [
+        29282.8,
+        1521.4000000000015
+      ],
+      [
+        29299.5,
+        1521.0999999999985
+      ],
+      [
+        29316.2,
+        1520.7000000000007
+      ],
+      [
+        29332.9,
+        1521.4000000000015
+      ],
+      [
+        29349.5,
+        1505.0999999999985
+      ],
+      [
+        29366.2,
+        1503.7000000000007
+      ],
+      [
+        29382.9,
+        1503.4000000000015
+      ],
+      [
+        29416.2,
+        1503.7000000000007
+      ],
+      [
+        29432.8,
+        1502.2999999999993
+      ],
+      [
+        29449.5,
+        1502
+      ],
+      [
+        29482.9,
+        1518.3999999999978
+      ],
+      [
+        29499.5,
+        1518.0999999999985
+      ],
+      [
+        29516.1,
+        1517.7999999999993
+      ],
+      [
+        29549.5,
+        1517
+      ],
+      [
+        29566.2,
+        1515.7000000000007
+      ],
+      [
+        29582.9,
+        1515.3999999999978
+      ],
+      [
+        29599.5,
+        1516
+      ],
+      [
+        29616.2,
+        1497.7000000000007
+      ],
+      [
+        29649.5,
+        1497.2999999999993
+      ],
+      [
+        29666.2,
+        1497.7000000000007
+      ],
+      [
+        29699.5,
+        1498.5
+      ],
+      [
+        29716.2,
+        1497
+      ],
+      [
+        29732.8,
+        1513.2999999999993
+      ],
+      [
+        29749.6,
+        1512
+      ],
+      [
+        29766.2,
+        1512.5999999999985
+      ],
+      [
+        29799.5,
+        1512
+      ],
+      [
+        29832.8,
+        1512.2999999999993
+      ],
+      [
+        29866.1,
+        1492.5999999999985
+      ],
+      [
+        29899.5,
+        1493.2999999999993
+      ],
+      [
+        29916.2,
+        1508.5999999999985
+      ],
+      [
+        29932.9,
+        1508.2999999999993
+      ],
+      [
+        29949.5,
+        1508
+      ],
+      [
+        29982.8,
+        1507.4000000000015
+      ],
+      [
+        29999.5,
+        1507
+      ],
+      [
+        30016.1,
+        1507.7000000000007
+      ],
+      [
+        30032.8,
+        1506.3999999999978
+      ],
+      [
+        30066.1,
+        1506.7000000000007
+      ],
+      [
+        30099.5,
+        1506
+      ],
+      [
+        30132.8,
+        1504.7999999999993
+      ],
+      [
+        30149.5,
+        1505
+      ],
+      [
+        30182.9,
+        1504.5999999999985
+      ],
+      [
+        30199.5,
+        1505
+      ],
+      [
+        30232.8,
+        1503.4000000000015
+      ],
+      [
+        30249.5,
+        1504
+      ],
+      [
+        30266.2,
+        1502.5999999999985
+      ],
+      [
+        30282.8,
+        1502.2999999999993
+      ],
+      [
+        30299.5,
+        1503
+      ],
+      [
+        30316.2,
+        1501.7999999999993
+      ],
+      [
+        30332.8,
+        1502.4000000000015
+      ],
+      [
+        30349.5,
+        1501
+      ],
+      [
+        30382.9,
+        1485.7999999999993
+      ],
+      [
+        30399.5,
+        1501
+      ],
+      [
+        30416.1,
+        1501.7999999999993
+      ],
+      [
+        30449.5,
+        1501.2999999999993
+      ],
+      [
+        30466.1,
+        1500
+      ],
+      [
+        30482.8,
+        1499.2999999999993
+      ],
+      [
+        30516.1,
+        1498.5999999999985
+      ],
+      [
+        30532.8,
+        1497.2999999999993
+      ],
+      [
+        30549.5,
+        1499
+      ],
+      [
+        30582.8,
+        1496.5999999999985
+      ],
+      [
+        30599.5,
+        1497.2999999999993
+      ],
+      [
+        30616.1,
+        1496
+      ],
+      [
+        30632.9,
+        1495.3999999999978
+      ],
+      [
+        30666.1,
+        1494.7000000000007
+      ],
+      [
+        30682.8,
+        1495.2999999999993
+      ],
+      [
+        30716.1,
+        1493.7000000000007
+      ],
+      [
+        30732.8,
+        1494.3999999999978
+      ],
+      [
+        30749.5,
+        1493.0999999999985
+      ],
+      [
+        30766.1,
+        1494.7000000000007
+      ],
+      [
+        30799.5,
+        1510
+      ],
+      [
+        30816.2,
+        1511.7999999999993
+      ],
+      [
+        30832.8,
+        1510.3999999999978
+      ],
+      [
+        30866.2,
+        1511
+      ],
+      [
+        30882.8,
+        1493.5999999999985
+      ],
+      [
+        30899.5,
+        1492.9000000000015
+      ],
+      [
+        30916.1,
+        1491.7000000000007
+      ],
+      [
+        30949.4,
+        1492
+      ],
+      [
+        30966.2,
+        1492.5999999999985
+      ],
+      [
+        30982.8,
+        1491.2999999999993
+      ],
+      [
+        30999.5,
+        1489.9000000000015
+      ],
+      [
+        31032.8,
+        1489.5999999999985
+      ],
+      [
+        31049.5,
+        1506
+      ],
+      [
+        31066.2,
+        1506.7000000000007
+      ],
+      [
+        31082.8,
+        1506.2999999999993
+      ]
+    ],
+    "err": ""
+  },
+  "transport_cc": true
+}

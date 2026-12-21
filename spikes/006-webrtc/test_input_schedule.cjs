@@ -1,0 +1,6 @@
+// Run the viewer's actual event handlers on a fake clock. No OS input.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(__dirname+'/immediate.html','utf8').split('}else{ let q=')[1].split('\n6|')[0].split('\n }')[0];
+const calls=[],acks=[],timers=[];let v={addEventListener(){},clientWidth:1920,clientHeight:1080};let c={ended:false,v,frames:1,moves:0,pc:{connectionState:'connected'},mark(){},inputDC:{readyState:"open",bufferedAmount:0,send:s=>calls.push(JSON.parse(s))},queueMicrotask,setInterval:(f,n)=>timers.push([f,n]),post:()=>{throw Error('viewer HTTP input forbidden')}};
+vm.runInNewContext('let q='+src,c);const tick=()=>new Promise(r=>setImmediate(r));
+(async()=>{let key={preventDefault(){},keyCode:87};c.onkeydown(key);await tick();assert.equal(calls.length,1,'keydown waits for polling timer');c.onkeyup(key);await tick();assert.equal(calls.length,2,'keyup must not wait for previous ACK');assert.deepEqual(JSON.parse(JSON.stringify(calls)),[[1,[['k',87,1]]],[2,[['k',87,0]]]]);console.log('PASS: immediate keydown, serialized keyup, no polling tick required')})().catch(e=>{console.error(e.message);process.exitCode=1});

@@ -1,0 +1,34 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+#< CLIXML
+<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>ÕýÔÚ×¼±¸Ê×´ÎÊ¹ÓÃÄ£¿é¡£</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>New-ScheduledTaskAction -Execute 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' -Argument '--no-first-run --no-default-browser-check --autoplay-policy=no-user-gesture-required --user-data-dir=C:/Users/Administrator/AppData/Local/hermes/cache/scratch/s32-129584d15d --disable-background-timer-throttling --disable-renderer-backgrounding --disable-features=msEdgeFirstRunExperience --disable-features=WebRtcHideLocalIpsWithMdns --start-maximized --app=http://127.0.0.1:8804/5d5f006100d4b3a7ca2f0b611c1d6ebb/wait#game';$pr=New-ScheduledTaskPrincipal -UserId Administrator -LogonType Interactive;Register-ScheduledTask -TaskName s32-129584d15d -Action $a -Principal $pr -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) | Out-Null;Start-ScheduledTask -TaskName s32-129584d15d</AV><AI>275339757</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 1/1</SD></PR></MS></Obj><Obj S="progress" RefId="2"><TNRef RefId="0" /><MS><I64 N="SourceId">3</I64><PR N="Record"><AV>New-ScheduledTaskPrincipal -UserId Administrator -LogonType Interactive;Register-ScheduledTask -TaskName s32-129584d15d -Action $a -Principal $pr -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) | Out-Null;Start-ScheduledTask -TaskName s32-129584d15d</AV><AI>343852970</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 1/1</SD></PR></MS></Obj><Obj S="progress" RefId="3"><TNRef RefId="0" /><MS><I64 N="SourceId">4</I64><PR N="Record"><AV>New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) | Out-Null;Start-ScheduledTask -TaskName s32-129584d15d</AV><AI>405450783</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 1/1</SD></PR></MS></Obj><Obj S="progress" RefId="4"><TNRef RefId="0" /><MS><I64 N="SourceId">5</I64><PR N="Record"><AV>Register-ScheduledTask -TaskName s32-129584d15d -Action $a -Principal $pr -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) | Out-Null;Start-ScheduledTask -TaskName s32-129584d15d</AV><AI>1820069544</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 1/1</SD></PR></MS></Obj><Obj S="progress" RefId="5"><TNRef RefId="0" /><MS><I64 N="SourceId">6</I64><PR N="Record"><AV>Start-ScheduledTask -TaskName s32-129584d15d</AV><AI>270415407</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 1/1</SD></PR></MS></Obj></Objs>** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+#< CLIXML
+<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>ÕýÔÚ×¼±¸Ê×´ÎÊ¹ÓÃÄ£¿é¡£</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>Unregister-ScheduledTask -TaskName s32-129584d15d -Confirm:$false -ErrorAction SilentlyContinue;$p='C:/Users/Administrator/AppData/Local/hermes/cache/scratch/s32-129584d15d';Get-CimInstance Win32_Process -Filter "Name='msedge.exe'"|Where-Object {$_.CommandLine -like ('*'+$p+'*')}|ForEach-Object {Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue};Start-Sleep -Milliseconds 700;if(Test-Path $p){Remove-Item -LiteralPath $p -Recurse -Force};if(Test-Path $p){exit 1}</AV><AI>1996219522</AI><Nil /><PI>-1</PI><PC>100</PC><T>Completed</T><SR>0</SR><SD>ÒÑÍê³É 2/2</SD></PR></MS></Obj><Obj S="progress" RefId="2"><TNRef RefId="0" /><MS><I64 N="SourceId">3</I64><PR N="Record"><AV>ÕýÔÚ×¼±¸Ê×´ÎÊ¹ÓÃÄ£¿é¡£</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="3"><TNRef RefId="0" /><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>ÕýÔÚ×¼±¸Ê×´ÎÊ¹ÓÃÄ£¿é¡£</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="4"><TNRef RefId="0" /><MS><I64 N="SourceId">4</I64><PR N="Record"><AV>ÕýÔÚ×¼±¸Ê×´ÎÊ¹ÓÃÄ£¿é¡£</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 7715)
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\http\server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\http\server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\hermes\projects\remote-control\spikes\006-webrtc\immediate_peer.py", line 44, in do_GET
+    while block:=enc.stderr.read1(65536):self.wfile.write(block)
+                                         ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] è¿œç¨‹ä¸»æœºå¼ºè¿«å…³é—­äº†ä¸€ä¸ªçŽ°æœ‰çš„è¿žæŽ¥ã€‚
+----------------------------------------

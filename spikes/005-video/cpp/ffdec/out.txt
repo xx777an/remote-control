@@ -1,0 +1,11 @@
+input 522906 bytes
+d3d11va device: 0
+decoder h264 threads=1 low_delay=1
+frame 0  from packet pts=0  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=19
+frame 1  from packet pts=1  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=18
+frame 2  from packet pts=2  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=17
+frame 3  from packet pts=3  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=18
+frame 4  from packet pts=4  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=17
+frame 5  from packet pts=5  delay=0 frames  fmt=d3d11  tex=00000083a983f6f0 sub=18
+packets=7 frames=7  avg delay=0.00 frames  worst=0
+delay histogram 0..7+: 7 0 0 0 0 0 0 0

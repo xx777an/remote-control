@@ -1,0 +1,5 @@
+!netsh advfirewall firewall delete rule name=hermes-rtc-8850
+netsh advfirewall firewall add rule name=hermes-rtc-8850 dir=in action=allow protocol=TCP localport=8850 profile=any
+!netsh advfirewall firewall delete rule name=hermes-rtc-8860
+netsh advfirewall firewall add rule name=hermes-rtc-8860 dir=in action=allow protocol=TCP localport=8860 profile=any
+netsh advfirewall firewall show rule name=hermes-rtc-8850

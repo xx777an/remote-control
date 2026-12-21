@@ -1,0 +1,35 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {ClipboardFixture} = require('./clipboard_fixture.js');
+
+test('both opt in; text flows both ways without echo; stale and oversized data denied', () => {
+  const ab = [], ba = [], atA = [], atB = [];
+  const a = new ClipboardFixture(p => ab.push(p), t => atA.push(t));
+  const b = new ClipboardFixture(p => ba.push(p), t => atB.push(t));
+  const drain = () => { while (ab.length) b.receive(ab.shift()); while (ba.length) a.receive(ba.shift()); };
+  assert.equal(a.copy('不可发'), false);
+  a.enable(true); drain();
+  assert.equal(a.copy('不可发'), false);
+  b.enable(true); drain();
+  assert.equal(a.copy('中文\n第二行'), true);
+  const old = ab[0];
+  drain();
+  assert.deepEqual(atB, ['中文\n第二行']);
+  b.receive(old);
+  assert.equal(ba.length, 0);
+  assert.deepEqual(atB, ['中文\n第二行']);
+  assert.equal(b.copy('回程🙂\r\n末尾'), true); drain();
+  assert.deepEqual(atA, ['回程🙂\r\n末尾']);
+  assert.equal(a.copy('中'.repeat(6000)), false);
+  assert.equal(a.copy('\ud800'), false);
+  assert.equal(a.copy('尚在途'), true);
+  const delayed = ab.shift();
+  b.enable(false); b.enable(true); drain();
+  b.receive(delayed);
+  assert.deepEqual(atB, ['中文\n第二行']);
+  b.enable(false); drain();
+  assert.equal(a.copy('已关闭'), false);
+  a.reset(); b.reset();
+  b.receive(old);
+  assert.equal(atB.length, 1);
+});

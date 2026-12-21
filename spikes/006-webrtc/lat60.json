@@ -1,0 +1,20 @@
+{
+  "tx": {
+    "trace": [],
+    "ended": "",
+    "err": "",
+    "frames": 0,
+    "peak": 0,
+    "rows": [
+      [
+        5601.100000008941,
+        0
+      ]
+    ],
+    "pulses": [],
+    "dims": [],
+    "visible": "visible"
+  },
+  "rx": "timeout",
+  "transport_cc": false
+}
