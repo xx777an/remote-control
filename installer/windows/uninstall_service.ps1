@@ -15,7 +15,9 @@ Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
 }
 
 $installer = Join-Path $pkgDir 'install_rtc_service.ps1'
-if (Test-Path -LiteralPath $installer) {
+$svc = Get-CimInstance Win32_Service -Filter "Name='HermesRtcSystemService'" -ErrorAction SilentlyContinue
+$svcBelongsHere = $svc -and $svc.PathName -and $svc.PathName.ToLowerInvariant().Contains($app.ToLowerInvariant())
+if ($svcBelongsHere -and (Test-Path -LiteralPath $installer)) {
     & (Join-Path $env:SystemRoot 'WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass -File $installer -Action uninstall -AppRoot $app -PackageDir $pkgDir | Out-Null
 }
 

@@ -242,9 +242,12 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
-    if RunServiceInstall() <> 0 then
-      MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\HermesRtc\\install.log，或重新运行安装程序。',
-             mbError, MB_OK);
+    if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
+    begin
+      if RunServiceInstall() <> 0 then
+        MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\HermesRtc\\install.log，或重新运行安装程序。',
+               mbError, MB_OK);
+    end;
   end;
 end;
 '''
