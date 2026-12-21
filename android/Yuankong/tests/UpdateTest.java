@@ -6,9 +6,9 @@ public class UpdateTest {
     public static void main(String[] args)throws Exception {
         ok(Release.newer(100,99));ok(!Release.newer(47,47));ok(!Release.newer(46,47));
         ok(!Release.valid(47,"0.47","../x.apk",234));
-        ok(!Release.valid(47,"0.47","HermesRemote-0.47.apk",0));
-        ok(!Release.valid(47,"0.47","HermesRemote-0.47.apk",Integer.MAX_VALUE));
-        ok(Release.valid(47,"0.47","HermesRemote-0.47.apk",200000));
+        ok(!Release.valid(47,"0.47","yuankong-mobile-0.47.apk",0));
+        ok(!Release.valid(47,"0.47","yuankong-mobile-0.47.apk",Integer.MAX_VALUE));
+        ok(Release.valid(47,"0.47","yuankong-mobile-0.47.apk",200000));
         if(args.length>0) {
             byte[] data=java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[0]));
             byte[] sig=java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[1]));

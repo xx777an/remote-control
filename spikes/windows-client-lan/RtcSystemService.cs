@@ -1,4 +1,4 @@
-// Hermes remote-control SYSTEM service host.
+// Yuankong desktop SYSTEM service host.
 // Runs as a Windows service (LocalSystem, automatic start). Accepts only local
 // Administrators/SYSTEM ACL-protected queue requests and launches a child into
 // the active console session with a SYSTEM token. This proves the service +
@@ -22,7 +22,7 @@ class RtcSystemService : ServiceBase
     readonly string managedConfig;
     public RtcSystemService(string queueDir, string managedConfig)
     {
-        ServiceName = "HermesRtcSystemService";
+        ServiceName = "YuankongService";
         CanStop = true;
         CanPauseAndContinue = false;
         AutoLog = true;
@@ -39,7 +39,7 @@ class RtcSystemService : ServiceBase
     }
     public static void Main(string[] args)
     {
-        string queue = @"C:\ProgramData\HermesRtc\syshost";
+        string queue = @"C:\ProgramData\Yuankong\syshost";
         string managed = "";
         bool console = false;
         for (int i = 0; i < args.Length; i++)
@@ -62,7 +62,7 @@ class RtcSystemService : ServiceBase
 
 class QueueWorker
 {
-    const string QueueDefault = @"C:\ProgramData\HermesRtc\syshost";
+    const string QueueDefault = @"C:\ProgramData\Yuankong\syshost";
     readonly string queueDir;
     readonly string managedConfig;
     readonly object logLock = new object();

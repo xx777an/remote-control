@@ -1,14 +1,14 @@
-"""Fetch and apply a custom Hermes Remote server profile on Windows.
+"""Fetch and apply a custom Yuankong server profile on Windows.
 
 Usage (run elevated):
     runtime\\python.exe rtc_apply_server.py --url https://rtc.example.com:9444 --token TOKEN
     runtime\\python.exe rtc_apply_server.py --clear
 
 Writes:
-    C:\\ProgramData\\HermesRtc\\server.json            (URL + token + cached config)
-    C:\\ProgramData\\HermesRtc\\android-gateway\\       (per-server gateway TLS pair)
+    C:\\ProgramData\\Yuankong\\server.json            (URL + token + cached config)
+    C:\\ProgramData\\Yuankong\\android-gateway\\       (per-server gateway TLS pair)
 and adds/removes the managed "android" gateway process in managed.json.
-The caller is responsible for restarting HermesRtcSystemService/app afterwards.
+The caller is responsible for restarting YuankongSystemService/app afterwards.
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import rtc_server_config as cfgmod  # noqa: E402
 
-DATA_ROOT = Path(os.environ.get('RTC_DATA_DIR', r'C:\ProgramData\HermesRtc'))
+DATA_ROOT = Path(os.environ.get('RTC_DATA_DIR', r'C:\ProgramData\Yuankong'))
 
 
 def write_json_atomic(path: Path, obj):

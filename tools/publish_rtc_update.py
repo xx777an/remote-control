@@ -70,7 +70,7 @@ def publish_android(args):
     tool = project / 'spikes/003-android/.tools'
     kit = tool / 'build-zip/android-15'
     java = next((tool / 'jdk-zip').glob('jdk-*')) / 'bin/java.exe'
-    apk = project / 'android/HermesRemote/out/HermesRemote-debug.apk'
+    apk = project / 'android/Yuankong/out/yuankong-mobile-debug.apk'
     def output(*cmd):
         return subprocess.check_output(list(map(str, cmd)), timeout=40).decode('utf8', 'replace')
     if args.file or not re.fullmatch(r'[0-9]{1,6}(?:\.[0-9]{1,6}){1,3}', args.version) or len(args.notes.encode('utf-16le'))>1600:
@@ -89,7 +89,7 @@ def publish_android(args):
         if re.findall(r'certificate SHA-256 digest: ([a-f0-9]+)', signers) != ['46d7219bba574468f9668a9d4090f16e2b72972b56ead68e9aaed12fb44e585b']:
             raise SystemExit('Wrong APK signer')
     code = int(info[1])
-    name = 'HermesRemote-%s.apk' % args.version
+    name = 'yuankong-mobile-%s.apk' % args.version
     digest = hashlib.sha256(content).hexdigest()
     metadata = dict(package='cn.xjann.remote', code=code, version=args.version, file=name,
                     size=len(content), sha256=digest, notes=args.notes)

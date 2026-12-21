@@ -1,4 +1,4 @@
-"""Standalone Hermes Remote server supervisor + /rtc-config endpoint.
+"""Standalone Yuankong server supervisor + /rtc-config endpoint.
 
 Runs three services from one Python runtime:
   * rtc_directory.py  (127.0.0.1:directory_port)  /rtc-dir
@@ -99,7 +99,7 @@ class ConfigHandler(BaseHTTPRequestHandler):
         public_url = str(cfg.get('public_url') or '').rstrip('/')
         doc = {
             'protocol': 1,
-            'name': str(cfg.get('name') or 'Hermes Remote Server'),
+            'name': str(cfg.get('name') or '远控服务端'),
             'base_url': public_url,
             'directory': public_url + '/rtc-dir',
             'account': public_url + '/rtc-account',
@@ -222,7 +222,7 @@ def run_children(cfg, cfg_path, app_root):
 
 def main():
     ap = argparse.ArgumentParser()
-    default_cfg = r'C:\ProgramData\HermesRtcServer\server.json' if os.name == 'nt' else 'server.json'
+    default_cfg = r'C:\ProgramData\YuankongServer\server.json' if os.name == 'nt' else 'server.json'
     ap.add_argument('--config', default=os.environ.get('RTC_SERVER_CONFIG', default_cfg))
     ap.add_argument('--app-root', default=os.environ.get('RTC_SERVER_APP_ROOT', str(HERE)))
     args = ap.parse_args()

@@ -20,7 +20,7 @@ except ImportError:  # the engine is copied into a per-session folder; never let
         @staticmethod
         def path(name):
             base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-            folder = os.path.join(base, 'HermesRemote', 'logs')
+            folder = os.path.join(base, 'Yuankong', 'logs')
             try:
                 os.makedirs(folder, exist_ok=True)
             except OSError:
@@ -501,7 +501,7 @@ class Feed:
         self.listeners = []
         self.params = b''          # cached SPS/PPS (or HEVC VPS/SPS/PPS), prepended per client
         self.hevc = False
-        self.av1 = os.environ.get('HERMES_VIDEO_CODEC', '').strip() == 'av1'
+        self.av1 = os.environ.get('YUANKONG_VIDEO_CODEC', '').strip() == 'av1'
         self._h264_params = False
         self._hevc_types = set()
         self.push_gap = PushGap()
@@ -607,7 +607,7 @@ udp_need_params = set()
 
 def udp_log(msg):
     try:
-        folder = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'HermesRemote', 'logs')
+        folder = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'), 'Yuankong', 'logs')
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'udp.log'), 'a', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + msg + '\n')
@@ -1474,7 +1474,7 @@ def current_display_mode(dev):
 
 def _display_baseline_path():
     base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-    folder = os.path.join(base, 'HermesRtc')
+    folder = os.path.join(base, 'Yuankong')
     try:
         os.makedirs(folder, exist_ok=True)
     except OSError:

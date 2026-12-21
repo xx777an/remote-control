@@ -1,4 +1,4 @@
-"""Build the Windows installer for Hermes Remote (Windows 2026.12.21.163).
+"""Build the Windows desktop installer for 远控桌面端 (yuankong desktop).
 
 The installer payload is assembled from the repository sources plus the clean
 runtime assets that live next to an existing install (runtime/, viewer/,
@@ -24,7 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.1'
+DEFAULT_VERSION = '2026.12.22.2'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -62,12 +62,20 @@ APP_DIRS = {
 }
 
 REPO_APP_FILES = {
-    'lan_numeric_backend.py': WIN_SRC,
-    'rtc_android_gateway.py': TOOLS,
-    'rtc_server_config.py': TOOLS,
-    'rtc_apply_server.py': TOOLS,
-    'rtc_account_client.py': TOOLS,
-    'rtc_remote_update.py': TOOLS,
+    'lan_numeric_backend.py': WIN_SRC / 'lan_numeric_backend.py',
+    'rtc_android_gateway.py': TOOLS / 'rtc_android_gateway.py',
+    'rtc_server_config.py': TOOLS / 'rtc_server_config.py',
+    'rtc_apply_server.py': TOOLS / 'rtc_apply_server.py',
+    'rtc_account_client.py': TOOLS / 'rtc_account_client.py',
+    'rtc_remote_update.py': TOOLS / 'rtc_remote_update.py',
+    'rtc_wake.py': TOOLS / 'rtc_wake.py',
+    'nat_map.py': WIN_SRC / 'nat_map.py',
+    'engine/tools/input_server.py': TOOLS / 'input_server.py',
+    'engine/tools/input_supervisor.py': TOOLS / 'input_supervisor.py',
+    'engine/tools/native_stream.py': TOOLS / 'native_stream.py',
+    'engine/tools/rtc_logs.py': TOOLS / 'rtc_logs.py',
+    'features/clipboard_text.py': TOOLS / 'clipboard_text.py',
+    'features/clipboard_virtual.dll': TOOLS / 'clipboard_virtual.dll',
 }
 
 SERVICE_PKG_FILES = [
@@ -110,7 +118,7 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
     text = ui_exe.read_bytes().decode('utf-16le', 'ignore')
     if version not in text:
         raise SystemExit(f'UI exe does not embed version {version}')
-    shutil.copy2(ui_exe, app / 'RemoteClientLanTrial.exe')
+    shutil.copy2(ui_exe, app / 'yuankong-desktop.exe')
     shutil.copy2(WIN_SRC / 'out' / 'RtcSystemService.exe', app / 'RtcSystemService.exe')
     shutil.copy2(WIN_SRC / 'out' / 'RtcSystemService.exe', payload / 'service-pkg' / 'RtcSystemService.exe')
     shutil.copy2(WIN_SRC / 'firewall_setup.ps1', app / 'firewall_setup.ps1')
@@ -119,12 +127,6 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
         src = runtime_root / name
         if not src.is_file():
             raise SystemExit('missing runtime file: ' + str(src))
-        shutil.copy2(src, app / name)
-
-    for name, src_dir in REPO_APP_FILES.items():
-        src = src_dir / name
-        if not src.is_file():
-            raise SystemExit('missing repo app file: ' + str(src))
         shutil.copy2(src, app / name)
 
     for rel, names in APP_DIRS.items():
@@ -146,6 +148,14 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
         for f in fs:
             shutil.copy2(Path(dp) / f, app / 'runtime' / rel / f)
 
+    for name, src in REPO_APP_FILES.items():
+        src = Path(src)
+        if not src.is_file():
+            raise SystemExit('missing repo app file: ' + str(src))
+        dst = app / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+
     for name in SERVICE_PKG_FILES:
         src = TOOLS / name
         if not src.is_file():
@@ -159,37 +169,37 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
     # Small validation of the embedded Python runtime.
     run([app / 'runtime' / 'python.exe', '-c', 'import cryptography, win32crypt, win32file, ssl; print("RUNTIME_OK")'], cwd=app)
     (app / '使用说明.txt').write_text(
-        'Hermes 远控（Windows ' + version + '）\n'
-        '1. 双击桌面「Hermes 远控」打开主面板。\n'
+        '远控桌面端（Windows ' + version + '）\n'
+        '1. 双击桌面「远控桌面端」打开主面板。\n'
         '2. 默认是局域网工具：无需任何中心服务器，局域网点对点连接即可。\n'
-        '3. 跨网络使用时，请先部署独立的 Hermes 远控服务端；然后在「设置 → 自定义服务器」填写服务器地址和访问令牌。\n'
+        '3. 跨网络使用时，请先部署独立的远控服务端；然后在「设置 → 自定义服务器」填写服务器地址和访问令牌。\n'
         '4. 手机端连接需要先给 Windows 端配置自定义服务器（会下载该服务器的手机网关证书）。\n'
         '5. 电脑锁屏、注销或停在登录界面时，后台服务仍可接受连接。\n'
-        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\HermesRtc 与当前用户数据）；'
+        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\Yuankong 与当前用户数据）；'
         '如需彻底清除请手动删除相关目录。\n', encoding='utf-8-sig')
     return app, payload
 
 
 def write_iss(stage: Path, version: str, out_exe: Path, keep_stage: bool):
-    iss = stage.parent / 'HermesRemote.iss'
+    iss = stage.parent / 'YuankongDesktop.iss'
     app_dir = str(stage / 'app').replace('/', '\\')
     payload_dir = str(stage / 'payload').replace('/', '\\')
     out_dir = str(out_exe.parent).replace('/', '\\')
     base = out_exe.stem
     icon = str(WIN_SRC / 'app.ico').replace('/', '\\')
     # Inno Setup script. Paths are absolute inside the local build tree.
-    content = f'''#define MyAppName "Hermes 远控"
+    content = f'''#define MyAppName "远控桌面端"
 #define MyAppVersion "{version}"
-#define MyAppPublisher "Hermes"
-#define MyAppExeName "RemoteClientLanTrial.exe"
+#define MyAppPublisher "yuankong"
+#define MyAppExeName "yuankong-desktop.exe"
 
 [Setup]
-AppId={{{{A6B6C30F-7D0A-4C5B-9E2B-1A6D8E0F4C21}}}}
+AppId={{{{E3F1C7A2-9B4D-4E6F-8A31-7C2D5B9E4F10}}}}
 AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
-DefaultDirName={{autopf}}\\HermesRemote
+DefaultDirName={{autopf}}\\Yuankong
 DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
@@ -210,19 +220,19 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional icons:"
-Name: "launchapp"; Description: "Launch Hermes Remote after installation"; GroupDescription: "After installation:"; Flags: unchecked
+Name: "launchapp"; Description: "Launch 远控桌面端 after installation"; GroupDescription: "After installation:"; Flags: unchecked
 
 [Files]
 Source: "{app_dir}\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{payload_dir}\\*"; DestDir: "{{app}}\\_payload"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{{autoprograms}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Comment: "Hermes 远控"
+Name: "{{autoprograms}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Comment: "远控桌面端"
 Name: "{{autodesktop}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Tasks: desktopicon
-Name: "{{autoprograms}}\\卸载 Hermes 远控"; Filename: "{{uninstallexe}}"
+Name: "{{autoprograms}}\\卸载 远控桌面端"; Filename: "{{uninstallexe}}"
 
 [Run]
-Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "Launch Hermes Remote"; Flags: nowait postinstall skipifsilent; Tasks: launchapp
+Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "Launch 远控桌面端"; Flags: nowait postinstall skipifsilent; Tasks: launchapp
 
 [UninstallRun]
 Filename: "{{sys}}\\WindowsPowerShell\\v1.0\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\uninstall_service.ps1"" -AppDir ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "HermesRemoteStopService"
@@ -250,7 +260,7 @@ begin
     if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
     begin
       if RunServiceInstall() <> 0 then
-        MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\HermesRtc\\install.log，或重新运行安装程序。',
+        MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\Yuankong\\install.log，或重新运行安装程序。',
                mbError, MB_OK);
     end;
   end;
@@ -275,7 +285,7 @@ def main():
     stage.mkdir(parents=True)
     compile_windows()
     build_stage(runtime_root, stage, args.version)
-    out_exe = Path(args.output) if args.output else (DIST / f'HermesRemote-Setup-{args.version}.exe')
+    out_exe = Path(args.output) if args.output else (DIST / f'yuankong-desktop-setup-{args.version}.exe')
     iss = write_iss(stage, args.version, out_exe, args.keep_stage)
     if not ISCC.is_file():
         raise SystemExit('Inno Setup ISCC.exe not found: ' + str(ISCC))

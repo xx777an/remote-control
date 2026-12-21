@@ -81,7 +81,7 @@ public final class MobileAudio {
                         if ("console".equals(error)) { stopped("电脑未登录，声音不可用"); return; }
                         stopped("电脑声音不可用"); return;
                     }
-                    android.util.Log.i("HermesRemote", "audio handshake ok");
+                    android.util.Log.i("Yuankong", "audio handshake ok");
                     socket = s;
                     wait = 500;
                     int packetsRead = 0;
@@ -99,9 +99,9 @@ public final class MobileAudio {
                                 try {
                                     player = new Player(body);
                                     player.start();
-                                    android.util.Log.i("HermesRemote", "audio player ready");
+                                    android.util.Log.i("Yuankong", "audio player ready");
                                 } catch (Throwable t) {
-                                    android.util.Log.w("HermesRemote", "audio player failed " + t.getClass().getSimpleName());
+                                    android.util.Log.w("Yuankong", "audio player failed " + t.getClass().getSimpleName());
                                     stopped("手机无法播放电脑声音"); return;
                                 }
                             }
@@ -112,7 +112,7 @@ public final class MobileAudio {
                             player.enqueue(body);
                             packetsRead++;
                             if (packetsRead == 1 || packetsRead == 100)
-                                android.util.Log.i("HermesRemote", "audio packets " + packetsRead);
+                                android.util.Log.i("Yuankong", "audio packets " + packetsRead);
                         }
                     }
                 } catch (Exception e) {
@@ -193,7 +193,7 @@ public final class MobileAudio {
         }
 
         void decode() {
-            android.util.Log.i("HermesRemote", "audio decode thread");
+            android.util.Log.i("Yuankong", "audio decode thread");
             long pts = 0;
             byte[] pending = null;
             int outputs = 0;
@@ -215,7 +215,7 @@ public final class MobileAudio {
                             b.clear();
                             b.put(pending);
                             codec.queueInputBuffer(in, 0, pending.length, pts, 0);
-                            if (pts == 0) android.util.Log.i("HermesRemote", "audio fed " + pending.length);
+                            if (pts == 0) android.util.Log.i("Yuankong", "audio fed " + pending.length);
                             pts += 10000;
                         }
                         pending = null;
@@ -223,7 +223,7 @@ public final class MobileAudio {
                     while (true) {
                         int out = codec.dequeueOutputBuffer(info, 0);
                         if (out >= 0) {
-                            if (outputs == 0) android.util.Log.i("HermesRemote", "audio first out size=" + info.size);
+                            if (outputs == 0) android.util.Log.i("Yuankong", "audio first out size=" + info.size);
                             ByteBuffer ob = codec.getOutputBuffer(out);
                             if (ob != null && info.size > 0) {
                                 byte[] pcm = new byte[info.size];
@@ -232,7 +232,7 @@ public final class MobileAudio {
                                 track.write(pcm, 0, pcm.length);
                                 outputs++;
                                 if (outputs == 1 || outputs == 50)
-                                    android.util.Log.i("HermesRemote", "audio pcm outputs " + outputs);
+                                    android.util.Log.i("Yuankong", "audio pcm outputs " + outputs);
                             }
                             codec.releaseOutputBuffer(out, false);
                         } else {
@@ -243,7 +243,7 @@ public final class MobileAudio {
                 }
             } catch (InterruptedException ignored) {
             } catch (Exception e) {
-                if (running) android.util.Log.w("HermesRemote", "audio decode stopped " + e.getClass().getSimpleName());
+                if (running) android.util.Log.w("Yuankong", "audio decode stopped " + e.getClass().getSimpleName());
             }
         }
 

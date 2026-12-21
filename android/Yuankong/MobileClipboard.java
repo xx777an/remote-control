@@ -331,7 +331,7 @@ public final class MobileClipboard {
                             if (!sig.equals(ignoreMediaSig)) {
                                 boolean ok = sendLocalMedia(conn);
                                 conn.seen = null;
-                                android.util.Log.i("HermesRemote", "clipboard media sent ok=" + ok);
+                                android.util.Log.i("Yuankong", "clipboard media sent ok=" + ok);
                             }
                         }
                         String text = localText();
@@ -340,7 +340,7 @@ public final class MobileClipboard {
                                 if (validText(text)) {
                                     conn.seen = text;
                                     conn.send(TEXT, text);
-                                    android.util.Log.i("HermesRemote", "clipboard sent " + text.length());
+                                    android.util.Log.i("Yuankong", "clipboard sent " + text.length());
                                 }
                             }
                             if (SystemClock.elapsedRealtime() - conn.lastWrite >= 2000) conn.send(HEARTBEAT, null);
@@ -489,7 +489,7 @@ public final class MobileClipboard {
                 return false;
             } catch (Exception e) {
                 try { if (in != null) in.close(); } catch (Exception ignored) {}
-                android.util.Log.w("HermesRemote", "clipboard send media: " + e.getClass().getSimpleName());
+                android.util.Log.w("Yuankong", "clipboard send media: " + e.getClass().getSimpleName());
                 return false;
             }
         }
@@ -516,7 +516,7 @@ public final class MobileClipboard {
                 ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm == null) return false;
                 cm.setPrimaryClip(ClipData.newPlainText("", text));
-                android.util.Log.i("HermesRemote", "clipboard applied " + text.length());
+                android.util.Log.i("Yuankong", "clipboard applied " + text.length());
                 return true;
             } catch (RuntimeException e) {
                 return false;
@@ -556,12 +556,12 @@ public final class MobileClipboard {
                 if (cm == null) return false;
                 ClipData clip = null;
                 for (Uri u : uris) {
-                    if (clip == null) clip = ClipData.newUri(ctx.getContentResolver(), "HermesRemote", u);
+                    if (clip == null) clip = ClipData.newUri(ctx.getContentResolver(), "远控手机端", u);
                     else clip.addItem(new ClipData.Item(u));
                 }
                 cm.setPrimaryClip(clip);
                 ignoreMediaSig = clipboardSig();
-                android.util.Log.i("HermesRemote", "clipboard media applied " + uris.size());
+                android.util.Log.i("Yuankong", "clipboard media applied " + uris.size());
                 return true;
             } catch (RuntimeException e) { return false; }
         }

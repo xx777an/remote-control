@@ -338,11 +338,11 @@ class Gateway:
             else:
                 os.environ.pop('RTC_HEADLESS_GDI', None)
             hp = False
-            os.environ['HERMES_VIDEO_CODEC'] = codec
-            os.environ['HERMES_ALLOW_HDR'] = '1' if allow_hdr else '0'
-            os.environ['HERMES_NVENC_SDR'] = '0'
-            os.environ['HERMES_LOW_LATENCY'] = '1'
-            os.environ['HERMES_HOST_POINTER'] = '1' if hp else '0'
+            os.environ['YUANKONG_VIDEO_CODEC'] = codec
+            os.environ['YUANKONG_ALLOW_HDR'] = '1' if allow_hdr else '0'
+            os.environ['YUANKONG_NVENC_SDR'] = '0'
+            os.environ['YUANKONG_LOW_LATENCY'] = '1'
+            os.environ['YUANKONG_HOST_POINTER'] = '1' if hp else '0'
             from lan_engine import ManagedEngine
             tools = os.path.join(self.app_root, 'engine', 'tools')
             encoder = os.path.join(self.app_root, 'viewer', 'vplenc-combined.exe')
@@ -1364,9 +1364,9 @@ def main():
     ap.add_argument('--port', type=int, default=9460)
     ap.add_argument('--cert', required=True)
     ap.add_argument('--key', required=True)
-    ap.add_argument('--service-json', default=r'C:\ProgramData\HermesRtc\service\service.json')
+    ap.add_argument('--service-json', default=r'C:\ProgramData\Yuankong\service\service.json')
     ap.add_argument('--app-root', default=r'C:\rtc-numeric\RemoteClientLanTrial')
-    ap.add_argument('--log', default=r'C:\ProgramData\HermesRtc\service\android-gateway.log')
+    ap.add_argument('--log', default=r'C:\ProgramData\Yuankong\service\android-gateway.log')
     args = ap.parse_args()
     gw = Gateway(args)
     asyncio.run(gw.run())

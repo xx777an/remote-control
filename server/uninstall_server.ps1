@@ -1,7 +1,7 @@
-param(
+﻿param(
     [string]$AppRoot = $PSScriptRoot,
-    [string]$DataDir = (Join-Path $env:ProgramData 'HermesRtcServer'),
-    [string]$ServiceName = 'HermesRtcServer',
+    [string]$DataDir = (Join-Path $env:ProgramData 'YuankongServer'),
+    [string]$ServiceName = 'YuankongServer',
     [int]$RelayPort = 9450,
     [switch]$PurgeData
 )
@@ -20,7 +20,7 @@ try {
     } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 } catch { }
 foreach ($proto in @('TCP', 'UDP')) {
-    Get-NetFirewallRule -DisplayName "HermesRemoteServer-Relay-$RelayPort-$proto" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
+    Get-NetFirewallRule -DisplayName "YuankongServer-Relay-$RelayPort-$proto" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
 }
 if ($PurgeData -and (Test-Path $DataDir)) {
     Remove-Item -Recurse -Force $DataDir -ErrorAction SilentlyContinue

@@ -71,8 +71,8 @@ import javax.net.ssl.X509TrustManager;
 public final class MainActivity extends Activity {
     static String srvBase = "", srvDirectory = "", srvDirToken = "", srvAccount = "", srvRelayHost = "", srvGatewayFp = "", srvUpdateAndroid = "", serverStatusText = "未配置服务器：当前为局域网模式", serverError = "";
     static int srvRelayPort = 9450;
-    static final String PREFS = "hermes_remote";
-    static final String KEY_ALIAS = "hermes_remote_local_aes";
+    static final String PREFS = "yuankong";
+    static final String KEY_ALIAS = "yuankong_local_aes";
     static int C_BG, C_DARK, C_TEXT, C_MUTED, C_ACCENT;
     static int C_CARD, C_INPUT_BG, C_INPUT_HINT, C_SUB, C_BORDER, C_DIVIDER, C_CHIP, C_KEY_BG, C_KEY_ACCENT_BG;
     static int C_ACCENT_SOFT, C_PANEL_SOFT, C_LOCK_BG, C_ERROR, C_OVERLAY, C_PANEL_BG, C_MENU_BG, C_BAR_BG, C_KB_BG, C_TRIGGER_BG;
@@ -317,7 +317,7 @@ public final class MainActivity extends Activity {
             if(cols==null)cols=new String[]{"_display_name","_size"};
             android.database.MatrixCursor c=new android.database.MatrixCursor(cols);
             android.database.MatrixCursor.RowBuilder row=c.newRow();
-            for(String k:cols){if("_display_name".equals(k))row.add("HermesRemote.apk");
+            for(String k:cols){if("_display_name".equals(k))row.add("yuankong-mobile.apk");
                 else if("_size".equals(k))row.add(file(getContext()).length());else row.add(null);}
             return c;
         }
@@ -923,7 +923,7 @@ public final class MainActivity extends Activity {
             if (h.length() > 0) h.setLength(h.length() - 1);
             clientCodecs = c.toString(); clientHdrCodecs = h.toString();
         } catch (Throwable ignored) { clientCodecs = "h264"; clientHdrCodecs = ""; }
-        Log.i("HermesRemote", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
+        Log.i("Yuankong", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
     }
     boolean supports10bitDecode(android.media.MediaCodecInfo ci, String type) {
         try {
@@ -1912,7 +1912,7 @@ public final class MainActivity extends Activity {
                 sock.setSoTimeout(fitting?45000:25000);
                 writeLine(sock.getOutputStream(), "QUALITY " + tk + " " + out + " " + action);
                 result = new JSONObject(readLine(sock.getInputStream()));
-            } catch (Exception ex) { Log.w("HermesRemote", "quality: " + ex.getClass().getSimpleName()); }
+            } catch (Exception ex) { Log.w("Yuankong", "quality: " + ex.getClass().getSimpleName()); }
             final JSONObject r = result;
             ui.post(() -> {
                 if (seq != qualitySeq || !connected || !tk.equals(token)) return;
@@ -2371,7 +2371,7 @@ public final class MainActivity extends Activity {
         if (!connected || token == null) return;
         if (!recovery.pending()) {
             recovery.begin(now46()); ui.postDelayed(deadlineCheck,60000);
-            Log.i("HermesRemote", "recovery started");
+            Log.i("Yuankong", "recovery started");
         }
         dropLinks();
         int id = newNetwork ? recovery.reroute() : recovery.retry();
@@ -2439,7 +2439,7 @@ public final class MainActivity extends Activity {
     void frameReady(SSLSocket video,int id) {
         if (streamSocket != video || !recovery.ready(id,now46())) return;
         ui.removeCallbacks(deadlineCheck); connLabel.setVisibility(View.GONE);
-        Log.i("HermesRemote", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
+        Log.i("Yuankong", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
         requestQuality("get");
         final SSLSocket owner=inputSocket;
         final String route=activeHost, code=activeCode;
@@ -2641,7 +2641,7 @@ public final class MainActivity extends Activity {
                 } else break;
             }
         } catch (Exception e) {
-            if (cursorSocket == s) Log.i("HermesRemote", "cursor ended " + e.getClass().getSimpleName());
+            if (cursorSocket == s) Log.i("Yuankong", "cursor ended " + e.getClass().getSimpleName());
         } finally { closeQuietly(s); }
     }
     CursorShape finishShape(int[] px, int w, int ht, int hx, int hy, boolean outline) {
@@ -3183,7 +3183,7 @@ public final class MainActivity extends Activity {
                         promoted=true;
                         ui.post(()->{if(streamSocket==s && !source.stopped){
                             paths.put(route,source.path());
-                            Log.i("HermesRemote","video direct ready "+source.path());
+                            Log.i("Yuankong","video direct ready "+source.path());
                         }});
                     }
                     drain.feed(packet,System.nanoTime());
@@ -3197,7 +3197,7 @@ public final class MainActivity extends Activity {
                     final String transport=source.label();
                     if(now-lastLog>=2000){
                         lastLog=now;
-                        Log.i("HermesRemote",String.format(java.util.Locale.US,
+                        Log.i("Yuankong",String.format(java.util.Locale.US,
                             "video %s %s rx=%.1f out=%.1f render=%.1f skip=%d decode=%.1fms receiveToSurface=%s gap=%s recvGap=%s cap=%dms q=%dms rtt=%.1fms",
                             transport,codec,rx,v.out*1000.0/ms,shown,v.dropped,v.decode,v.age>0?Math.round(v.age)+"ms":"—",v.gap>0?Math.round(v.gap)+"ms":"—",v.agap>0?Math.round(v.agap)+"ms":"—",cms,qms,rttMs));
                     }
@@ -3209,7 +3209,7 @@ public final class MainActivity extends Activity {
                             if(relaySinceMs==0)relaySinceMs=recNow;
                             else if(recNow-relaySinceMs>=6000 && recNow-lastUdpRetryMs>=18000 && udpRecoverTries<2){
                                 udpRecoverTries++; lastUdpRetryMs=recNow; relaySinceMs=0;
-                                Log.i("HermesRemote","video udp recover try="+udpRecoverTries);
+                                Log.i("Yuankong","video udp recover try="+udpRecoverTries);
                                 restartVideoStream();
                                 return;
                             }
@@ -3224,7 +3224,7 @@ public final class MainActivity extends Activity {
                     statT=now;received=0;bytes=cap=queue=0;
                 }
             }catch(Exception e){
-                if(streamSocket==s)Log.w("HermesRemote","decoder ended "+e.getClass().getSimpleName());
+                if(streamSocket==s)Log.w("Yuankong","decoder ended "+e.getClass().getSimpleName());
             }finally{
                 if(drain!=null)drain.stop();
                 if(mc!=null){try{mc.stop();}catch(Exception ignored){}try{mc.release();}catch(Exception ignored){}}
@@ -4419,7 +4419,7 @@ final class Release {
     static boolean newer(long offered,long installed){return offered>installed;}
     static boolean valid(int code,String name,String file,long size){
         return code>0 && name.matches("[0-9]{1,6}(\\.[0-9]{1,6}){1,3}") &&
-                file.equals("HermesRemote-"+name+".apk") && size>0 && size<=MAX;
+                file.equals("yuankong-mobile-"+name+".apk") && size>0 && size<=MAX;
     }
     static boolean signed(byte[] data,byte[] signature)throws Exception{
         java.security.Signature check=java.security.Signature.getInstance("SHA256withRSA");

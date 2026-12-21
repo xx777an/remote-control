@@ -266,7 +266,7 @@ def check_streams(dll, clipboard):
                 obj, C.byref(bad), C.byref(medium)) < 0
 
     def verify(obj, clipboard):
-        formats = ['Hermes.RemoteControl.ClipboardText.Owner.v1',
+        formats = ['Yuankong.ClipboardText.Owner.v1',
                    'ExcludeClipboardContentFromMonitorProcessing',
                    'FileGroupDescriptorW', 'FileContents', 'Preferred DropEffect']
         assert format_order(obj) == [register(name) for name in formats]

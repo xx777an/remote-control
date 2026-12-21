@@ -32,7 +32,7 @@ internal static class TrialFirewall
         using (var sha = SHA256.Create())
         {
             var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(Path.GetFullPath(root).TrimEnd('\\').ToLowerInvariant()));
-            var text = new StringBuilder("HermesRemoteClient-");
+            var text = new StringBuilder("YuankongClient-");
             for (int i = 0; i < 6; i++) text.Append(bytes[i].ToString("X2"));
             return text.ToString();
         }

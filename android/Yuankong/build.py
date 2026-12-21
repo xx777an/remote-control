@@ -1,6 +1,7 @@
-"""Build the native Hermes Remote Android client using the offline JDK/Android kit."""
+"""Build the native Yuankong mobile (Android) client using the offline JDK/Android kit."""
 import hashlib
 import os
+import shutil
 import subprocess
 import zipfile
 from pathlib import Path
@@ -27,6 +28,7 @@ def run(*args):
 
 
 classes = out / 'classes'
+shutil.rmtree(classes, ignore_errors=True)
 classes.mkdir(exist_ok=True)
 run(jdk / 'bin/javac.exe', '--release', '8', '-encoding', 'UTF-8', '-cp', str(platform), '-d', str(classes), 'MainActivity.java', 'MobileFiles.java', 'MobileClipboard.java', 'MobileAudio.java', 'ExternalInput.java', 'WakeSupport.java', 'PrivacyLink.java', 'ClipboardFilesProvider.java')
 jar = out / 'app.jar'
@@ -43,12 +45,12 @@ with zipfile.ZipFile(out / 'unsigned.apk', 'a', compression=zipfile.ZIP_STORED) 
     for dex in out.glob('classes*.dex'):
         archive.write(dex, dex.name)
 run(kit / 'zipalign.exe', '-P', '16', '-f', '4', str(out / 'unsigned.apk'), str(out / 'aligned.apk'))
-key = Path('hermes-remote.keystore')
+key = Path('yuankong.keystore')
 if not key.exists():
     run(jdk / 'bin/keytool.exe', '-genkeypair', '-keystore', str(key), '-storepass', 'android', '-keypass', 'android',
-        '-alias', 'hermes-remote', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '3650',
-        '-dname', 'CN=Hermes Remote Debug')
-apk = out / 'HermesRemote-debug.apk'
+        '-alias', 'yuankong', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '3650',
+        '-dname', 'CN=Yuankong Mobile')
+apk = out / 'yuankong-mobile-debug.apk'
 run(jdk / 'bin/java.exe', '-jar', str(kit / 'lib/apksigner.jar'), 'sign', '--ks', str(key), '--ks-pass', 'pass:android',
     '--out', str(apk), str(out / 'aligned.apk'))
 run(jdk / 'bin/java.exe', '-jar', str(kit / 'lib/apksigner.jar'), 'verify', '--verbose', str(apk))

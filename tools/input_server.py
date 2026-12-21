@@ -25,7 +25,7 @@ except ImportError:  # the engine is copied into a per-session folder; never let
         @staticmethod
         def path(name):
             base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-            folder = os.path.join(base, 'HermesRemote', 'logs')
+            folder = os.path.join(base, 'Yuankong', 'logs')
             try:
                 os.makedirs(folder, exist_ok=True)
             except OSError:

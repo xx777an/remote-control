@@ -136,7 +136,7 @@ def trigger_update(root=None, timeout=12):
             if latest not in pexe.decode('utf-16le', 'ignore'):
                 return {'ok': False, 'error': '更新包内主程序版本与目标版本不一致', 'current': cur}
         stamp = time.strftime('%Y%m%d%H%M%S')
-        task_name = 'HermesRtcRemoteUpdate-%s-%s' % (latest.replace('.', ''), stamp)
+        task_name = 'YuankongRemoteUpdate-%s-%s' % (latest.replace('.', ''), stamp)
         rb = root / 'rollback' / ('pre-' + latest + '-' + stamp)
         ps = work / 'apply.ps1'
         cleanup = "& schtasks.exe /Delete /TN " + _ps_quote(task_name) + " /F 1>$null 2>$null"
@@ -145,7 +145,7 @@ def trigger_update(root=None, timeout=12):
             "Set-Content -LiteralPath " + _ps_quote(str(work / 'apply-started.txt')) + " -Value (Get-Date -Format o) -Encoding UTF8",
             "Start-Sleep -Milliseconds 1200",
             "Get-Process RemoteClientLanTrial,ffdec_client,vplenc-combined -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
-            "$svcName='HermesRtcSystemService'",
+            "$svcName='YuankongService'",
             "$svc=Get-Service -Name $svcName -ErrorAction SilentlyContinue",
             "if($svc -and $svc.Status -ne 'Stopped'){ Stop-Service -Name $svcName -Force -ErrorAction SilentlyContinue; for($i=0;$i -lt 60;$i++){ if((Get-Service -Name $svcName -ea SilentlyContinue).Status -eq 'Stopped'){ break }; Start-Sleep -Milliseconds 500 } }",
             "if(Test-Path -LiteralPath " + _ps_quote(str(rb)) + "){ Remove-Item -LiteralPath " + _ps_quote(str(rb)) + " -Recurse -Force }",

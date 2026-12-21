@@ -50,7 +50,7 @@ def _view_udp_endpoint(lease):
 def tunnel_log(msg):
     try:
         folder = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'),
-                              'HermesRemote', 'logs')
+                              'Yuankong', 'logs')
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'udp-tunnel.log'), 'a', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + msg + '\n')
@@ -61,7 +61,7 @@ def tunnel_log(msg):
 def relay_log(msg):
     try:
         folder = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~'),
-                              'HermesRemote', 'logs')
+                              'Yuankong', 'logs')
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'relay-debug.log'), 'a', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + msg + '\n')

@@ -1,13 +1,13 @@
-"""Build the standalone Hermes Remote server installer (Windows).
+"""Build the standalone 远控服务端 (yuankong server) installer (Windows).
 
-Stage layout (installed to Program Files\\HermesRemoteServer):
+Stage layout (installed to Program Files\\YuankongServer):
   runtime/                  embedded Python runtime (from an existing install)
   rtc_server.py             supervisor + /rtc-config + HTTP router
   rtc_server_init.py        config/cert generator
   rtc_directory.py          directory service
   rtc_relay.py              relay service
   rtc_account.py            account service
-  RtcSystemService.exe      Windows service host (HermesRtcServer)
+  RtcSystemService.exe      Windows service host (YuankongServer)
   install_server.ps1        config generation + service registration
   uninstall_server.ps1
   show_access_token.py / show-access-token.bat
@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.1'
+DEFAULT_VERSION = '2026.12.22.2'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -76,17 +76,17 @@ def write_iss(stage: Path, version: str, out_exe: Path):
     out_dir = str(out_exe.parent).replace('/', '\\')
     stage_dir = str(stage).replace('/', '\\')
     base = out_exe.stem
-    content = f'''#define MyAppName "Hermes 远控服务端"
+    content = f'''#define MyAppName "远控服务端"
 #define MyAppVersion "{version}"
-#define MyAppPublisher "Hermes"
+#define MyAppPublisher "yuankong"
 
 [Setup]
-AppId={{{{B7C2E1A4-5D3F-4C6B-8E21-9F7D3A0C5B12}}}}
+AppId={{{{F4D2B8A1-6C3E-4A9D-B7F2-8E1C5A0D6B34}}}}
 AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
-DefaultDirName={{autopf}}\\\\HermesRemoteServer
+DefaultDirName={{autopf}}\\\\YuankongServer
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
@@ -120,12 +120,12 @@ begin
   ServerPage.Add('客户端访问地址（例如 https://rtc.example.com:9444）：', False);
   ServerPage.Add('中继公网地址（留空 = 自动使用 域名:9450）：', False);
   ServerPage.Add('服务器名称：', False);
-  ServerPage.Values[2] := 'Hermes Remote Server';
+  ServerPage.Values[2] := '远控服务端';
   if WizardSilent then
   begin
     ServerPage.Values[0] := ExpandConstant('{{param:PUBLICURL|}}');
     ServerPage.Values[1] := ExpandConstant('{{param:RELAYPUBLIC|}}');
-    ServerPage.Values[2] := ExpandConstant('{{param:SERVERNAME|Hermes Remote Server}}');
+    ServerPage.Values[2] := ExpandConstant('{{param:SERVERNAME|远控服务端}}');
   end;
 end;
 
@@ -151,7 +151,7 @@ begin
   begin
     Url := ExpandConstant('{{param:PUBLICURL|}}');
     Relay := ExpandConstant('{{param:RELAYPUBLIC|}}');
-    SrvName := ExpandConstant('{{param:SERVERNAME|Hermes Remote Server}}');
+    SrvName := ExpandConstant('{{param:SERVERNAME|远控服务端}}');
   end
   else
   begin
@@ -176,13 +176,13 @@ begin
     if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
     begin
       if RunServerInstall() <> 0 then
-        MsgBox('服务端初始化或服务安装失败。请查看 C:\\ProgramData\\HermesRtcServer\\install.log，或重新运行安装程序。',
+        MsgBox('服务端初始化或服务安装失败。请查看 C:\\ProgramData\\YuankongServer\\install.log，或重新运行安装程序。',
                mbError, MB_OK);
     end;
   end;
 end;
 '''
-    iss = stage.parent / 'HermesRemoteServer.iss'
+    iss = stage.parent / 'YuankongServer.iss'
     iss.write_text(content, encoding='utf-8-sig')
     return iss
 
@@ -198,7 +198,7 @@ def main():
     DIST.mkdir(exist_ok=True)
     stage = Path(os.environ.get('RTC_SERVER_STAGE', str(INST / 'out' / 'stage')))
     build_stage(runtime_root, stage)
-    out_exe = Path(args.output) if args.output else (DIST / f'HermesRemoteServer-Setup-{args.version}.exe')
+    out_exe = Path(args.output) if args.output else (DIST / f'yuankong-server-setup-{args.version}.exe')
     iss = write_iss(stage, args.version, out_exe)
     if not ISCC.is_file():
         raise SystemExit('Inno Setup ISCC.exe not found: ' + str(ISCC))

@@ -41,7 +41,7 @@ def udp_mac(secret, kind, code_bytes, ts):
 def log(msg):
     try:
         import os
-        folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'HermesRtc')
+        folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'Yuankong')
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'relay.log'), 'a', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S ') + msg + '\n')
@@ -536,7 +536,7 @@ async def main():
     udp_transport, _ = await loop.create_datagram_endpoint(make_udp, sock=udp_sock)
     udp_holder.append(None)
     stats_path = args.stats_file or os.path.join(
-        os.environ.get('ProgramData', r'C:\ProgramData'), 'HermesRtc', 'relay-stats.json')
+        os.environ.get('ProgramData', r'C:\ProgramData'), 'Yuankong', 'relay-stats.json')
     async def stats_loop():
         while True:
             try:
