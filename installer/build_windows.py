@@ -24,8 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.21.163'
-GATEWAY_FP = '3561e999ccba25e924cdbb22668740ea59b4647fd446dc9f07bc884988fea497'
+DEFAULT_VERSION = '2026.12.22.1'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -35,10 +34,8 @@ APP_FILES = [
     'lan_discovery.py', 'lan_engine.py',
     'lan_numeric_backend.py', 'lan_numeric_bridge.py', 'lan_numeric_ipc.py',
     'lan_numeric_state.py', 'nat_map.py',
-    'relay-nodes.txt', 'directory-auth.txt', 'relay-auth.txt',
-    'rtc_account.py', 'rtc_account_client.py', 'rtc_android_gateway.py',
-    'rtc_directory.py', 'rtc_mobile_console.py', 'rtc_mobile_files.py',
-    'rtc_relay.py', 'rtc_remote_update.py', 'rtc_turn.py', 'rtc_wake.py',
+    'rtc_account_client.py', 'rtc_android_gateway.py',
+    'rtc_mobile_files.py', 'rtc_remote_update.py', 'rtc_wake.py',
     'udp_tunnel.py',
 ]
 
@@ -62,6 +59,15 @@ APP_DIRS = {
         'ffdec_client.exe', 'swresample-7.dll', 'swscale-10.dll',
         'vplenc-combined.exe', 'vplenc-hybrid.exe',
     },
+}
+
+REPO_APP_FILES = {
+    'lan_numeric_backend.py': WIN_SRC,
+    'rtc_android_gateway.py': TOOLS,
+    'rtc_server_config.py': TOOLS,
+    'rtc_apply_server.py': TOOLS,
+    'rtc_account_client.py': TOOLS,
+    'rtc_remote_update.py': TOOLS,
 }
 
 SERVICE_PKG_FILES = [
@@ -97,7 +103,7 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
     app = stage / 'app'
     payload = stage / 'payload'
     for d in (app / 'runtime', app / 'features', app / 'viewer', app / 'engine' / 'tools',
-              payload / 'service-pkg', payload / 'gateway'):
+              payload / 'service-pkg'):
         d.mkdir(parents=True, exist_ok=True)
 
     ui_exe = WIN_SRC / 'out' / 'RemoteClientLanTrial.exe'
@@ -113,6 +119,12 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
         src = runtime_root / name
         if not src.is_file():
             raise SystemExit('missing runtime file: ' + str(src))
+        shutil.copy2(src, app / name)
+
+    for name, src_dir in REPO_APP_FILES.items():
+        src = src_dir / name
+        if not src.is_file():
+            raise SystemExit('missing repo app file: ' + str(src))
         shutil.copy2(src, app / name)
 
     for rel, names in APP_DIRS.items():
@@ -144,23 +156,16 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
     shutil.copy2(WIN_SRC / 'install_rtc_service.ps1' if (WIN_SRC / 'install_rtc_service.ps1').is_file() else TOOLS / 'install_rtc_service.ps1',
                  payload / 'service-pkg' / 'install_rtc_service.ps1')
 
-    # Gateway TLS material is shared by the Android client's pinned fingerprint.
-    gateway_src = Path(os.environ.get('RTC_GATEWAY_DIR', r'C:\ProgramData\HermesRtc\android-gateway'))
-    cert_pem = (gateway_src / 'cert.pem').read_bytes()
-    fp = hashlib.sha256(ssl.PEM_cert_to_DER_cert(cert_pem.decode('ascii'))).hexdigest()
-    if fp != GATEWAY_FP:
-        raise SystemExit('gateway certificate does not match Android GATEWAY_FP')
-    shutil.copy2(gateway_src / 'cert.pem', payload / 'gateway' / 'cert.pem')
-    shutil.copy2(gateway_src / 'key.pem', payload / 'gateway' / 'key.pem')
-
     # Small validation of the embedded Python runtime.
     run([app / 'runtime' / 'python.exe', '-c', 'import cryptography, win32crypt, win32file, ssl; print("RUNTIME_OK")'], cwd=app)
     (app / '使用说明.txt').write_text(
-        'Hermes 远控（Windows 2026.12.21.163）\n'
+        'Hermes 远控（Windows ' + version + '）\n'
         '1. 双击桌面「Hermes 远控」打开主面板。\n'
-        '2. 面板会显示本机设备码；在另一台电脑或手机「远控」中输入设备码和密码即可连接。\n'
-        '3. 电脑锁屏、注销或停在登录界面时，后台服务仍可接受连接。\n'
-        '4. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\HermesRtc 与当前用户数据）；'
+        '2. 默认是局域网工具：无需任何中心服务器，局域网点对点连接即可。\n'
+        '3. 跨网络使用时，请先部署独立的 Hermes 远控服务端；然后在「设置 → 自定义服务器」填写服务器地址和访问令牌。\n'
+        '4. 手机端连接需要先给 Windows 端配置自定义服务器（会下载该服务器的手机网关证书）。\n'
+        '5. 电脑锁屏、注销或停在登录界面时，后台服务仍可接受连接。\n'
+        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\HermesRtc 与当前用户数据）；'
         '如需彻底清除请手动删除相关目录。\n', encoding='utf-8-sig')
     return app, payload
 

@@ -95,13 +95,15 @@ final class WakeSupport {
 
     /** Ask the directory host (on the target's LAN) to broadcast the wake packet. */
     static boolean wakeViaDirectory(String code, String token) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL("https://" + MainActivity.HUB + ":9444/rtc-dir/wake").openConnection();
+        if (MainActivity.srvDirectory == null || MainActivity.srvDirectory.isEmpty()) throw new java.io.IOException("未配置服务器");
+        HttpURLConnection c = (HttpURLConnection) new URL(MainActivity.srvDirectory + "/wake").openConnection();
         c.setRequestMethod("POST");
         c.setInstanceFollowRedirects(false);
         c.setUseCaches(false);
         c.setConnectTimeout(5000);
         c.setReadTimeout(7000);
         c.setRequestProperty("Content-Type", "application/json");
+        if (MainActivity.srvDirToken != null && !MainActivity.srvDirToken.isEmpty()) c.setRequestProperty("X-Dir-Token", MainActivity.srvDirToken);
         c.setDoOutput(true);
         JSONObject body = new JSONObject();
         body.put("code", code);

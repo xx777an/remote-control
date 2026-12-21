@@ -14,6 +14,7 @@ LOCK = threading.Lock()
 ENTRIES = {}  # code -> (address, port, address6, port6, mono_time)
 WAKE = {}  # code -> (mac, token)
 WAKE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wake-registry.json')
+RELAY_AUTH_FILE = os.environ.get('RTC_RELAY_AUTH_FILE', '') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'relay-auth.txt')
 WAKE_RE = re.compile(r'^[0-9a-f]{64}$')
 MAC_RE = re.compile(r'^[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}$')
 WAKE_LAST = {}
@@ -145,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
                     if parse_qs(u.query).get('mobile') == ['1']:
                         # Only a single-use relay slot; live gateway TLS and login are still required.
                         try:
-                            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'relay-auth.txt'), 'rb') as f:
+                            with open(RELAY_AUTH_FILE, 'rb') as f:
                                 secret = f.read().strip()
                             if secret:
                                 reply['slot'] = mobile_ticket(secret, code, 'MDIAL')
@@ -232,8 +233,11 @@ def main():
     ap.add_argument('--host', default='0.0.0.0')
     ap.add_argument('--port', type=int, default=9081)
     ap.add_argument('--auth-file', default='')
+    ap.add_argument('--relay-auth-file', default=os.environ.get('RTC_RELAY_AUTH_FILE', ''))
     args = ap.parse_args()
-    global AUTH_TOKEN
+    global AUTH_TOKEN, RELAY_AUTH_FILE
+    if args.relay_auth_file:
+        RELAY_AUTH_FILE = args.relay_auth_file
     af = args.auth_file or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'directory-auth.txt')
     try:
         if os.path.isfile(af):

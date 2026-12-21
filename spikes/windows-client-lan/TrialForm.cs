@@ -107,8 +107,7 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.21.163";
-    const string UpdateBase = "http://192.168.6.2:9080/rtc-updates/";
+    internal const string AppVersion = "2026.12.22.1";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
     bool updating, serviceChecking;
@@ -161,6 +160,7 @@ internal sealed class TrialForm : Form
         if (numeric && !NumericDeviceCode(localCode)) throw new ArgumentException("Invalid numeric local code");
         this.backend = backend; this.store = store; this.localCode = localCode; this.offscreen = offscreen;
         this.numeric = numeric;
+        ServerConfig.Load();
         account = new TrialAccount(store, localCode, numeric);
         Text = "远控";
         Font = bodyFont;
@@ -597,11 +597,12 @@ internal sealed class TrialForm : Form
     }
     void ShowSettingsDialog()
     {
+        bool serverChanged = false;
         using (var dlg = new Form()) {
             dlg.HandleCreated += delegate { ApplyThemeTitleBar(dlg); };
             dlg.Text = "设置"; dlg.BackColor = ThemeBg;
             dlg.Font = bodyFont; dlg.AutoScaleMode = AutoScaleMode.None;
-            dlg.ClientSize = new Size(S(380), S(330));
+            dlg.ClientSize = new Size(S(380), S(486));
             dlg.FormBorderStyle = FormBorderStyle.FixedDialog; dlg.StartPosition = FormStartPosition.CenterParent;
             dlg.MinimizeBox = dlg.MaximizeBox = false; dlg.ShowInTaskbar = false;
             var title = LabelAt(dlg, "设置", 20, 16, 200, 28);
@@ -628,10 +629,33 @@ internal sealed class TrialForm : Form
             var darkRadio = new RadioButton { Text = "深色", Checked = currentMode == "dark", Font = bodyFont, ForeColor = ThemeText,
                 BackColor = Color.Transparent, AutoSize = false, Bounds = new Rectangle(S(210), S(220), S(70), S(24)) };
             dlg.Controls.Add(systemRadio); dlg.Controls.Add(lightRadio); dlg.Controls.Add(darkRadio);
-            var save = Btn(dlg, "保存", 20, 266, 110, 38); StylePrimary(save);
-            var cancel = Btn(dlg, "取消", 140, 266, 110, 38); StyleSecondary(cancel);
+
+            var serverLabel = LabelAt(dlg, "自定义服务器（留空 = 仅局域网模式）", 20, 256, 340, 20);
+            serverLabel.ForeColor = ThemeSecondary; serverLabel.Font = new Font("Microsoft YaHei UI", 8.5f);
+            var urlBox = new TextBox { Bounds = new Rectangle(S(20), S(280), S(340), S(26)), Font = bodyFont,
+                BackColor = ThemeInput, ForeColor = ThemeText, BorderStyle = BorderStyle.FixedSingle,
+                Text = ServerConfig.SavedUrl ?? "" };
+            dlg.Controls.Add(urlBox);
+            var tokenLabel = LabelAt(dlg, "访问令牌（服务器开启鉴权时填写）", 20, 314, 340, 18);
+            tokenLabel.ForeColor = ThemeSecondary; tokenLabel.Font = new Font("Microsoft YaHei UI", 8.5f);
+            var tokenBox = new TextBox { Bounds = new Rectangle(S(20), S(336), S(340), S(26)), Font = bodyFont,
+                BackColor = ThemeInput, ForeColor = ThemeText, BorderStyle = BorderStyle.FixedSingle,
+                UseSystemPasswordChar = true, Text = ServerConfig.SavedToken ?? "" };
+            dlg.Controls.Add(tokenBox);
+            var serverTip = LabelAt(dlg, ServerConfig.StatusText() + "；保存服务器后会重启远控生效。", 20, 370, 340, 32);
+            serverTip.ForeColor = ThemeSecondary; serverTip.Font = new Font("Microsoft YaHei UI", 8.5f);
+
+            var save = Btn(dlg, "保存", 20, 426, 110, 38); StylePrimary(save);
+            var cancel = Btn(dlg, "取消", 140, 426, 110, 38); StyleSecondary(cancel);
             save.Click += delegate {
                 try {
+                    string newUrl = (urlBox.Text ?? "").Trim();
+                    string newToken = (tokenBox.Text ?? "").Trim();
+                    if (newUrl != (ServerConfig.SavedUrl ?? "") || newToken != (ServerConfig.SavedToken ?? "")) {
+                        bool ok = newUrl.Length == 0 ? ServerConfig.Clear() : ServerConfig.Apply(newUrl, newToken);
+                        if (!ok) { MessageBox.Show(dlg, "服务器配置失败：" + ServerConfig.LastError, "设置"); return; }
+                        serverChanged = true;
+                    }
                     bool wasDark = darkTheme;
                     string wantMode = systemRadio.Checked ? "system" : (darkRadio.Checked ? "dark" : "light");
                     bool wantDark = wantMode == "dark" || (wantMode == "system" && SystemPrefersDark());
@@ -645,6 +669,11 @@ internal sealed class TrialForm : Form
             };
             cancel.Click += delegate { dlg.Close(); };
             dlg.ShowDialog(this);
+        }
+        if (serverChanged) {
+            try { if (RtcServiceExists()) RestartRtcService(); } catch (Exception) { }
+            MessageBox.Show(this, "服务器配置已保存，远控将重新启动以应用配置。", "设置");
+            Application.Restart();
         }
     }
     static bool AutoStartEnabled()
@@ -701,12 +730,17 @@ internal sealed class TrialForm : Form
     void CheckForUpdate()
     {
         if (updating) return;
+        string updateBase = ServerConfig.UpdateBase;
+        if (String.IsNullOrEmpty(updateBase)) {
+            MessageBox.Show(this, "未配置服务器，局域网模式下不支持在线更新。\n请在「设置」中填写自定义服务器地址。", "检查更新");
+            return;
+        }
         updating = true; UpdateButton.Enabled = false;
         Status.Text = "正在检查更新…";
         var worker = new System.Threading.Thread(new System.Threading.ThreadStart(delegate {
             string error = null, version = null, file = null, sha = null, notes = null, sig = null;
             try {
-                string json = HttpGet(UpdateBase + "version.json", 8000);
+                string json = HttpGet(updateBase + "version.json", 8000);
                 version = JsonField(json, "version"); file = JsonField(json, "file");
                 sha = JsonField(json, "sha256"); notes = JsonField(json, "notes"); sig = JsonField(json, "signature");
                 if (string.IsNullOrEmpty(sig) || !VerifyUpdateSignature(version + "|" + file + "|" + sha, sig))
@@ -783,7 +817,9 @@ internal sealed class TrialForm : Form
             Directory.CreateDirectory(dir);
             string zip = Path.Combine(dir, "update.zip");
             UpdateWindowState("正在下载新版本 " + version, "正在连接更新服务器…", 0);
-            var req = (HttpWebRequest)WebRequest.Create(UpdateBase + file);
+            string updateBase = ServerConfig.UpdateBase;
+            if (String.IsNullOrEmpty(updateBase)) throw new IOException("未配置服务器，无法下载更新");
+            var req = (HttpWebRequest)WebRequest.Create(updateBase + file);
             req.Timeout = 15000; req.ReadWriteTimeout = 30000; req.Proxy = null;
             using (var resp = (HttpWebResponse)req.GetResponse())
             using (var src = resp.GetResponseStream())
@@ -1291,7 +1327,7 @@ internal sealed class TrialForm : Form
         if (at >= 0) {
             code = raw.Substring(0, at).Trim();
             peerAddress = raw.Substring(at + 1).Trim();
-            if (!RemoteAddress(peerAddress)) { Status.Text = "跨网地址要填对方的内网 IPv4，例如 设备码@192.168.6.2"; return; }
+            if (!RemoteAddress(peerAddress)) { Status.Text = "跨网地址要填对方的内网 IPv4，格式为 设备码@对方内网IP"; return; }
         }
         if (!PeerCode(code) || code == localCode) { Status.Text = "请输入对方的完整设备码"; return; }
         if (usePassword && !SixDigits(Password.Text)) { Status.Text = "请输入对方的 6 位密码"; return; }
@@ -1765,8 +1801,12 @@ internal sealed class TrialForm : Form
     }
     static string DirectoryResolve(string code, bool mobile)
     {
+        string baseUrl = ServerConfig.DirectoryUrl;
+        if (String.IsNullOrEmpty(baseUrl)) return null;
         try {
-            var req = (HttpWebRequest)WebRequest.Create("https://hermes.xjann.cn:9444/rtc-dir/resolve?code=" + code + (mobile ? "&mobile=1" : ""));
+            var req = (HttpWebRequest)WebRequest.Create(baseUrl + "/resolve?code=" + code + (mobile ? "&mobile=1" : ""));
+            string dirToken = ServerConfig.DirectoryToken;
+            if (!String.IsNullOrEmpty(dirToken)) req.Headers["X-Dir-Token"] = dirToken;
             req.Timeout = 1500; req.ReadWriteTimeout = 1500; req.Proxy = null; req.KeepAlive = false;
             using (var resp = (HttpWebResponse)req.GetResponse())
             using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
@@ -1792,9 +1832,12 @@ internal sealed class TrialForm : Form
         if (!m.Success) return false;
         string slot = m.Groups[1].Value;
         if (!System.Text.RegularExpressions.Regex.IsMatch(slot, "^[0-9]{10}\\.[a-f0-9]{24}\\.[a-f0-9]{64}$")) return false;
+        string relayHost = ServerConfig.RelayHost;
+        int relayPort = ServerConfig.RelayPort;
+        if (String.IsNullOrEmpty(relayHost) || relayPort <= 0) return false;
         try {
             using (var tcp = new TcpClient()) {
-                var ar = tcp.BeginConnect("hermes.xjann.cn", 9450, null, null);
+                var ar = tcp.BeginConnect(relayHost, relayPort, null, null);
                 if (!ar.AsyncWaitHandle.WaitOne(1500)) return false;
                 tcp.EndConnect(ar);
                 tcp.ReceiveTimeout = 1800; tcp.SendTimeout = 1500;

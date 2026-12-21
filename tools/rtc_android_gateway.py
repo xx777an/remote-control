@@ -92,7 +92,25 @@ def mobile_ticket(secret, code, role, now=None):
 
 
 import hmac, struct, ipaddress
-MOBILE_RELAY = ('hermes.xjann.cn',9450)
+try:
+    import rtc_server_config as _server_cfg_mod
+    _SERVER_CFG = _server_cfg_mod.cached_config()
+except Exception:
+    _SERVER_CFG = {}
+
+
+def _mobile_relay_from_config():
+    env = os.environ.get('RTC_RELAY_ENDPOINTS', '').strip()
+    entries = [x.strip() for x in env.split(',') if x.strip()] if env else []
+    entries += [str(x) for x in (_SERVER_CFG.get('relay') or [])]
+    for item in entries:
+        host, _, port = item.rpartition(':')
+        if host and port.isdigit():
+            return host.strip('[]'), int(port)
+    return None
+
+
+MOBILE_RELAY = _mobile_relay_from_config()
 
 
 def mobile_endpoint(secret, body):
@@ -1103,7 +1121,7 @@ class Gateway:
         sock=route=feedback=None
         offer=False
         try:
-            if peer:
+            if peer and MOBILE_RELAY:
                 try:
                     sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
                     sock.setsockopt(socket.SOL_SOCKET,socket.SO_SNDBUF,2<<20)
@@ -1281,6 +1299,8 @@ class Gateway:
         # This process is the TLS server even on the outbound transport. Only
         # a signed registration crosses the relay before the end-to-end handshake.
         await asyncio.sleep(delay)
+        if not MOBILE_RELAY:
+            return
         loop=asyncio.get_running_loop()
         while True:
             sock=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
@@ -1327,7 +1347,9 @@ class Gateway:
             with suppress(OSError):
                 v6=await asyncio.start_server(self.handle,'::',self.args.port,ssl=ctx,ssl_handshake_timeout=6)
         with suppress(OSError):
-            with open(os.path.join(self.app_root,'relay-auth.txt'),'rb') as f: self.mobile_key=f.read().strip()
+            secret = os.environ.get('RTC_RELAY_SECRET', '') or str(_SERVER_CFG.get('relay_secret') or '')
+            if secret:
+                self.mobile_key = secret.encode('ascii')
         workers=[]
         if self.mobile_key and re.fullmatch('[0-9]{9}',self.code):
             workers=[asyncio.create_task(self.reverse_slot(ctx,i*.35)) for i in range(6)]

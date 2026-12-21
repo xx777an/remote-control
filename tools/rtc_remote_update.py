@@ -6,7 +6,7 @@ starts a detached self-update (same package layout as the desktop updater).
 import base64, hashlib, json, os, re, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
-UPDATE_BASE = os.environ.get('RTC_UPDATE_BASE', 'http://192.168.6.2:9080/rtc-updates/')
+UPDATE_BASE = os.environ.get('RTC_UPDATE_BASE', '')
 MODULUS_B64 = ('st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==')
 _EXPONENT = 65537
 _lock = threading.Lock()

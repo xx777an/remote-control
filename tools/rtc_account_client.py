@@ -39,13 +39,15 @@ def decrypt_secret(key, blob):
 
 
 class AccountClient:
-    def __init__(self, base='https://hermes.xjann.cn:9444/rtc-account', timeout=10):
+    def __init__(self, base='', timeout=10):
         self.base = base.rstrip('/')
         self.timeout = timeout
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.token = None
 
     def _request(self, method, path, body=None, token=True):
+        if not self.base:
+            raise RuntimeError('未配置服务器，无法使用账号功能')
         data = None
         headers = {}
         if body is not None:

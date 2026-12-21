@@ -69,8 +69,8 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 public final class MainActivity extends Activity {
-    static final String GATEWAY_FP = "3561e999ccba25e924cdbb22668740ea59b4647fd446dc9f07bc884988fea497";
-    static final String ACCOUNT_BASE = "https://hermes.xjann.cn:9444/rtc-account";
+    static String srvBase = "", srvDirectory = "", srvDirToken = "", srvAccount = "", srvRelayHost = "", srvGatewayFp = "", srvUpdateAndroid = "", serverStatusText = "未配置服务器：当前为局域网模式", serverError = "";
+    static int srvRelayPort = 9450;
     static final String PREFS = "hermes_remote";
     static final String KEY_ALIAS = "hermes_remote_local_aes";
     static int C_BG, C_DARK, C_TEXT, C_MUTED, C_ACCENT;
@@ -150,6 +150,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        loadServerPrefs(prefs);
         showNetBar = prefs.getBoolean("show_netbar", true);
         applyTheme();
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -183,7 +184,7 @@ public final class MainActivity extends Activity {
         root.addView(surface, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         touch = new TouchView(this);
         root.addView(touch, new FrameLayout.LayoutParams(-1, -1));
-        hostEdit = new EditText(this); hostEdit.setText(prefs.getString("last_host", "192.168.6.2"));
+        hostEdit = new EditText(this); hostEdit.setText(prefs.getString("last_host", ""));
         portEdit = new EditText(this); portEdit.setText(prefs.getString("last_port", "9460"));
         codeEdit = new EditText(this); codeEdit.setText(prefs.getString("last_code", ""));
         pwdEdit = new EditText(this);
@@ -424,6 +425,73 @@ public final class MainActivity extends Activity {
             Release r=pendingInstall;pendingInstall=null;offerInstall(r);
         }
     }
+    static String normalizeServerUrl(String value) {
+        value = value == null ? "" : value.trim();
+        while (value.endsWith("/")) value = value.substring(0, value.length() - 1);
+        if (value.isEmpty()) return "";
+        if (!value.contains("://")) value = "https://" + value;
+        if (!value.startsWith("http://") && !value.startsWith("https://")) throw new IllegalArgumentException("服务器地址必须以 http:// 或 https:// 开头");
+        return value;
+    }
+    static String readAll(InputStream in) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192]; int n;
+        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        return new String(out.toByteArray(), StandardCharsets.UTF_8);
+    }
+    static void loadServerPrefs(SharedPreferences p) {
+        srvBase = p.getString("server_url", "");
+        srvDirectory = p.getString("srv_directory", "");
+        srvDirToken = p.getString("srv_dir_token", "");
+        srvAccount = p.getString("srv_account", "");
+        srvRelayHost = p.getString("srv_relay_host", "");
+        srvRelayPort = p.getInt("srv_relay_port", 9450);
+        srvGatewayFp = p.getString("srv_gateway_fp", "").toLowerCase();
+        srvUpdateAndroid = p.getString("srv_update_android", "");
+        serverStatusText = srvBase.isEmpty() ? "未配置服务器：当前为局域网模式" : ("已配置服务器：" + srvBase);
+    }
+    static void clearServerPrefs(SharedPreferences p) {
+        p.edit().remove("server_url").remove("server_token").remove("srv_directory").remove("srv_dir_token")
+                .remove("srv_account").remove("srv_relay_host").remove("srv_relay_port")
+                .remove("srv_gateway_fp").remove("srv_update_android").apply();
+        loadServerPrefs(p);
+    }
+    static void saveServerConfig(SharedPreferences p, String url, String token) throws Exception {
+        String base = normalizeServerUrl(url);
+        if (base.isEmpty()) { clearServerPrefs(p); return; }
+        HttpURLConnection c = (HttpURLConnection) new URL(base + "/rtc-config").openConnection();
+        c.setConnectTimeout(8000); c.setReadTimeout(8000); c.setUseCaches(false);
+        if (token != null && !token.isEmpty()) c.setRequestProperty("X-Rtc-Token", token);
+        try {
+            int code = c.getResponseCode();
+            if (code != 200) throw new java.io.IOException(code == 401 || code == 403 ? "服务器拒绝了访问令牌" : ("服务器返回 HTTP " + code));
+            JSONObject o = new JSONObject(readAll(c.getInputStream()));
+            if (o.optInt("protocol", 0) != 1) throw new java.io.IOException("服务器配置协议不受支持");
+            String dir = o.optString("directory", ""); if (dir.isEmpty()) dir = base + "/rtc-dir";
+            String acct = o.optString("account", ""); if (acct.isEmpty()) acct = base + "/rtc-account";
+            String host = ""; int port = 9450;
+            JSONArray relay = o.optJSONArray("relay");
+            if (relay != null) {
+                for (int i = 0; i < relay.length(); i++) {
+                    String item = relay.optString(i, "").trim();
+                    if (item.isEmpty()) continue;
+                    int at = item.lastIndexOf(':');
+                    if (at > 0 && at < item.length() - 1 && item.substring(at + 1).matches("[0-9]{1,5}")) {
+                        host = item.substring(0, at); port = Integer.parseInt(item.substring(at + 1));
+                    } else { host = item; port = 9450; }
+                    break;
+                }
+            }
+            String fp = o.optString("gateway_fp", "").toLowerCase();
+            if (!fp.isEmpty() && !fp.matches("[0-9a-f]{64}")) throw new java.io.IOException("服务器网关证书指纹无效");
+            p.edit().putString("server_url", base).putString("server_token", token == null ? "" : token)
+                    .putString("srv_directory", dir).putString("srv_dir_token", o.optString("directory_token", ""))
+                    .putString("srv_account", acct).putString("srv_relay_host", host)
+                    .putInt("srv_relay_port", port).putString("srv_gateway_fp", fp)
+                    .putString("srv_update_android", o.optString("update_android", "").replaceAll("/+$", "")).apply();
+            loadServerPrefs(p);
+        } finally { c.disconnect(); }
+    }
     void showSettingsDialog() {
         final FrameLayout ov = dialogOverlay();
         LinearLayout card = dialogCard(ov);
@@ -453,6 +521,31 @@ public final class MainActivity extends Activity {
         tip.setText("跟随系统会随手机的白天/夜间模式自动切换；也可以手动固定一种配色。");
         tip.setTextColor(C_MUTED); tip.setTextSize(11); tip.setPadding(dp(2), dp(10), 0, dp(4));
         card.addView(tip);
+        menuSection(card,"自定义服务器（留空 = 仅局域网模式）");
+        final EditText sUrl = dialogInput("服务器地址，例如 https://rtc.example.com:9444", prefs.getString("server_url",""), false, false);
+        card.addView(sUrl, lp(-1, 46, 0));
+        final EditText sTok = dialogInput("访问令牌（服务器开启鉴权时填写）", prefs.getString("server_token",""), true, false);
+        LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-1, dp(46)); stp.setMargins(0, dp(6), 0, 0);
+        card.addView(sTok, stp);
+        final TextView srvTip = new TextView(this);
+        srvTip.setText(serverStatusText); srvTip.setTextColor(C_MUTED); srvTip.setTextSize(11);
+        srvTip.setPadding(dp(2), dp(8), dp(2), dp(2)); card.addView(srvTip);
+        TextView srvBtn = dialogButton("保存服务器配置", C_ACCENT, Color.WHITE);
+        srvBtn.setOnClickListener(v -> {
+            final String u = sUrl.getText().toString().trim();
+            final String tk = sTok.getText().toString().trim();
+            srvTip.setText("正在连接服务器...");
+            new Thread(() -> {
+                try {
+                    if (u.isEmpty()) clearServerPrefs(prefs); else saveServerConfig(prefs, u, tk);
+                    ui.post(() -> { toast(u.isEmpty() ? "已清除服务器，当前为局域网模式" : "服务器配置已保存"); root.removeView(ov); recreate(); });
+                } catch (Exception ex) {
+                    ui.post(() -> srvTip.setText("配置失败：" + ex.getMessage()));
+                }
+            }, "server-config").start();
+        });
+        LinearLayout.LayoutParams sbp = new LinearLayout.LayoutParams(-1, dp(44)); sbp.setMargins(0, dp(8), 0, 0);
+        card.addView(srvBtn, sbp);
         menuSection(card,"版本  "+installedApp().versionName);
         TextView check=dialogButton("检查更新",C_ACCENT_SOFT,C_ACCENT);
         check.setOnClickListener(v->{root.removeView(ov);checkUpdate();});
@@ -640,13 +733,14 @@ public final class MainActivity extends Activity {
             }
         });
     }
-    static final String HUB="hermes.xjann.cn";
     static final java.util.concurrent.ConcurrentHashMap<String,String> paths=new java.util.concurrent.ConcurrentHashMap<>();
     static final java.util.concurrent.ConcurrentHashMap<String,String> localFound=new java.util.concurrent.ConcurrentHashMap<>();
     static JSONObject directory(String code,boolean slot) throws Exception {
         if (!code.matches("[0-9]{9}")) throw new java.io.IOException("设备码格式不对");
-        HttpURLConnection c=(HttpURLConnection)new URL("https://"+HUB+":9444/rtc-dir/resolve?code="+code+(slot?"&mobile=1":"")).openConnection();
+        if(srvDirectory==null || srvDirectory.isEmpty()) throw new java.io.IOException("未配置服务器");
+        HttpURLConnection c=(HttpURLConnection)new URL(srvDirectory+"/resolve?code="+code+(slot?"&mobile=1":"")).openConnection();
         c.setInstanceFollowRedirects(false); c.setUseCaches(false); c.setConnectTimeout(1500);c.setReadTimeout(1800);
+        if(srvDirToken!=null && !srvDirToken.isEmpty()) c.setRequestProperty("X-Dir-Token", srvDirToken);
         try {
             if(c.getResponseCode()!=200)throw new java.io.IOException("设备未上线");
             try(InputStream in=c.getInputStream()){return new JSONObject(readLine(in));}
@@ -721,7 +815,8 @@ public final class MainActivity extends Activity {
     static SSLSocket relaySocket(String code) throws Exception {
         String slot=directory(code,true).getString("slot");
         if(!slot.matches("[0-9]{10}\\.[a-f0-9]{24}\\.[a-f0-9]{64}")) throw new java.io.IOException("中继凭据无效");
-        return secureChannel(HUB,"MDIAL "+code+" "+slot,5000);
+        if(srvRelayHost==null || srvRelayHost.isEmpty()) throw new java.io.IOException("未配置服务器中继");
+        return secureChannel(srvRelayHost,"MDIAL "+code+" "+slot,5000);
     }
     EditText hintField(String hint, String value, boolean password) {
         EditText e = new EditText(this);
@@ -911,8 +1006,9 @@ public final class MainActivity extends Activity {
         try {
             String slot=directory(code,true).getString("slot");
             if(!slot.matches("[0-9]{10}\\.[a-f0-9]{24}\\.[a-f0-9]{64}")) return false;
+            if(srvRelayHost==null || srvRelayHost.isEmpty()) return false;
             try (java.net.Socket s=new java.net.Socket()) {
-                s.connect(new java.net.InetSocketAddress(HUB,9450),1200);
+                s.connect(new java.net.InetSocketAddress(srvRelayHost,srvRelayPort),1200);
                 s.setSoTimeout(1400);
                 writeLine(s.getOutputStream(),"MDIAL "+code+" "+slot);
                 return "OK".equals(readLine(s.getInputStream()));
@@ -1249,7 +1345,7 @@ public final class MainActivity extends Activity {
     }
 
     void connectItem(JSONObject item) {
-        hostEdit.setText(item.optString("host", prefs.getString("last_host", "192.168.6.2")));
+        hostEdit.setText(item.optString("host", prefs.getString("last_host", "")));
         portEdit.setText(item.optString("port", prefs.getString("last_port", "9460")));
         codeEdit.setText(item.optString("code"));
         String pwd = decryptLocal(item.optString("pwd_enc"));
@@ -2727,10 +2823,10 @@ public final class MainActivity extends Activity {
                 u=new DatagramSocket();u.setReceiveBufferSize(4<<20);u.setSoTimeout(550);
                 byte[] q=new byte[42];new SecureRandom().nextBytes(q);
                 ByteBuffer.wrap(q).putInt(0x4d423435);
-                InetAddress hub=InetAddress.getByName(HUB);
-                u.send(new DatagramPacket(q,q.length,hub,9450));
+                InetAddress hub=InetAddress.getByName(srvRelayHost);
+                u.send(new DatagramPacket(q,q.length,hub,srvRelayPort));
                 DatagramPacket reply=new DatagramPacket(new byte[64],64);u.receive(reply);
-                if(reply.getLength()==42 && reply.getAddress().equals(hub) && reply.getPort()==9450 &&
+                if(reply.getLength()==42 && reply.getAddress().equals(hub) && reply.getPort()==srvRelayPort &&
                    java.util.Arrays.equals(java.util.Arrays.copyOf(q,16),java.util.Arrays.copyOf(reply.getData(),16)))proof=reply.getData();
             }catch(Exception ignored){}
             if(proof==null){writeLine(s.getOutputStream(),"STREAM "+session);return s.getInputStream();}
@@ -3481,7 +3577,7 @@ public final class MainActivity extends Activity {
                     byte[] d = MessageDigest.getInstance("SHA-256").digest(c[0].getEncoded());
                     StringBuilder sb = new StringBuilder();
                     for (byte x : d) sb.append(String.format("%02x", x));
-                    if (!GATEWAY_FP.equals(sb.toString())) throw new CertificateException("untrusted host");
+                    if (srvGatewayFp == null || srvGatewayFp.isEmpty() || !srvGatewayFp.equals(sb.toString())) throw new CertificateException("untrusted host");
                 } catch (CertificateException e) { throw e; }
                 catch (Exception e) { throw new CertificateException(e); }
             }
@@ -3490,7 +3586,8 @@ public final class MainActivity extends Activity {
         ctx.init(null, new TrustManager[]{tm}, new SecureRandom());
         java.net.Socket raw = new java.net.Socket();
         try {
-            raw.connect(new java.net.InetSocketAddress(host,hello==null?9460:9450),timeout);
+            if(hello!=null && (srvRelayHost==null || srvRelayHost.isEmpty())) throw new java.io.IOException("未配置服务器中继");
+            raw.connect(new java.net.InetSocketAddress(host,hello==null?9460:srvRelayPort),timeout);
             raw.setSoTimeout(timeout);raw.setTcpNoDelay(true);
             if(hello!=null){
                 writeLine(raw.getOutputStream(),hello);
@@ -3733,7 +3830,8 @@ public final class MainActivity extends Activity {
     }
     void syncAccountInBackground() { new Thread(this::syncAccount, "sync").start(); }
     JSONObject accountRequest(String method, String path, JSONObject body, String tok) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(ACCOUNT_BASE + path).openConnection();
+        if (srvAccount == null || srvAccount.isEmpty()) throw new Exception("未配置服务器，无法使用账号功能");
+        HttpURLConnection c = (HttpURLConnection) new URL(srvAccount + path).openConnection();
         c.setRequestMethod(method); c.setConnectTimeout(10000); c.setReadTimeout(15000);
         c.setRequestProperty("Content-Type", "application/json");
         if (tok != null) c.setRequestProperty("Authorization", "Bearer " + tok);
@@ -3802,7 +3900,7 @@ public final class MainActivity extends Activity {
                     String rp = ro.optString("secret_blob").isEmpty() ? "" : decryptSync(key, ro.optString("secret_blob"));
                     if (lo == null) {
                         lo = new JSONObject(); lo.put("code", code);
-                        lo.put("host", prefs.getString("last_host", "192.168.6.2"));
+                        lo.put("host", prefs.getString("last_host", ""));
                         lo.put("port", prefs.getString("last_port", "9460"));
                         lo.put("pwd_enc", rp.isEmpty() ? "" : encryptLocal(rp));
                         history.put(lo);
@@ -4313,7 +4411,7 @@ public final class MainActivity extends Activity {
 
 // Only signed metadata can select the app, build, filename, size and digest.
 final class Release {
-    static final String BASE="https://"+MainActivity.HUB+":9444/rtc-updates/android/";
+    static String base() { return MainActivity.srvUpdateAndroid == null || MainActivity.srvUpdateAndroid.isEmpty() ? "" : MainActivity.srvUpdateAndroid + "/"; }
     static final String KEY="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAst8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84wIDAQAB";
     static final int MAX=32*1024*1024;
     final String name,file,sha,notes;
@@ -4345,7 +4443,8 @@ final class Release {
     }
     interface Progress { void update(int percent)throws java.io.IOException; }
     static byte[] fetch(String file,int size,Progress progress)throws Exception{
-        javax.net.ssl.HttpsURLConnection c=(javax.net.ssl.HttpsURLConnection)new java.net.URL(BASE+file).openConnection();
+        if(base().isEmpty()) throw new java.io.IOException("未配置服务器更新地址");
+        javax.net.ssl.HttpsURLConnection c=(javax.net.ssl.HttpsURLConnection)new java.net.URL(base()+file).openConnection();
         c.setInstanceFollowRedirects(false); c.setUseCaches(false);
         c.setConnectTimeout(8000); c.setReadTimeout(12000); c.setRequestProperty("Accept-Encoding","identity");
         try {

@@ -165,40 +165,56 @@ def _relay_peer_endpoint(data):
     return ip, port
 
 
-_DIRECTORY_ENV = os.environ.get('RTC_DIRECTORY_URL', '')
-DIRECTORY_BASES = ([s.strip().rstrip('/') for s in _DIRECTORY_ENV.split(',') if s.strip()]
-                   if _DIRECTORY_ENV else [
-                       'http://192.168.6.2:9082/rtc-dir',
-                       'https://hermes.xjann.cn:9444/rtc-dir'])
-_DIRECTORY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 try:
-    _DIR_TOKEN = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'directory-auth.txt'), encoding='utf-8').read().strip()
-except OSError:
-    _DIR_TOKEN = ''
-_RELAY_ENV = os.environ.get('RTC_RELAY_ENDPOINTS', '')
+    import rtc_server_config as _server_cfg
+except Exception:
+    _server_cfg = None
+_SERVER_CFG = _server_cfg.cached_config() if _server_cfg else {}
+
+
+def _parse_relay_nodes(text):
+    nodes = []
+    for line in (text or '').splitlines():
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        host, port = line, '9083'
+        if line.startswith('[') and ']' in line:
+            host, rest = line[1:].split(']', 1)
+            if rest.startswith(':') and rest[1:].isdigit():
+                port = rest[1:]
+        elif line.count(':') == 1 and line.rsplit(':', 1)[1].isdigit():
+            host, port = line.rsplit(':', 1)
+        nodes.append((host, port))
+    return nodes
+
+
+_DIRECTORY_ENV = os.environ.get('RTC_DIRECTORY_URL', '')
+if _DIRECTORY_ENV:
+    DIRECTORY_BASES = [s.strip().rstrip('/') for s in _DIRECTORY_ENV.split(',') if s.strip()]
+elif _SERVER_CFG.get('directory'):
+    DIRECTORY_BASES = [str(_SERVER_CFG['directory']).rstrip('/')]
+else:
+    DIRECTORY_BASES = []
+_DIRECTORY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+_DIR_TOKEN = os.environ.get('RTC_DIRECTORY_TOKEN', '') or str(_SERVER_CFG.get('directory_token') or '')
+
+
 def _load_relay_nodes():
-    if _RELAY_ENV:
-        return [tuple((x.split(':') + ['9083'])[:2]) for x in _RELAY_ENV.split(',') if x.strip()]
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'relay-nodes.txt')
-    try:
-        nodes = []
-        for line in open(path, 'r', encoding='utf-8'):
-            line = line.split('#', 1)[0].strip()
-            if not line:
-                continue
-            host, port = line, '9083'
-            if line.startswith('[') and ']' in line:
-                host, rest = line[1:].split(']', 1)
-                if rest.startswith(':') and rest[1:].isdigit():
-                    port = rest[1:]
-            elif line.count(':') == 1 and line.rsplit(':', 1)[1].isdigit():
-                host, port = line.rsplit(':', 1)
-            nodes.append((host, port))
-        if nodes:
-            return nodes
-    except OSError:
-        pass
-    return [('192.168.6.2', '9083'), ('hermes.xjann.cn', '9450')]
+    env = os.environ.get('RTC_RELAY_ENDPOINTS', '')
+    if env:
+        return [tuple((x.split(':') + ['9083'])[:2]) for x in env.split(',') if x.strip()]
+    cfg_nodes = _SERVER_CFG.get('relay') or []
+    if cfg_nodes:
+        out = []
+        for item in cfg_nodes:
+            text = ':'.join(str(x) for x in item) if isinstance(item, (list, tuple)) else str(item)
+            out.extend(_parse_relay_nodes(text))
+        if out:
+            return out
+    return []
+
+
 RELAY_ENDPOINTS = _load_relay_nodes()
 
 
@@ -288,20 +304,13 @@ _UDP_AUTH_MAGIC = b'RTCV'
 
 
 def _relay_secret():
-    paths = []
-    env = os.environ.get('RTC_RELAY_AUTH_FILE')
-    if env:
-        paths.append(env)
-    paths.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'relay-auth.txt'))
-    for path in paths:
-        try:
-            data = open(path, 'rb').read().strip()
-            if data:
-                return data
-        except OSError:
-            continue
+    env_secret = os.environ.get('RTC_RELAY_SECRET', '')
+    if env_secret:
+        return env_secret.encode('ascii')
+    cfg_secret = str(_SERVER_CFG.get('relay_secret') or '')
+    if cfg_secret:
+        return cfg_secret.encode('ascii')
     return None
-
 
 def _relay_auth_suffix(role, code):
     secret = _relay_secret()

@@ -1,0 +1,19 @@
+# 首次初始化（在仓库根目录执行）：
+#   docker compose -f server/docker-compose.yml run --rm server \
+#     python -B /app/rtc_server_init.py --data-dir /data \
+#     --public-url https://rtc.example.com:9444 --relay-public rtc.example.com:9450
+# 查看访问令牌：
+#   docker compose -f server/docker-compose.yml run --rm server python /app/show_access_token.py /data/server.json
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: hermes-remote-server
+    restart: unless-stopped
+    ports:
+      - "9085:9085"
+      - "9450:9450/tcp"
+      - "9450:9450/udp"
+    volumes:
+      - ./data:/data

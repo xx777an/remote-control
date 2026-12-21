@@ -1,0 +1,7 @@
+# 将域名解析到本服务器公网 IP，开放 9444/tcp（HTTPS 入口）和 9450/tcp+udp（中继）。
+# Caddy 会自动申请/续期证书。端口按你的实际域名和网络环境修改。
+
+rtc.example.com:9444 {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:9085
+}

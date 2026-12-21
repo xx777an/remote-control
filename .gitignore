@@ -89,3 +89,7 @@ spikes/006-webrtc/*result*.json
 # installer build outputs
 dist/
 installer/windows/out/
+
+relay-nodes.txt
+installer/server/out/
+server/data/

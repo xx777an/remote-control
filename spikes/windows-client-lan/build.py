@@ -29,7 +29,7 @@ def main():
     # Never take an output path that could overwrite an installed version.
     out = root / 'out'
     out.mkdir(exist_ok=True)
-    sources = ['TrialForm.cs', 'TrialProcess.cs', 'TrialStore.cs', 'TrialHistory.cs', 'TrialFirewall.cs', 'TrialAccount.cs']
+    sources = ['TrialForm.cs', 'TrialProcess.cs', 'TrialStore.cs', 'TrialHistory.cs', 'TrialFirewall.cs', 'TrialAccount.cs', 'ServerConfig.cs']
     if args.check:
         with tempfile.TemporaryDirectory(prefix='ui check ', dir=out) as work:
             work = Path(work)

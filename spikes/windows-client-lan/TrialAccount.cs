@@ -10,7 +10,7 @@ using System.Web.Script.Serialization;
 
 internal sealed class TrialAccount
 {
-    internal const string BaseUrl = "https://hermes.xjann.cn:9444/rtc-account";
+    internal static string BaseUrl { get { return ServerConfig.AccountUrl; } }
     static readonly object Gate = new object();
     static readonly object MetaGate = new object();
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
@@ -132,6 +132,7 @@ internal sealed class TrialAccount
     static Dictionary<string, object> Request(string method, string path, Dictionary<string, object> body, string bearer)
     {
         SetTls();
+        if (String.IsNullOrEmpty(BaseUrl)) throw new InvalidOperationException("未配置服务器，无法使用账号同步");
         var req = (HttpWebRequest)WebRequest.Create(BaseUrl + path);
         req.Method = method;
         req.Timeout = 15000; req.ReadWriteTimeout = 20000;
