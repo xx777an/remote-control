@@ -107,7 +107,7 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.22.7";
+    internal const string AppVersion = "2026.12.22.8";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
     bool updating, serviceChecking;
@@ -1537,7 +1537,7 @@ internal sealed class TrialForm : Form
         string pkg = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "yuankong", "service-pkg");
         string installer = Path.Combine(pkg, "install_rtc_service.ps1");
         if (!File.Exists(installer)) throw new FileNotFoundException("缺少后台服务安装包", installer);
-        string idPath = FindLocalIdentity(code, numeric);
+        string idPath = FindLocalIdentity(localCode, numeric);
         if (idPath == null) throw new FileNotFoundException("找不到本机设备身份文件");
         string spec = Path.Combine(Path.GetTempPath(), "rtc-shared-spec-" + Guid.NewGuid().ToString("N") + ".json");
         try {

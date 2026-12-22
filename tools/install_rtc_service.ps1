@@ -176,7 +176,7 @@ function Do-Install {
         $addr = $ListenAddress
         if (-not $addr) {
             $ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
-                  Where-Object { $_.IPAddress -ne '127.0.0.1' -and $_.IPAddress -notlike '169.254.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+                  Where-Object { $_.AddressState -eq 'Preferred' -and $_.IPAddress -match '^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)' -and $_.IPAddress -notlike '169.254.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
                   Sort-Object InterfaceMetric | Select-Object -First 1
             if ($ip) { $addr = $ip.IPAddress }
         }

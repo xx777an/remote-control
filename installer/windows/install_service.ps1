@@ -1,4 +1,4 @@
-﻿﻿param(
+﻿param(
     [Parameter(Mandatory = $true)][string]$AppRoot,
     [Parameter(Mandatory = $true)][string]$PayloadDir
 )
@@ -48,7 +48,7 @@ try {
     # Android gateway TLS material is not bundled. It is provisioned per custom
     # server from the authenticated /rtc-config endpoint when the user saves a
     # server profile in the client settings.
-    $ps = Join-Path $env:SystemRoot 'WindowsPowerShell\v1.0\powershell.exe'
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $installer = Join-Path $pkgDir 'install_rtc_service.ps1'
     $out = & $ps -NoProfile -ExecutionPolicy Bypass -File $installer -Action install -AppRoot $app -PackageDir $pkgDir 2>&1
     foreach ($line in @($out)) { Log ('[service] ' + [string]$line) }

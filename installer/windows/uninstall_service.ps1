@@ -18,7 +18,7 @@ $installer = Join-Path $pkgDir 'install_rtc_service.ps1'
 $svc = Get-CimInstance Win32_Service -Filter "Name='yuankong-service'" -ErrorAction SilentlyContinue
 $svcBelongsHere = $svc -and $svc.PathName -and $svc.PathName.ToLowerInvariant().Contains($app.ToLowerInvariant())
 if ($svcBelongsHere -and (Test-Path -LiteralPath $installer)) {
-    & (Join-Path $env:SystemRoot 'WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass -File $installer -Action uninstall -AppRoot $app -PackageDir $pkgDir | Out-Null
+    & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass -File $installer -Action uninstall -AppRoot $app -PackageDir $pkgDir | Out-Null
 }
 
 # Remove firewall rules created for this install path.

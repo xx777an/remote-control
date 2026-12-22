@@ -24,7 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.7'
+DEFAULT_VERSION = '2026.12.22.8'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -62,14 +62,23 @@ APP_DIRS = {
 }
 
 REPO_APP_FILES = {
+    'lan_auto_auth.py': WIN_SRC / 'lan_auto_auth.py',
+    'lan_auto_identity.py': WIN_SRC / 'lan_auto_identity.py',
+    'lan_discovery.py': WIN_SRC / 'lan_discovery.py',
+    'lan_engine.py': WIN_SRC / 'lan_engine.py',
     'lan_numeric_backend.py': WIN_SRC / 'lan_numeric_backend.py',
+    'lan_numeric_bridge.py': WIN_SRC / 'lan_numeric_bridge.py',
+    'lan_numeric_ipc.py': WIN_SRC / 'lan_numeric_ipc.py',
+    'lan_numeric_state.py': WIN_SRC / 'lan_numeric_state.py',
+    'nat_map.py': WIN_SRC / 'nat_map.py',
+    'udp_tunnel.py': WIN_SRC / 'udp_tunnel.py',
     'rtc_android_gateway.py': TOOLS / 'rtc_android_gateway.py',
     'rtc_server_config.py': TOOLS / 'rtc_server_config.py',
     'rtc_apply_server.py': TOOLS / 'rtc_apply_server.py',
     'rtc_account_client.py': TOOLS / 'rtc_account_client.py',
+    'rtc_mobile_files.py': TOOLS / 'rtc_mobile_files.py',
     'rtc_remote_update.py': TOOLS / 'rtc_remote_update.py',
     'rtc_wake.py': TOOLS / 'rtc_wake.py',
-    'nat_map.py': WIN_SRC / 'nat_map.py',
     'engine/tools/input_server.py': TOOLS / 'input_server.py',
     'engine/tools/input_supervisor.py': TOOLS / 'input_supervisor.py',
     'engine/tools/native_stream.py': TOOLS / 'native_stream.py',
