@@ -45,7 +45,11 @@ def build(cfg):
     lines.append('HTTPS 指纹: ' + https_fp)
     lines.append('公网映射状态: ' + str(cfg.get('nat_status') or 'manual'))
     status = str(cfg.get('nat_status') or 'manual')
-    if public_url and status != 'upnp':
+    if status == 'cgnat':
+        lines.append('')
+        lines.append('注意：路由器/运营商给的是内网/共享地址（CGNAT），外网无法直接连入。')
+        lines.append('请改用有公网 IP 的网络、IPv6、云服务器或公网中继。')
+    elif public_url and status != 'upnp':
         lines.append('')
         lines.append('注意：未检测到自动 UPnP 端口映射。跨公网使用前需要在路由器上把')
         lines.append('公网端口转发到本机：TCP 9443、TCP 9450、UDP 9450，或改用云服务器/公网中继。')

@@ -304,27 +304,45 @@ def main(argv=None):
     pub = _valid_ipv4(args.public_ip)
     source = 'argument' if pub else ''
     upnp = {'ok': False, 'external_ip': '', 'mapped': [], 'failed': [], 'error': 'not attempted'}
+    cgnat = False
     if args.map and lan:
         upnp = ensure_upnp(lan, [
             {'protocol': 'TCP', 'port': args.https_port, 'internal_port': args.https_port},
             {'protocol': 'TCP', 'port': args.relay_port, 'internal_port': args.relay_port},
             {'protocol': 'UDP', 'port': args.relay_port, 'internal_port': args.relay_port},
         ])
-        if not pub and upnp.get('external_ip'):
-            pub = _valid_ipv4(upnp['external_ip'])
+        ext = _valid_ipv4(upnp.get('external_ip') or '')
+        if ext:
+            try:
+                ip = ipaddress.ip_address(ext)
+                if ip.is_private or ip.is_loopback or ip.is_link_local:
+                    cgnat = True
+                    upnp['ok'] = False
+                    upnp['error'] = ('CGNAT/内网公网地址: ' + ext)
+                    ext = ''
+            except ValueError:
+                ext = ''
+        if not pub and ext:
+            pub = ext
             source = 'upnp'
     if not pub:
-        pub = public_ip_http()
-        if pub:
-            source = 'http'
+        http_pub = public_ip_http()
+        if http_pub:
+            try:
+                ip = ipaddress.ip_address(http_pub)
+                if not (ip.is_private or ip.is_loopback or ip.is_link_local):
+                    pub = http_pub
+                    source = 'http'
+            except ValueError:
+                pass
     result = {
         'lan_ip': lan,
         'public_ip': pub,
         'public_source': source,
         'upnp': upnp if args.map else None,
         'mapped': bool(upnp.get('mapped')) if args.map else False,
-        'nat_status': ('upnp' if (args.map and upnp.get('ok')) else
-                       ('manual' if pub else 'lan-only')),
+        'nat_status': ('upnp' if (args.map and upnp.get('ok') and source == 'upnp') else
+                       ('manual' if pub else ('cgnat' if cgnat else 'lan-only'))),
         'https_port': args.https_port,
         'config_port': args.config_port,
         'relay_port': args.relay_port,
