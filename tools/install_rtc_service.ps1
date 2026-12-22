@@ -150,7 +150,7 @@ function Do-Install {
         Copy-Item -Force $pkgExe $serviceExe
     }
     $managedPath = Join-Path $DataDir 'managed.json'
-    $binPath = '"' + $serviceExe + '" --queue "' + $QueueDir + '" --managed "' + $managedPath + '"'
+    $binPath = '"' + $serviceExe + '" --queue "' + $QueueDir + '" --managed "' + $managedPath + '" --service-name "' + $ServiceName + '"'
     New-Service -Name $ServiceName -BinaryPathName $binPath -DisplayName '远控桌面端服务' -StartupType Automatic -Description 'yuankong desktop SYSTEM service: secure headless host and local task queue' | Out-Null
     & sc.exe failure $ServiceName 'reset=' 86400 'actions=' 'restart/5000/restart/5000/restart/5000' | Out-Null
     Start-Service -Name $ServiceName

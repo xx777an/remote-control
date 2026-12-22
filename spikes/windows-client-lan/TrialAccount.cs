@@ -30,7 +30,7 @@ internal sealed class TrialAccount
     internal TrialAccount(TrialStore store, string localCode, bool numeric)
     {
         this.store = store; this.localCode = localCode; this.numeric = numeric;
-        stateDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemoteClientLanTrial", "account");
+        stateDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "yuankong", "account");
         statePath = Path.Combine(stateDir, "account-v1.dat");
         LoadState();
     }

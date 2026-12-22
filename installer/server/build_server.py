@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.3'
+DEFAULT_VERSION = '2026.12.22.4'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -54,7 +54,7 @@ def build_stage(runtime_root: Path, stage: Path):
         WIN_SRC / 'rtc_directory.py': stage / 'rtc_directory.py',
         WIN_SRC / 'rtc_relay.py': stage / 'rtc_relay.py',
         TOOLS / 'rtc_account.py': stage / 'rtc_account.py',
-        runtime_root / 'RtcSystemService.exe': stage / 'RtcSystemService.exe',
+        WIN_SRC / 'out' / 'RtcSystemService.exe': stage / 'RtcSystemService.exe',
     }
     for src, dst in uploads.items():
         if not src.is_file():
@@ -116,8 +116,8 @@ procedure InitializeWizard;
 begin
   ServerPage := CreateInputQueryPage(wpSelectDir,
     '服务器配置', '填写客户端访问本服务器的地址',
-    '安装后会生成独立的访问令牌和手机网关证书。客户端通过 HTTPS 地址拉取配置。');
-  ServerPage.Add('客户端访问地址（例如 https://rtc.example.com:9444）：', False);
+    '安装后会生成独立的访问令牌和手机网关证书。同一局域网内客户端可直接填 http://本机IP:9085；公网使用请先用 Caddy/Nginx 提供 HTTPS 并反代到 127.0.0.1:9085。');
+  ServerPage.Add('客户端访问地址（局域网可填 http://本机IP:9085；公网填 https://域名:端口）：', False);
   ServerPage.Add('中继公网地址（留空 = 自动使用 域名:9450）：', False);
   ServerPage.Add('服务器名称：', False);
   ServerPage.Values[2] := '远控服务端';
@@ -197,6 +197,10 @@ def main():
     runtime_root = Path(args.runtime_root)
     DIST.mkdir(exist_ok=True)
     stage = Path(os.environ.get('RTC_SERVER_STAGE', str(INST / 'out' / 'stage')))
+    sys.path.insert(0, str(WIN_SRC))
+    import build as win_build  # noqa: E402
+    win_build.compile_exe(WIN_SRC / 'out' / 'RtcSystemService.exe', 'RtcSystemService',
+                          ['RtcSystemService.cs'], 'winexe')
     build_stage(runtime_root, stage)
     out_exe = Path(args.output) if args.output else (DIST / f'yuankong-server-setup-{args.version}.exe')
     iss = write_iss(stage, args.version, out_exe)

@@ -1,4 +1,4 @@
-<#
+﻿<#
   Adds the inbound firewall rules this client needs to be controlled.
   Must run elevated. Idempotent: safe to run on every start.
 
@@ -18,7 +18,7 @@ $tag = 'yuankong-client-' + $key
 $programs = @(
     (Join-Path $AppDir 'runtime\python.exe'),
     (Join-Path $AppDir 'rtc-lan-auth9.exe'),
-    (Join-Path $AppDir 'RemoteClientLanTrial.exe')
+    (Join-Path $AppDir 'yuankong-desktop.exe')
 ) | Where-Object { Test-Path -LiteralPath $_ }
 
 if (-not $programs) { throw ('no client binaries under ' + $AppDir) }

@@ -22,6 +22,7 @@ try {
 foreach ($proto in @('TCP', 'UDP')) {
     Get-NetFirewallRule -DisplayName "yuankong-server-relay-$RelayPort-$proto" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
 }
+Get-NetFirewallRule -DisplayName "yuankong-server-config-*" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
 if ($PurgeData -and (Test-Path $DataDir)) {
     Remove-Item -Recurse -Force $DataDir -ErrorAction SilentlyContinue
 }

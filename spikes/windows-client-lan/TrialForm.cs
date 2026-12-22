@@ -107,7 +107,7 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.22.3";
+    internal const string AppVersion = "2026.12.22.4";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
     bool updating, serviceChecking;
@@ -553,7 +553,7 @@ internal sealed class TrialForm : Form
         menu.Items.Add("显示主界面", null, delegate { RestoreFromTray(); });
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("退出", null, delegate { exiting = true; Close(); });
-        trayIcon = new NotifyIcon { Icon = this.Icon ?? SystemIcons.Application, Text = "远控", ContextMenuStrip = menu,
+        trayIcon = new NotifyIcon { Icon = this.Icon ?? SystemIcons.Application, Text = "远控桌面端", ContextMenuStrip = menu,
             Visible = TrayMinimizeEnabled() };
         trayIcon.DoubleClick += delegate { RestoreFromTray(); };
     }
@@ -679,14 +679,14 @@ internal sealed class TrialForm : Form
     static bool AutoStartEnabled()
     {
         using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
-            return key != null && key.GetValue("RemoteClientLanTrial") != null;
+            return key != null && key.GetValue("yuankong-desktop") != null;
     }
     static void SetAutoStart(bool on)
     {
         using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true)) {
             if (key == null) throw new IOException("无法打开注册表启动项");
-            if (on) key.SetValue("RemoteClientLanTrial", "\"" + Application.ExecutablePath + "\"");
-            else key.DeleteValue("RemoteClientLanTrial", false);
+            if (on) key.SetValue("yuankong-desktop", "\"" + Application.ExecutablePath + "\"");
+            else key.DeleteValue("yuankong-desktop", false);
         }
     }
     static string HttpGet(string url, int timeoutMs)
@@ -858,7 +858,7 @@ internal sealed class TrialForm : Form
                 if (!string.Equals(got, sha, StringComparison.OrdinalIgnoreCase)) throw new IOException("更新包校验失败");
             }
             using (var za = ZipFile.OpenRead(zip)) {
-                var en = za.GetEntry("RemoteClientLanTrial.exe");
+                var en = za.GetEntry("yuankong-desktop.exe");
                 if (en == null) throw new IOException("更新包缺少主程序");
                 byte[] eb;
                 using (var es = en.Open())
@@ -873,7 +873,7 @@ internal sealed class TrialForm : Form
             string rb = Path.Combine(root, "rollback", "pre-" + version + "-" + DateTime.Now.ToString("yyyyMMddHHmmss"));
             var psb = new StringBuilder();
             psb.Append("$ErrorActionPreference='Stop'\r\n");
-            psb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name RemoteClientLanTrial -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
+            psb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name yuankong-desktop -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
             psb.Append("Start-Sleep -Milliseconds 700\r\n");
             psb.Append("Get-Process ffdec_client,vplenc-combined -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\r\n");
             psb.Append("$zip=" + PsQ(zip) + "\r\n$work=" + PsQ(work) + "\r\n$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(rb) + "\r\n$svcName='yuankong-service'\r\n");
@@ -894,7 +894,7 @@ internal sealed class TrialForm : Form
             psb.Append("  if(Test-Path -LiteralPath (Join-Path $rb 'manifest.txt')){ Remove-Item -LiteralPath $rb -Recurse -Force -ErrorAction SilentlyContinue }\r\n");
             psb.Append("  if($svc){ try { Start-Service -Name $svcName -ErrorAction SilentlyContinue } catch {} }\r\n");
             psb.Append("  throw\r\n}\r\n");
-            psb.Append("Start-Process -FilePath " + PsQ(Path.Combine(root, "RemoteClientLanTrial.exe")) + "\r\n");
+            psb.Append("Start-Process -FilePath " + PsQ(Path.Combine(root, "yuankong-desktop.exe")) + "\r\n");
             File.WriteAllText(ps, psb.ToString(), new UTF8Encoding(false));
             updateInstalling = true;
             UpdateWindowState("正在安装更新 " + version, "正在替换文件，完成后将自动重启…", 100);
@@ -954,7 +954,7 @@ internal sealed class TrialForm : Form
             string ps = Path.Combine(Path.GetTempPath(), "rtc-rollback-" + DateTime.Now.Ticks + ".ps1");
             var sb = new StringBuilder();
             sb.Append("$ErrorActionPreference='Stop'\r\n");
-            sb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name RemoteClientLanTrial -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
+            sb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name yuankong-desktop -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
             sb.Append("Start-Sleep -Milliseconds 700\r\n");
             sb.Append("Get-Process ffdec_client,vplenc-combined -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\r\n");
             sb.Append("$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(latest) + "\r\n$svcName='yuankong-service'\r\n");
@@ -965,7 +965,7 @@ internal sealed class TrialForm : Form
             sb.Append("if(Test-Path -LiteralPath $mf){ Get-Content -LiteralPath $mf | Where-Object { $_ -like 'new=*' } | ForEach-Object { $p=Join-Path $root $_.Substring(4); if(Test-Path -LiteralPath $p){ Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue } } }\r\n");
             sb.Append("if($svc){ Start-Service -Name $svcName -ErrorAction SilentlyContinue; for($i=0;$i -lt 80;$i++){ if((Get-Service -Name $svcName -ea SilentlyContinue).Status -eq 'Running'){ break }; Start-Sleep -Milliseconds 250 } }\r\n");
             sb.Append("Remove-Item -LiteralPath $rb -Recurse -Force -ErrorAction SilentlyContinue\r\n");
-            sb.Append("Start-Process -FilePath " + PsQ(Path.Combine(root, "RemoteClientLanTrial.exe")) + "\r\n");
+            sb.Append("Start-Process -FilePath " + PsQ(Path.Combine(root, "yuankong-desktop.exe")) + "\r\n");
             File.WriteAllText(ps, sb.ToString(), new UTF8Encoding(false));
             Process.Start(new ProcessStartInfo("powershell.exe",
                 "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + ps + "\"") {
@@ -1191,7 +1191,7 @@ internal sealed class TrialForm : Form
     static void Diag(string msg)
     {
         try {
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemoteClientLanTrial");
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "yuankong-desktop");
             Directory.CreateDirectory(dir);
             File.AppendAllText(Path.Combine(dir, "diag.log"), DateTime.Now.ToString("HH:mm:ss.fff ") + "+" + diagWatch.ElapsedMilliseconds + "ms " + msg + "\r\n", Encoding.UTF8);
         } catch (Exception) { }
@@ -1419,7 +1419,7 @@ internal sealed class TrialForm : Form
     string FindLocalIdentity(string code, bool isNumeric)
     {
         try {
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemoteClientLanTrial-identity-v2");
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "yuankong-identity-v2");
             if (!Directory.Exists(dir)) return null;
             string ip = TrialProgram.SelectPrivateAddress();
             string prefix = isNumeric ? "listen9-" : "listen-";
@@ -2697,7 +2697,7 @@ internal static class TrialProgram
                 throw new IOException("Identity startup failed");
             using (var result = new StringReader(stdout.Result)) {
                 string code = result.ReadLine(), config = result.ReadLine();
-                string expected = Path.Combine(profile, "RemoteClientLanTrial-identity-v2", (numeric ? "listen9-" : "listen-") + address + ".json");
+                string expected = Path.Combine(profile, "yuankong-identity-v2", (numeric ? "listen9-" : "listen-") + address + ".json");
                 if (!(numeric ? TrialForm.NumericDeviceCode(code) : TrialForm.AutoDeviceCode(code)) || result.ReadLine() != null ||
                     !String.Equals(config, expected, StringComparison.OrdinalIgnoreCase) || !File.Exists(expected))
                     throw new IOException("Unexpected identity receipt");
@@ -2768,7 +2768,7 @@ internal static class TrialProgram
         string home = AppDomain.CurrentDomain.BaseDirectory;
         if (args.Length == 1 && args[0] == TrialFirewall.SetupFlag) return TrialFirewall.Install(home);
         bool createdNew = false;
-        singleInstance = new System.Threading.Mutex(true, @"Local\RemoteClientLanTrial", out createdNew);
+        singleInstance = new System.Threading.Mutex(true, @"Local\yuankong", out createdNew);
         if (!createdNew) {
             singleInstance = null;
             ActivateOpenWindow();
@@ -2804,7 +2804,7 @@ internal static class TrialProgram
             bool numeric = args.Length == 6 && args[5] == NumericFlag;
             if (numeric ? !TrialForm.NumericDeviceCode(args[3]) : args.Length != 5 || !TrialForm.DeviceCode(args[3]))
                 throw new ArgumentException("Invalid trial arguments");
-            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemoteClientLanTrial", "credentials");
+            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "yuankong", "credentials");
             using (var form = new TrialForm(new TrialProcess(args[0], args[1], args[2], args[4]), args[3], new TrialStore(data, args[3]), false, localOnly, numeric)) Application.Run(form);
             return 0;
         } catch (Exception e) {

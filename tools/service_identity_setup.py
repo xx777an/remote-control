@@ -2,7 +2,7 @@
 
 Run as SYSTEM (for example through RtcSystemService's queue) with the bundled runtime.
 Produces:
-  <profile>/RemoteClientLanTrial-identity-v2/ (identity.pem/key, locator9.txt, listen9-<ip>.json)
+  <profile>/yuankong-identity-v2/ (identity.pem/key, locator9.txt, listen9-<ip>.json)
   <out> (service.json) with DPAPI-LocalMachine protected 6-digit password.
 Never prints the password.
 """

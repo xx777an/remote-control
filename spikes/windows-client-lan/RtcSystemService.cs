@@ -20,9 +20,9 @@ class RtcSystemService : ServiceBase
 {
     readonly QueueWorker worker;
     readonly string managedConfig;
-    public RtcSystemService(string queueDir, string managedConfig)
+    public RtcSystemService(string queueDir, string managedConfig, string serviceName = "yuankong-service")
     {
-        ServiceName = "yuankong-service";
+        ServiceName = String.IsNullOrEmpty(serviceName) ? "yuankong-service" : serviceName;
         CanStop = true;
         CanPauseAndContinue = false;
         AutoLog = true;
@@ -41,11 +41,13 @@ class RtcSystemService : ServiceBase
     {
         string queue = @"C:\ProgramData\yuankong\syshost";
         string managed = "";
+        string serviceName = "yuankong-service";
         bool console = false;
         for (int i = 0; i < args.Length; i++)
         {
             if (args[i] == "--queue" && i + 1 < args.Length) queue = args[++i];
             else if (args[i] == "--managed" && i + 1 < args.Length) managed = args[++i];
+            else if (args[i] == "--service-name" && i + 1 < args.Length) serviceName = args[++i];
             else if (args[i] == "--console") console = true;
         }
         if (console)
@@ -56,7 +58,7 @@ class RtcSystemService : ServiceBase
             Thread.Sleep(Timeout.Infinite);
             return;
         }
-        ServiceBase.Run(new RtcSystemService(queue, managed));
+        ServiceBase.Run(new RtcSystemService(queue, managed, serviceName));
     }
 }
 

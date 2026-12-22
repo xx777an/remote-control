@@ -23,7 +23,7 @@ import win32file
 import win32security as ws
 
 NETWORKS = tuple(map(IPv4Network, ('127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')))
-FOLDER = 'RemoteClientLanTrial-identity-v2'
+FOLDER = 'yuankong-identity-v2'
 SYSTEM = 'S-1-5-18'
 CERT = 'identity.pem'
 KEY = 'identity.key'

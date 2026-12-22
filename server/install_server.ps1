@@ -81,11 +81,14 @@ if (-not $SkipFirewall) {
         Get-NetFirewallRule -DisplayName $fwName -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
         New-NetFirewallRule -DisplayName $fwName -Direction Inbound -Action Allow -Protocol $proto -LocalPort $RelayPort -Profile Any | Out-Null
     }
-    $log.Add("firewall relay port $RelayPort opened TCP+UDP")
+    $cfgFwName = "yuankong-server-config-$ConfigPort-TCP"
+    Get-NetFirewallRule -DisplayName $cfgFwName -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
+    New-NetFirewallRule -DisplayName $cfgFwName -Direction Inbound -Action Allow -Protocol TCP -LocalPort $ConfigPort -RemoteAddress LocalSubnet -Profile Any | Out-Null
+    $log.Add("firewall relay port $RelayPort opened TCP+UDP; config port $ConfigPort allowed from local subnet")
 }
 
 if (-not $SkipService) {
-    $binPath = '"' + $svcExe + '" --queue "' + $queueDir + '" --managed "' + $managedPath + '"'
+    $binPath = '"' + $svcExe + '" --queue "' + $queueDir + '" --managed "' + $managedPath + '" --service-name "' + $ServiceName + '"'
     $existing = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
     if ($existing) {
         if ($existing.Status -ne 'Stopped') { Stop-Service -Name $ServiceName -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }

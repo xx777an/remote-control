@@ -16,7 +16,7 @@ internal static class TrialFirewall
 {
     internal const string SetupFlag = "--firewall-setup";
 
-    static readonly string[] Relative = { "RemoteClientLanTrial.exe", @"runtime\python.exe", @"rtc-lan-auth9.exe" };
+    static readonly string[] Relative = { "yuankong-desktop.exe", @"runtime\python.exe", @"rtc-lan-auth9.exe" };
 
     static IEnumerable<string> Programs(string root)
     {
