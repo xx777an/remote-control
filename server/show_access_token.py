@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 cfg_path = Path(sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.environ.get('ProgramData', r'C:\ProgramData'), 'YuankongServer', 'server.json'))
+    os.environ.get('ProgramData', r'C:\ProgramData'), 'yuankong-server', 'server.json'))
 cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
 print('服务器地址: ' + str(cfg.get('public_url', '')))
 print('访问令牌: ' + str(cfg.get('access_token', '')))

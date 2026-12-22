@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $app = [IO.Path]::GetFullPath($AppDir).TrimEnd([char]92)
-$dataRoot = Join-Path $env:ProgramData 'Yuankong'
+$dataRoot = Join-Path $env:ProgramData 'yuankong'
 $pkgDir = Join-Path $dataRoot 'service-pkg'
 
 # Stop the panel/exe if it was started from this install directory.
@@ -15,7 +15,7 @@ Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
 }
 
 $installer = Join-Path $pkgDir 'install_rtc_service.ps1'
-$svc = Get-CimInstance Win32_Service -Filter "Name='YuankongService'" -ErrorAction SilentlyContinue
+$svc = Get-CimInstance Win32_Service -Filter "Name='yuankong-service'" -ErrorAction SilentlyContinue
 $svcBelongsHere = $svc -and $svc.PathName -and $svc.PathName.ToLowerInvariant().Contains($app.ToLowerInvariant())
 if ($svcBelongsHere -and (Test-Path -LiteralPath $installer)) {
     & (Join-Path $env:SystemRoot 'WindowsPowerShell\v1.0\powershell.exe') -NoProfile -ExecutionPolicy Bypass -File $installer -Action uninstall -AppRoot $app -PackageDir $pkgDir | Out-Null
@@ -24,7 +24,7 @@ if ($svcBelongsHere -and (Test-Path -LiteralPath $installer)) {
 # Remove firewall rules created for this install path.
 $sha = [Security.Cryptography.SHA256]::Create()
 $hash = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($app.ToLowerInvariant()))
-$tag = 'YuankongClient-' + ([BitConverter]::ToString($hash)).Replace('-', '').Substring(0, 12)
+$tag = 'yuankong-client-' + ([BitConverter]::ToString($hash)).Replace('-', '').Substring(0, 12)
 Get-NetFirewallRule -ErrorAction SilentlyContinue | Where-Object { $_.Name -like ($tag + '-*') } | ForEach-Object {
     try { Remove-NetFirewallRule -Name $_.Name -ErrorAction SilentlyContinue } catch { }
 }

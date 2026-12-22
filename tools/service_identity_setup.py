@@ -84,7 +84,7 @@ def main():
     else:
         code, cfg_path = configure(Path(args.profile), args.address, numeric=True, allow_system=True)
         pwd = '-' if args.password_disabled else (args.password or ('%06d' % (secrets.randbelow(1000000))))
-        pwd_enc = win32crypt.CryptProtectData(pwd.encode('ascii'), 'YuankongService', None, None, None, 4)
+        pwd_enc = win32crypt.CryptProtectData(pwd.encode('ascii'), 'yuankong-service', None, None, None, 4)
         password_enabled = not args.password_disabled
         pwd_len = len(pwd) if pwd != '-' else 0
         shared = None

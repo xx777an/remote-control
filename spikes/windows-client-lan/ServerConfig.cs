@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
-// Custom server profile loaded from ProgramData\Yuankong\server.json.
+// Custom server profile loaded from ProgramData\yuankong\server.json.
 // Empty profile == LAN-only tool: no directory/account/relay endpoints.
 internal static class ServerConfig
 {
@@ -20,7 +20,7 @@ internal static class ServerConfig
         {
             string env = Environment.GetEnvironmentVariable("RTC_DATA_DIR");
             if (!String.IsNullOrEmpty(env)) return env;
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Yuankong");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "yuankong");
         }
     }
 

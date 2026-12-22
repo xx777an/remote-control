@@ -192,7 +192,7 @@ class WinClipboard:
         self.put = clipboard('SetClipboardData', handle, uint, handle)
         self.destroy = clipboard('DestroyWindow', W.BOOL, W.HWND)
         register = clipboard('RegisterClipboardFormatW', uint, W.LPCWSTR)
-        self.marker = register('Yuankong.ClipboardText.Owner.v1')
+        self.marker = register('yuankong.clipboard.owner.v1')
         self.no_monitor = register('ExcludeClipboardContentFromMonitorProcessing')
         self.file_descriptor = register('FileGroupDescriptorW')
         if not self.marker or not self.no_monitor or not self.file_descriptor:
@@ -342,7 +342,7 @@ class WinClipboard:
         from pathlib import Path
         limit = 16
         total_cap = 128 * 1024 * 1024
-        base = Path(tempfile.gettempdir()) / 'YuankongClipboard'
+        base = Path(tempfile.gettempdir()) / 'yuankong-clipboard'
         base.mkdir(parents=True, exist_ok=True)
         try:
             cutoff = _time.time() - 7 * 86400

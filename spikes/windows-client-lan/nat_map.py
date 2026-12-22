@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Best-effort UPnP IGD / NAT-PMP port mapping helpers for Yuankong RTC."""
+"""Best-effort UPnP IGD / NAT-PMP port mapping helpers for yuankong RTC."""
 import os
 import socket
 import struct
@@ -52,7 +52,7 @@ def _url_root(url):
 
 
 def _fetch_xml(url, timeout=2.0):
-    req = urllib.request.Request(url, headers={'User-Agent': 'YuankongRTC/1'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'yuankong-rtc/1'})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(req, timeout=timeout) as r:
         return r.read()
@@ -121,7 +121,7 @@ def _soap(service, control, action, args, timeout=2.5):
 
 
 def upnp_add(control, service, proto, external_port, internal_ip, internal_port,
-             lifetime=3600, desc='YuankongRTC'):
+             lifetime=3600, desc='yuankong-rtc'):
     args = [
         ('NewRemoteHost', ''),
         ('NewExternalPort', str(external_port)),

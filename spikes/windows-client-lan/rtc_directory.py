@@ -248,7 +248,7 @@ def main():
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     srv.daemon_threads = True
     try:
-        folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'Yuankong')
+        folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'yuankong')
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, 'directory.log'), 'a', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' listen %s:%d\n' % (args.host, args.port))

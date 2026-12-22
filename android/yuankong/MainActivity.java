@@ -923,7 +923,7 @@ public final class MainActivity extends Activity {
             if (h.length() > 0) h.setLength(h.length() - 1);
             clientCodecs = c.toString(); clientHdrCodecs = h.toString();
         } catch (Throwable ignored) { clientCodecs = "h264"; clientHdrCodecs = ""; }
-        Log.i("Yuankong", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
+        Log.i("yuankong", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
     }
     boolean supports10bitDecode(android.media.MediaCodecInfo ci, String type) {
         try {
@@ -1912,7 +1912,7 @@ public final class MainActivity extends Activity {
                 sock.setSoTimeout(fitting?45000:25000);
                 writeLine(sock.getOutputStream(), "QUALITY " + tk + " " + out + " " + action);
                 result = new JSONObject(readLine(sock.getInputStream()));
-            } catch (Exception ex) { Log.w("Yuankong", "quality: " + ex.getClass().getSimpleName()); }
+            } catch (Exception ex) { Log.w("yuankong", "quality: " + ex.getClass().getSimpleName()); }
             final JSONObject r = result;
             ui.post(() -> {
                 if (seq != qualitySeq || !connected || !tk.equals(token)) return;
@@ -2371,7 +2371,7 @@ public final class MainActivity extends Activity {
         if (!connected || token == null) return;
         if (!recovery.pending()) {
             recovery.begin(now46()); ui.postDelayed(deadlineCheck,60000);
-            Log.i("Yuankong", "recovery started");
+            Log.i("yuankong", "recovery started");
         }
         dropLinks();
         int id = newNetwork ? recovery.reroute() : recovery.retry();
@@ -2439,7 +2439,7 @@ public final class MainActivity extends Activity {
     void frameReady(SSLSocket video,int id) {
         if (streamSocket != video || !recovery.ready(id,now46())) return;
         ui.removeCallbacks(deadlineCheck); connLabel.setVisibility(View.GONE);
-        Log.i("Yuankong", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
+        Log.i("yuankong", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
         requestQuality("get");
         final SSLSocket owner=inputSocket;
         final String route=activeHost, code=activeCode;
@@ -2641,7 +2641,7 @@ public final class MainActivity extends Activity {
                 } else break;
             }
         } catch (Exception e) {
-            if (cursorSocket == s) Log.i("Yuankong", "cursor ended " + e.getClass().getSimpleName());
+            if (cursorSocket == s) Log.i("yuankong", "cursor ended " + e.getClass().getSimpleName());
         } finally { closeQuietly(s); }
     }
     CursorShape finishShape(int[] px, int w, int ht, int hx, int hy, boolean outline) {
@@ -3183,7 +3183,7 @@ public final class MainActivity extends Activity {
                         promoted=true;
                         ui.post(()->{if(streamSocket==s && !source.stopped){
                             paths.put(route,source.path());
-                            Log.i("Yuankong","video direct ready "+source.path());
+                            Log.i("yuankong","video direct ready "+source.path());
                         }});
                     }
                     drain.feed(packet,System.nanoTime());
@@ -3197,7 +3197,7 @@ public final class MainActivity extends Activity {
                     final String transport=source.label();
                     if(now-lastLog>=2000){
                         lastLog=now;
-                        Log.i("Yuankong",String.format(java.util.Locale.US,
+                        Log.i("yuankong",String.format(java.util.Locale.US,
                             "video %s %s rx=%.1f out=%.1f render=%.1f skip=%d decode=%.1fms receiveToSurface=%s gap=%s recvGap=%s cap=%dms q=%dms rtt=%.1fms",
                             transport,codec,rx,v.out*1000.0/ms,shown,v.dropped,v.decode,v.age>0?Math.round(v.age)+"ms":"—",v.gap>0?Math.round(v.gap)+"ms":"—",v.agap>0?Math.round(v.agap)+"ms":"—",cms,qms,rttMs));
                     }
@@ -3209,7 +3209,7 @@ public final class MainActivity extends Activity {
                             if(relaySinceMs==0)relaySinceMs=recNow;
                             else if(recNow-relaySinceMs>=6000 && recNow-lastUdpRetryMs>=18000 && udpRecoverTries<2){
                                 udpRecoverTries++; lastUdpRetryMs=recNow; relaySinceMs=0;
-                                Log.i("Yuankong","video udp recover try="+udpRecoverTries);
+                                Log.i("yuankong","video udp recover try="+udpRecoverTries);
                                 restartVideoStream();
                                 return;
                             }
@@ -3224,7 +3224,7 @@ public final class MainActivity extends Activity {
                     statT=now;received=0;bytes=cap=queue=0;
                 }
             }catch(Exception e){
-                if(streamSocket==s)Log.w("Yuankong","decoder ended "+e.getClass().getSimpleName());
+                if(streamSocket==s)Log.w("yuankong","decoder ended "+e.getClass().getSimpleName());
             }finally{
                 if(drain!=null)drain.stop();
                 if(mc!=null){try{mc.stop();}catch(Exception ignored){}try{mc.release();}catch(Exception ignored){}}

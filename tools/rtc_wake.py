@@ -13,7 +13,7 @@ def token_path():
     env = os.environ.get('RTC_WAKE_TOKEN_FILE')
     if env:
         return env
-    folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'Yuankong', 'android-gateway')
+    folder = os.path.join(os.environ.get('ProgramData', r'C:\ProgramData'), 'yuankong', 'android-gateway')
     return os.path.join(folder, 'wake.txt')
 
 

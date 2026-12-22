@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 $AppDir = $AppDir.Replace('/', [char]92).TrimEnd([char]92)
 $digest = [Security.Cryptography.SHA256]::Create()
 $key = [BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($AppDir.ToLowerInvariant()))).Replace('-', '').Substring(0, 12)
-$tag = 'YuankongClient-' + $key
+$tag = 'yuankong-client-' + $key
 
 $programs = @(
     (Join-Path $AppDir 'runtime\python.exe'),

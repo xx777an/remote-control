@@ -15,7 +15,7 @@ import sys
 import time
 import uuid
 
-QUEUE = Path(r'C:\ProgramData\Yuankong\syshost')
+QUEUE = Path(r'C:\ProgramData\yuankong\syshost')
 
 
 BOOT = ('import os,runpy,sys; '

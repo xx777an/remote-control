@@ -1,13 +1,13 @@
 ﻿param(
     [ValidateSet('install','uninstall','status')]
     [string]$Action = 'status',
-    [string]$ServiceName = 'YuankongService',
+    [string]$ServiceName = 'yuankong-service',
     [string]$AppRoot = '',
-    [string]$QueueDir = 'C:\ProgramData\Yuankong\syshost',
-    [string]$DataDir = 'C:\ProgramData\Yuankong\service',
+    [string]$QueueDir = 'C:\ProgramData\yuankong\syshost',
+    [string]$DataDir = 'C:\ProgramData\yuankong\service',
     [string]$PackageDir = $PSScriptRoot,
     [string]$ListenAddress = '',
-    [string]$OldTask = 'YuankongServiceHost',
+    [string]$OldTask = 'yuankong-service-host',
     [switch]$SkipIdentity,
     [switch]$ForceIdentity,
     [switch]$SkipHeadless,
@@ -151,7 +151,7 @@ function Do-Install {
     }
     $managedPath = Join-Path $DataDir 'managed.json'
     $binPath = '"' + $serviceExe + '" --queue "' + $QueueDir + '" --managed "' + $managedPath + '"'
-    New-Service -Name $ServiceName -BinaryPathName $binPath -DisplayName '远控桌面端服务' -StartupType Automatic -Description 'Yuankong desktop SYSTEM service: secure headless host and local task queue' | Out-Null
+    New-Service -Name $ServiceName -BinaryPathName $binPath -DisplayName '远控桌面端服务' -StartupType Automatic -Description 'yuankong desktop SYSTEM service: secure headless host and local task queue' | Out-Null
     & sc.exe failure $ServiceName 'reset=' 86400 'actions=' 'restart/5000/restart/5000/restart/5000' | Out-Null
     Start-Service -Name $ServiceName
     if (-not (Wait-ServiceRunning $ServiceName 20)) { throw 'service did not reach Running' }

@@ -13,7 +13,7 @@ using System.Web.Script.Serialization;
 
 class RtcSystemHost
 {
-    const string QueueDir = @"C:\ProgramData\Yuankong\syshost";
+    const string QueueDir = @"C:\ProgramData\yuankong\syshost";
     static string LogPath = Path.Combine(QueueDir, "host.log");
     static object logLock = new object();
     static void Log(string s) {

@@ -4,7 +4,7 @@ Logging is a product feature, not a debugging leftover: when a session shows an
 empty window or the pointer lands on the other display, the session is often gone
 by the time anyone looks, and the per-session workspace is deleted with it.
 
-Every component writes to %LOCALAPPDATA%\\Yuankong\\logs\\<name>.log. Files are
+Every component writes to %LOCALAPPDATA%\\yuankong\\logs\\<name>.log. Files are
 appended, rotated at 4 MB, and kept for 7 days.
 """
 import os
@@ -18,7 +18,7 @@ _ready = False
 
 def log_dir():
     base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-    path = os.path.join(base, 'Yuankong', 'logs')
+    path = os.path.join(base, 'yuankong', 'logs')
     os.makedirs(path, exist_ok=True)
     return path
 

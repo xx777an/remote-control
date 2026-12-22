@@ -1,6 +1,6 @@
-"""Server profile loader/client for Yuankong.
+"""Server profile loader/client for yuankong.
 
-A client profile is a small JSON file (ProgramData\\Yuankong\\server.json on
+A client profile is a small JSON file (ProgramData\\yuankong\\server.json on
 Windows).  It stores the server base URL, optional access token, and the last
 successfully fetched /rtc-config document.  When no profile is configured the
 client is LAN-only: no directory, relay, or account endpoints are used.
@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 CONFIG_FILENAME = 'server.json'
-DEFAULT_DATA_DIR = r'C:\ProgramData\Yuankong' if os.name == 'nt' else str(Path.home() / '.config' / 'rtc')
+DEFAULT_DATA_DIR = r'C:\ProgramData\yuankong' if os.name == 'nt' else str(Path.home() / '.config' / 'rtc')
 
 
 def config_path(data_dir=None):

@@ -4,8 +4,8 @@
     [string]$Name = '远控服务端',
     [string]$AccessToken = '',
     [string]$AppRoot = $PSScriptRoot,
-    [string]$DataDir = (Join-Path $env:ProgramData 'YuankongServer'),
-    [string]$ServiceName = 'YuankongServer',
+    [string]$DataDir = (Join-Path $env:ProgramData 'yuankong-server'),
+    [string]$ServiceName = 'yuankong-server',
     [int]$RelayPort = 9450,
     [int]$DirectoryPort = 9082,
     [int]$AccountPort = 9084,
@@ -77,7 +77,7 @@ Write-Utf8 $managedPath ($managed | ConvertTo-Json -Depth 6)
 
 if (-not $SkipFirewall) {
     foreach ($proto in @('TCP', 'UDP')) {
-        $fwName = "YuankongServer-Relay-$RelayPort-$proto"
+        $fwName = "yuankong-server-relay-$RelayPort-$proto"
         Get-NetFirewallRule -DisplayName $fwName -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
         New-NetFirewallRule -DisplayName $fwName -Direction Inbound -Action Allow -Protocol $proto -LocalPort $RelayPort -Profile Any | Out-Null
     }
@@ -92,11 +92,11 @@ if (-not $SkipService) {
         & sc.exe delete $ServiceName | Out-Null
         Start-Sleep -Seconds 1
     }
-    New-Service -Name $ServiceName -BinaryPathName $binPath -DisplayName '远控服务端' -StartupType Automatic -Description 'Yuankong server (directory, relay, account)' | Out-Null
+    New-Service -Name $ServiceName -BinaryPathName $binPath -DisplayName '远控服务端' -StartupType Automatic -Description 'yuankong server (directory, relay, account)' | Out-Null
     Start-Service -Name $ServiceName
     Start-Sleep -Seconds 4
     $svc = Get-Service -Name $ServiceName
-    if ($svc.Status -ne 'Running') { Write-Utf8 $logPath ($log -join "`r`n"); throw 'YuankongServer service failed to start' }
+    if ($svc.Status -ne 'Running') { Write-Utf8 $logPath ($log -join "`r`n"); throw 'yuankong-server service failed to start' }
     $log.Add("service $ServiceName running")
 }
 

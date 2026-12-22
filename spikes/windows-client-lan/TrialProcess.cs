@@ -43,7 +43,7 @@ internal sealed class TrialProcess : IDisposable
         var hasDrop = File.Exists(Path.Combine(features, "rtc_drop_session.py"));
         if (hasAudio || hasDrop) {
             var storage = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            featureDirectory = Directory.CreateDirectory(Path.Combine(storage, "YuankongClient", "view-" + Guid.NewGuid().ToString("N"))).FullName;
+            featureDirectory = Directory.CreateDirectory(Path.Combine(storage, "yuankong-client", "view-" + Guid.NewGuid().ToString("N"))).FullName;
         }
         if (hasAudio) {
             audioControls = Path.Combine(featureDirectory, "volume");

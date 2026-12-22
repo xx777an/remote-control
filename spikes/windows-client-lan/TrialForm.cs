@@ -107,7 +107,7 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.22.2";
+    internal const string AppVersion = "2026.12.22.3";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
     bool updating, serviceChecking;
@@ -504,7 +504,7 @@ internal sealed class TrialForm : Form
     static bool TrayMinimizeEnabled()
     {
         try {
-            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Yuankong\Client")) {
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\yuankong\Client")) {
                 var v = key == null ? null : key.GetValue("MinimizeToTray");
                 return v == null || Convert.ToInt32(v) != 0;
             }
@@ -512,14 +512,14 @@ internal sealed class TrialForm : Form
     }
     static void SetTrayMinimize(bool on)
     {
-        using (var key = Registry.CurrentUser.CreateSubKey(@"Software\Yuankong\Client")) {
+        using (var key = Registry.CurrentUser.CreateSubKey(@"Software\yuankong\Client")) {
             if (key != null) key.SetValue("MinimizeToTray", on ? 1 : 0, RegistryValueKind.DWord);
         }
     }
     static string ThemeMode()
     {
         try {
-            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Yuankong\Client")) {
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\yuankong\Client")) {
                 var v = key == null ? null : key.GetValue("Theme");
                 string mode = v == null ? "light" : v.ToString().ToLowerInvariant();
                 return mode == "dark" || mode == "light" || mode == "system" ? mode : "light";
@@ -542,7 +542,7 @@ internal sealed class TrialForm : Form
     }
     static void SetThemeMode(string mode)
     {
-        using (var key = Registry.CurrentUser.CreateSubKey(@"Software\Yuankong\Client")) {
+        using (var key = Registry.CurrentUser.CreateSubKey(@"Software\yuankong\Client")) {
             if (key != null) key.SetValue("Theme", mode == "dark" || mode == "system" ? mode : "light", RegistryValueKind.String);
         }
     }
@@ -876,7 +876,7 @@ internal sealed class TrialForm : Form
             psb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name RemoteClientLanTrial -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
             psb.Append("Start-Sleep -Milliseconds 700\r\n");
             psb.Append("Get-Process ffdec_client,vplenc-combined -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\r\n");
-            psb.Append("$zip=" + PsQ(zip) + "\r\n$work=" + PsQ(work) + "\r\n$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(rb) + "\r\n$svcName='YuankongService'\r\n");
+            psb.Append("$zip=" + PsQ(zip) + "\r\n$work=" + PsQ(work) + "\r\n$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(rb) + "\r\n$svcName='yuankong-service'\r\n");
             psb.Append("$svc=Get-Service -Name $svcName -ErrorAction SilentlyContinue\r\n");
             psb.Append("if($svc -and $svc.Status -ne 'Stopped'){ Stop-Service -Name $svcName -Force -ErrorAction SilentlyContinue; for($i=0;$i -lt 40;$i++){ if((Get-Service -Name $svcName -ea SilentlyContinue).Status -eq 'Stopped'){ break }; Start-Sleep -Milliseconds 500 } }\r\n");
             psb.Append("if(Test-Path -LiteralPath $rb){ Remove-Item -LiteralPath $rb -Recurse -Force }\r\nNew-Item -ItemType Directory -Force -Path $rb | Out-Null\r\n");
@@ -957,7 +957,7 @@ internal sealed class TrialForm : Form
             sb.Append("for($i=0;$i -lt 120;$i++){ if(-not (Get-Process -Name RemoteClientLanTrial -ErrorAction SilentlyContinue)){ break }; Start-Sleep -Milliseconds 500 }\r\n");
             sb.Append("Start-Sleep -Milliseconds 700\r\n");
             sb.Append("Get-Process ffdec_client,vplenc-combined -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\r\n");
-            sb.Append("$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(latest) + "\r\n$svcName='YuankongService'\r\n");
+            sb.Append("$root=" + PsQ(root.TrimEnd('\\')) + "\r\n$rb=" + PsQ(latest) + "\r\n$svcName='yuankong-service'\r\n");
             sb.Append("$svc=Get-Service -Name $svcName -ErrorAction SilentlyContinue\r\n");
             sb.Append("if($svc -and $svc.Status -ne 'Stopped'){ Stop-Service -Name $svcName -Force -ErrorAction SilentlyContinue; for($i=0;$i -lt 40;$i++){ if((Get-Service -Name $svcName -ea SilentlyContinue).Status -eq 'Stopped'){ break }; Start-Sleep -Milliseconds 250 } }\r\n");
             sb.Append("Get-ChildItem -LiteralPath $rb -Recurse -File | ForEach-Object { $rel=$_.FullName.Substring($rb.Length).TrimStart('\\'); if($rel -ne 'manifest.txt'){ $dst=Join-Path $root $rel; $dd=Split-Path -Parent $dst; if(-not (Test-Path -LiteralPath $dd)){ New-Item -ItemType Directory -Force -Path $dd | Out-Null }; Copy-Item -LiteralPath $_.FullName -Destination $dst -Force } }\r\n");
@@ -1372,11 +1372,11 @@ internal sealed class TrialForm : Form
     }
     static string ServiceConfigDir()
     {
-        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Yuankong", "service");
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "yuankong", "service");
     }
     static bool RtcServiceExists()
     {
-        try { using (var sc = new ServiceController("YuankongService")) { sc.Refresh(); return true; } }
+        try { using (var sc = new ServiceController("yuankong-service")) { sc.Refresh(); return true; } }
         catch (InvalidOperationException) { return false; }
         catch (Win32Exception) { return false; }
     }
@@ -1392,7 +1392,7 @@ internal sealed class TrialForm : Form
     }
     static void RestartRtcService()
     {
-        using (var sc = new ServiceController("YuankongService")) {
+        using (var sc = new ServiceController("yuankong-service")) {
             sc.Refresh();
             if (sc.Status != ServiceControllerStatus.Stopped) {
                 sc.Stop();
@@ -1437,7 +1437,7 @@ internal sealed class TrialForm : Form
     }
     void InstallSharedService(string code)
     {
-        string pkg = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Yuankong", "service-pkg");
+        string pkg = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "yuankong", "service-pkg");
         string installer = Path.Combine(pkg, "install_rtc_service.ps1");
         if (!File.Exists(installer)) throw new FileNotFoundException("缺少后台服务安装包", installer);
         string idPath = FindLocalIdentity(code, numeric);
@@ -1477,7 +1477,7 @@ internal sealed class TrialForm : Form
                 if (JsonField(raw, "device_code") == localCode) {
                     string current = ServicePassword(raw);
                     if (current == code) {
-                        using (var sc = new ServiceController("YuankongService")) {
+                        using (var sc = new ServiceController("yuankong-service")) {
                             sc.Refresh();
                             if (sc.Status == ServiceControllerStatus.Stopped) { sc.Start(); sc.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(20)); }
                             else if (sc.Status == ServiceControllerStatus.Paused) sc.Continue();

@@ -4,7 +4,7 @@
 )
 
 $ErrorActionPreference = 'Stop'
-$dataRoot = Join-Path $env:ProgramData 'Yuankong'
+$dataRoot = Join-Path $env:ProgramData 'yuankong'
 $logDir = $dataRoot
 if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Force -Path $logDir | Out-Null }
 $log = Join-Path $logDir 'install.log'
@@ -64,8 +64,8 @@ try {
     }
 
     Start-Sleep -Seconds 2
-    $svc = Get-Service -Name 'YuankongService' -ErrorAction SilentlyContinue
-    if (-not $svc -or $svc.Status -ne 'Running') { throw 'YuankongService is not Running' }
+    $svc = Get-Service -Name 'yuankong-service' -ErrorAction SilentlyContinue
+    if (-not $svc -or $svc.Status -ne 'Running') { throw 'yuankong-service is not Running' }
     Log 'service=Running; Android gateway will start after a custom server is configured'
     Log 'INSTALL_OK'
     exit 0

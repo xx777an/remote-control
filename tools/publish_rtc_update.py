@@ -70,7 +70,7 @@ def publish_android(args):
     tool = project / 'spikes/003-android/.tools'
     kit = tool / 'build-zip/android-15'
     java = next((tool / 'jdk-zip').glob('jdk-*')) / 'bin/java.exe'
-    apk = project / 'android/Yuankong/out/yuankong-mobile-debug.apk'
+    apk = project / 'android/yuankong/out/yuankong-mobile-debug.apk'
     def output(*cmd):
         return subprocess.check_output(list(map(str, cmd)), timeout=40).decode('utf8', 'replace')
     if args.file or not re.fullmatch(r'[0-9]{1,6}(?:\.[0-9]{1,6}){1,3}', args.version) or len(args.notes.encode('utf-16le'))>1600:

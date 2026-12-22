@@ -1,4 +1,4 @@
-"""Initialize a standalone Yuankong server profile.
+"""Initialize a standalone yuankong server profile.
 
 Creates:
   directory-auth.txt, relay-auth.txt  (per-server shared secrets)
@@ -6,7 +6,7 @@ Creates:
   server.json                         (runtime configuration)
 
 Usage:
-  python server/rtc_server_init.py --data-dir C:\\ProgramData\\YuankongServer --public-url https://rtc.example.com:9444
+  python server/rtc_server_init.py --data-dir C:\\ProgramData\\yuankong-server --public-url https://rtc.example.com:9444
 """
 import argparse
 import datetime
@@ -29,7 +29,7 @@ except Exception as exc:  # pragma: no cover
 
 def make_gateway_cert(out_dir: Path):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, u'Yuankong Gateway')])
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, u'yuankong Gateway')])
     now = datetime.datetime.now(datetime.timezone.utc)
     cert = (x509.CertificateBuilder()
             .subject_name(name).issuer_name(name)
@@ -51,7 +51,7 @@ def make_gateway_cert(out_dir: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-dir', default=r'C:\ProgramData\YuankongServer')
+    ap.add_argument('--data-dir', default=r'C:\ProgramData\yuankong-server')
     ap.add_argument('--public-url', required=True, help='客户端访问的 HTTPS 基址，例如 https://rtc.example.com:9444')
     ap.add_argument('--relay-public', default='', help='客户端访问的中继 host:port，例如 rtc.example.com:9450')
     ap.add_argument('--name', default='远控服务端')

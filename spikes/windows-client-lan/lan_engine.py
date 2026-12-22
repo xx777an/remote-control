@@ -167,7 +167,7 @@ class ManagedEngine:
         # Do not composite the host pointer into the video: the viewer draws the single
         # pointer itself (host shape, local position, scaled with the picture). With both
         # sources on, a scaled display showed two arrows of different sizes.
-        host_pointer = '0' if os.environ.get('YUANKONG_HOST_POINTER') == '1' else '1'
+        host_pointer = '0' if os.environ.get('yuankong_host_pointer') == '1' else '1'
         env.update(S32_CURSOR_LOOPBACK='1', S32_GAME_CQP='0', S32_NO_POINTER=host_pointer,
                    S32_IDLE_KEEPALIVE='1', S32_CBR_MAX_QPI='28')
         script = self.workspace / 'tools' / tool

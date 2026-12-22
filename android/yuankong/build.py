@@ -1,4 +1,4 @@
-"""Build the native Yuankong mobile (Android) client using the offline JDK/Android kit."""
+"""Build the native yuankong mobile (Android) client using the offline JDK/Android kit."""
 import hashlib
 import os
 import shutil
@@ -49,7 +49,7 @@ key = Path('yuankong.keystore')
 if not key.exists():
     run(jdk / 'bin/keytool.exe', '-genkeypair', '-keystore', str(key), '-storepass', 'android', '-keypass', 'android',
         '-alias', 'yuankong', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '3650',
-        '-dname', 'CN=Yuankong Mobile')
+        '-dname', 'CN=yuankong mobile')
 apk = out / 'yuankong-mobile-debug.apk'
 run(jdk / 'bin/java.exe', '-jar', str(kit / 'lib/apksigner.jar'), 'sign', '--ks', str(key), '--ks-pass', 'pass:android',
     '--out', str(apk), str(out / 'aligned.apk'))

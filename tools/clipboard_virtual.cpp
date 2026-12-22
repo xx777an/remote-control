@@ -355,7 +355,7 @@ CV_API HRESULT WINAPI cv_init() {
     if (initialized) return S_FALSE;
     const auto hr = OleInitialize(nullptr);
     if (FAILED(hr)) return hr;
-    const wchar_t* names[FormatCount] = {L"Yuankong.ClipboardText.Owner.v1",
+    const wchar_t* names[FormatCount] = {L"yuankong.clipboard.owner.v1",
         L"ExcludeClipboardContentFromMonitorProcessing", L"FileGroupDescriptorW",
         L"FileContents", L"Preferred DropEffect"};
     for (size_t i = 0; i < formats.size(); ++i) {

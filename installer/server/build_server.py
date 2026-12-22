@@ -1,13 +1,13 @@
 """Build the standalone 远控服务端 (yuankong server) installer (Windows).
 
-Stage layout (installed to Program Files\\YuankongServer):
+Stage layout (installed to Program Files\\yuankong-server):
   runtime/                  embedded Python runtime (from an existing install)
   rtc_server.py             supervisor + /rtc-config + HTTP router
   rtc_server_init.py        config/cert generator
   rtc_directory.py          directory service
   rtc_relay.py              relay service
   rtc_account.py            account service
-  RtcSystemService.exe      Windows service host (YuankongServer)
+  RtcSystemService.exe      Windows service host (yuankong-server)
   install_server.ps1        config generation + service registration
   uninstall_server.ps1
   show_access_token.py / show-access-token.bat
@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.2'
+DEFAULT_VERSION = '2026.12.22.3'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -86,7 +86,7 @@ AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
-DefaultDirName={{autopf}}\\\\YuankongServer
+DefaultDirName={{autopf}}\\\\yuankong-server
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
@@ -176,13 +176,13 @@ begin
     if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
     begin
       if RunServerInstall() <> 0 then
-        MsgBox('服务端初始化或服务安装失败。请查看 C:\\ProgramData\\YuankongServer\\install.log，或重新运行安装程序。',
+        MsgBox('服务端初始化或服务安装失败。请查看 C:\\ProgramData\\yuankong-server\\install.log，或重新运行安装程序。',
                mbError, MB_OK);
     end;
   end;
 end;
 '''
-    iss = stage.parent / 'YuankongServer.iss'
+    iss = stage.parent / 'yuankong-server.iss'
     iss.write_text(content, encoding='utf-8-sig')
     return iss
 

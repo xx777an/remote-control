@@ -24,7 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.2'
+DEFAULT_VERSION = '2026.12.22.3'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -175,13 +175,13 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
         '3. 跨网络使用时，请先部署独立的远控服务端；然后在「设置 → 自定义服务器」填写服务器地址和访问令牌。\n'
         '4. 手机端连接需要先给 Windows 端配置自定义服务器（会下载该服务器的手机网关证书）。\n'
         '5. 电脑锁屏、注销或停在登录界面时，后台服务仍可接受连接。\n'
-        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\Yuankong 与当前用户数据）；'
+        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\yuankong 与当前用户数据）；'
         '如需彻底清除请手动删除相关目录。\n', encoding='utf-8-sig')
     return app, payload
 
 
 def write_iss(stage: Path, version: str, out_exe: Path, keep_stage: bool):
-    iss = stage.parent / 'YuankongDesktop.iss'
+    iss = stage.parent / 'yuankong-desktop.iss'
     app_dir = str(stage / 'app').replace('/', '\\')
     payload_dir = str(stage / 'payload').replace('/', '\\')
     out_dir = str(out_exe.parent).replace('/', '\\')
@@ -199,7 +199,7 @@ AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
-DefaultDirName={{autopf}}\\Yuankong
+DefaultDirName={{autopf}}\\yuankong
 DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
@@ -260,7 +260,7 @@ begin
     if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
     begin
       if RunServiceInstall() <> 0 then
-        MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\Yuankong\\install.log，或重新运行安装程序。',
+        MsgBox('后台服务安装失败。请查看 C:\\ProgramData\\yuankong\\install.log，或重新运行安装程序。',
                mbError, MB_OK);
     end;
   end;
