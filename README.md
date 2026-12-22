@@ -4,9 +4,9 @@
 
 | 安装包 | 作用 |
 | --- | --- |
-| `yuankong-desktop-setup-2026.12.22.4.exe` | Windows 10/11 客户端「远控桌面端」（主控面板 + 无人值守被控服务） |
+| `yuankong-desktop-setup-2026.12.22.5.exe` | Windows 10/11 客户端「远控桌面端」（主控面板 + 无人值守被控服务） |
 | `yuankong-mobile-0.82.apk` | Android 控制端「远控手机端」 |
-| `yuankong-server-setup-2026.12.22.4.exe` | 可选的独立服务端「远控服务端」（目录 / 中继 / 账号 / 手机网关证书） |
+| `yuankong-server-setup-2026.12.22.5.exe` | 可选的独立服务端「远控服务端」（目录 / 中继 / 账号 / 手机网关证书） |
 
 客户端安装包**不内置任何中心服务器地址、令牌或证书**。不配置服务器时是纯局域网工具；需要跨网络连接时，自己部署远控服务端，然后在远控桌面端和远控手机端的「设置 → 自定义服务器」填写服务器地址和访问令牌，客户端会自动从 `/rtc-config` 拉取该服务器的目录、中继、账号地址和网关证书指纹。
 
@@ -20,7 +20,7 @@
 
 ### 1. 远控桌面端（Windows）
 
-1. 运行 `yuankong-desktop-setup-2026.12.22.4.exe`（需要管理员权限），默认安装到 `C:\Program Files\yuankong`。
+1. 运行 `yuankong-desktop-setup-2026.12.22.5.exe`（需要管理员权限），默认安装到 `C:\Program Files\yuankong`。
 2. 安装程序安装 `yuankong-service` 系统服务并设置开机自启，放行必要的防火墙规则；卸载默认保留 `C:\ProgramData\yuankong` 中的设备身份和连接记录。
 3. 打开「远控桌面端」，面板显示本机设备码；可设置 6 位密码。局域网内无需任何服务器即可互连。
 4. 跨网络：先安装远控服务端，打开远控桌面端「设置 → 自定义服务器」，填写服务器地址和访问令牌后保存。客户端会保存配置并下载该服务器的手机网关证书，然后重启生效。
@@ -34,7 +34,7 @@
 
 ### 3. 远控服务端（可选，跨网络用）
 
-1. 在一台有公网 IP 或端口映射的 Windows 机器上运行 `yuankong-server-setup-2026.12.22.4.exe`。
+1. 在一台有公网 IP 或端口映射的 Windows 机器上运行 `yuankong-server-setup-2026.12.22.5.exe`。
 2. 安装向导填写客户端访问地址：同一局域网内可直接填 `http://本机IP:9085`；公网使用请填 `https://域名:端口` 并先在 b 上用 Caddy/Nginx 反代到 `127.0.0.1:9085`。中继地址可留空（默认 `域名:9450`）。
 3. 安装程序会在 `C:\ProgramData\yuankong-server` 生成该部署专属的目录/中继密钥、访问令牌和手机网关 TLS 证书，注册 `yuankong-server` Windows 服务并放行中继端口 9450（TCP+UDP）。
 4. 用 Caddy 或 Nginx 把 HTTPS 入口反代到 `127.0.0.1:9085`（示例见安装目录 `Caddyfile.example`）；把公网 9450 端口（TCP+UDP）指向本机。手机端要求 HTTPS。

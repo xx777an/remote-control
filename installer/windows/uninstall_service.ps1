@@ -32,7 +32,8 @@ Get-NetFirewallRule -ErrorAction SilentlyContinue | Where-Object { $_.Name -like
 # Remove only the per-user autostart value if it points at this install.
 try {
     $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    $value = (Get-ItemProperty -LiteralPath $runKey -Name 'yuankong-desktop' -ErrorAction SilentlyContinue).RemoteClientLanTrial
+    $item = Get-ItemProperty -LiteralPath $runKey -Name 'yuankong-desktop' -ErrorAction SilentlyContinue
+    $value = if ($item) { $item.'yuankong-desktop' } else { $null }
     if ($value -and $value.ToLowerInvariant().Contains($app.ToLowerInvariant())) {
         Remove-ItemProperty -LiteralPath $runKey -Name 'yuankong-desktop' -ErrorAction SilentlyContinue
     }

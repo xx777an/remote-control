@@ -24,7 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.4'
+DEFAULT_VERSION = '2026.12.22.5'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -235,7 +235,7 @@ Name: "{{autoprograms}}\\卸载 远控桌面端"; Filename: "{{uninstallexe}}"
 Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "Launch 远控桌面端"; Flags: nowait postinstall skipifsilent; Tasks: launchapp
 
 [UninstallRun]
-Filename: "{{sys}}\\WindowsPowerShell\\v1.0\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\uninstall_service.ps1"" -AppDir ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "HermesRemoteStopService"
+Filename: "{{sys}}\\WindowsPowerShell\\v1.0\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\uninstall_service.ps1"" -AppDir ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "yuankong_client_stop_service"
 
 [Code]
 function RunServiceInstall(): Integer;

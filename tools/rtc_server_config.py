@@ -52,7 +52,20 @@ def normalize_url(value):
     if not value:
         return ''
     if '://' not in value:
-        value = 'https://' + value
+        import ipaddress
+        host = value.split('/', 1)[0]
+        if host.startswith('['):
+            host = host[1:].split(']', 1)[0]
+        elif host.count(':') == 1:
+            host = host.rsplit(':', 1)[0]
+        lan = host.lower() in ('localhost',) or host.lower().endswith('.local')
+        if not lan:
+            try:
+                ip = ipaddress.ip_address(host)
+                lan = ip.is_private and not ip.is_loopback or ip.is_loopback
+            except ValueError:
+                lan = False
+        value = ('http://' if lan else 'https://') + value
     if not (value.startswith('http://') or value.startswith('https://')):
         raise ValueError('服务器地址必须以 http:// 或 https:// 开头')
     return value

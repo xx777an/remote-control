@@ -9,7 +9,7 @@ services:
     build:
       context: ..
       dockerfile: server/Dockerfile
-    container_name: hermes-remote-server
+    container_name: yuankong-server
     restart: unless-stopped
     ports:
       - "9085:9085"

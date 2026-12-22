@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.4'
+DEFAULT_VERSION = '2026.12.22.5'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -106,7 +106,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Source: "{stage_dir}\\\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [UninstallRun]
-Filename: "{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\\\uninstall_server.ps1"" -AppRoot ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "HermesRemoteServerStop"
+Filename: "{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\\\uninstall_server.ps1"" -AppRoot ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "yuankong_server_stop_service"
 
 [Code]
 var

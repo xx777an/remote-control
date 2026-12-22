@@ -1,5 +1,5 @@
 # Build from the repository root:
-#   docker build -f server/Dockerfile -t hermes-remote-server .
+#   docker build -f server/Dockerfile -t yuankong-server .
 FROM python:3.12-slim
 WORKDIR /app
 RUN pip install --no-cache-dir cryptography
