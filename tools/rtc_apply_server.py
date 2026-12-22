@@ -105,12 +105,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--url', default='')
     ap.add_argument('--token', default='')
+    ap.add_argument('--fp', default='')
+    ap.add_argument('--invite', default='')
     ap.add_argument('--clear', action='store_true')
     ap.add_argument('--app-root', default=str(HERE))
     ap.add_argument('--data-root', default=str(DATA_ROOT))
     args = ap.parse_args()
     if not args.token:
         args.token = os.environ.get('RTC_SERVER_TOKEN', '')
+    if not args.fp:
+        args.fp = os.environ.get('RTC_SERVER_FP', '')
     data_root = Path(args.data_root)
     app_root = Path(args.app_root)
     if args.clear:
@@ -124,15 +128,27 @@ def main():
         update_managed(app_root, data_root, False)
         print(json.dumps({'ok': True, 'cleared': True}, ensure_ascii=False))
         return 0
-    if not args.url.strip():
-        print(json.dumps({'ok': False, 'error': '请填写服务器地址'}, ensure_ascii=False))
+    raw = (args.invite or args.url or '').strip()
+    if not raw:
+        print(json.dumps({'ok': False, 'error': '请填写服务器地址或邀请码'}, ensure_ascii=False))
         return 2
+    token = args.token
+    fp = args.fp
     try:
-        cfg = cfgmod.fetch_config(args.url, args.token)
+        invite = cfgmod.parse_invite(raw)
+    except Exception as exc:
+        print(json.dumps({'ok': False, 'error': str(exc)}, ensure_ascii=False))
+        return 2
+    if invite:
+        raw = invite['url']
+        token = invite['token'] or token
+        fp = fp or invite['fingerprint']
+    try:
+        cfg = cfgmod.fetch_config(raw, token, fingerprint=fp)
     except Exception as exc:
         print(json.dumps({'ok': False, 'error': str(exc)}, ensure_ascii=False))
         return 1
-    cfgmod.save_profile(args.url, args.token, cfg, str(data_root))
+    cfgmod.save_profile(raw, token, cfg, str(data_root), fingerprint=fp)
     secure_file(cfgmod.config_path(str(data_root)))
     gw = data_root / 'android-gateway'
     cert = cfg.get('gateway_cert')
@@ -158,7 +174,7 @@ def main():
                 pass
     update_managed(app_root, data_root, have_gw)
     print(json.dumps({'ok': True, 'base_url': cfg.get('base_url'), 'name': cfg.get('name') or '',
-                      'gateway': have_gw, 'relay': cfg.get('relay') or []}, ensure_ascii=False))
+                      'gateway': have_gw, 'relay': cfg.get('relay') or [], 'tls_fp': fp or ''}, ensure_ascii=False))
     return 0
 
 

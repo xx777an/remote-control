@@ -137,6 +137,7 @@ internal sealed class TrialAccount
         req.Method = method;
         req.Timeout = 15000; req.ReadWriteTimeout = 20000;
         req.ContentType = "application/json";
+        ServerConfig.PinRequest(req);
         if (!String.IsNullOrEmpty(bearer)) req.Headers[HttpRequestHeader.Authorization] = "Bearer " + bearer;
         try {
             if (body != null) {

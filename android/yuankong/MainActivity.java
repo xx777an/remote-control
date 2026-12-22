@@ -63,13 +63,15 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
+import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 public final class MainActivity extends Activity {
-    static String srvBase = "", srvDirectory = "", srvDirToken = "", srvAccount = "", srvRelayHost = "", srvGatewayFp = "", srvUpdateAndroid = "", serverStatusText = "未配置服务器：当前为局域网模式", serverError = "";
+    static String srvBase = "", srvDirectory = "", srvDirToken = "", srvAccount = "", srvRelayHost = "", srvGatewayFp = "", srvUpdateAndroid = "", srvTlsFp = "", serverStatusText = "未配置服务器：当前为局域网模式", serverError = "";
     static int srvRelayPort = 9450;
     static final String PREFS = "yuankong";
     static final String KEY_ALIAS = "yuankong_local_aes";
@@ -433,6 +435,55 @@ public final class MainActivity extends Activity {
         if (!value.startsWith("http://") && !value.startsWith("https://")) throw new IllegalArgumentException("服务器地址必须以 http:// 或 https:// 开头");
         return value;
     }
+    static final class ServerInvite {
+        String url = "", token = "", fp = "";
+    }
+    static String decodeInvitePart(String part) throws Exception {
+        String s = part == null ? "" : part;
+        while (s.length() % 4 != 0) s += "=";
+        return new String(Base64.decode(s, Base64.URL_SAFE | Base64.NO_WRAP), StandardCharsets.UTF_8);
+    }
+    static ServerInvite parseServerInvite(String value) throws Exception {
+        String text = value == null ? "" : value.trim();
+        if (!text.startsWith("yk1.")) return null;
+        String[] parts = text.split("\\.", -1);
+        if (parts.length != 4) throw new IllegalArgumentException("邀请码格式无效");
+        ServerInvite inv = new ServerInvite();
+        inv.url = decodeInvitePart(parts[1]).trim();
+        inv.token = decodeInvitePart(parts[2]).trim();
+        inv.fp = parts[3].trim().toLowerCase();
+        if (!inv.url.startsWith("http://") && !inv.url.startsWith("https://")) throw new IllegalArgumentException("邀请码中的服务器地址无效");
+        if (!inv.fp.isEmpty() && !inv.fp.matches("[0-9a-f]{64}")) throw new IllegalArgumentException("邀请码中的证书指纹无效");
+        return inv;
+    }
+    static void configureServerConnection(HttpURLConnection c, final String fp) throws Exception {
+        if (!(c instanceof javax.net.ssl.HttpsURLConnection) || fp == null || fp.isEmpty()) return;
+        final String expected = fp.toLowerCase();
+        SSLContext ctx = SSLContext.getInstance("TLS");
+        X509TrustManager tm = new X509TrustManager() {
+            public void checkClientTrusted(X509Certificate[] chain, String authType) {}
+            public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+                if (chain == null || chain.length == 0) throw new CertificateException("no cert");
+                try {
+                    byte[] d = MessageDigest.getInstance("SHA-256").digest(chain[0].getEncoded());
+                    StringBuilder sb = new StringBuilder();
+                    for (byte x : d) sb.append(String.format("%02x", x));
+                    if (!expected.equals(sb.toString())) throw new CertificateException("untrusted server cert");
+                } catch (CertificateException e) { throw e; }
+                catch (Exception e) { throw new CertificateException(e); }
+            }
+            public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
+        };
+        ctx.init(null, new TrustManager[]{tm}, new SecureRandom());
+        javax.net.ssl.HttpsURLConnection h = (javax.net.ssl.HttpsURLConnection)c;
+        h.setSSLSocketFactory(ctx.getSocketFactory());
+        h.setHostnameVerifier(new HostnameVerifier() { public boolean verify(String host, javax.net.ssl.SSLSession s) { return true; } });
+    }
+    static HttpURLConnection openServerConnection(String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        configureServerConnection(c, srvTlsFp);
+        return c;
+    }
     static String readAll(InputStream in) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[8192]; int n;
@@ -447,19 +498,28 @@ public final class MainActivity extends Activity {
         srvRelayHost = p.getString("srv_relay_host", "");
         srvRelayPort = p.getInt("srv_relay_port", 9450);
         srvGatewayFp = p.getString("srv_gateway_fp", "").toLowerCase();
+        srvTlsFp = p.getString("srv_tls_fp", "").toLowerCase();
         srvUpdateAndroid = p.getString("srv_update_android", "");
         serverStatusText = srvBase.isEmpty() ? "未配置服务器：当前为局域网模式" : ("已配置服务器：" + srvBase);
     }
     static void clearServerPrefs(SharedPreferences p) {
         p.edit().remove("server_url").remove("server_token").remove("srv_directory").remove("srv_dir_token")
                 .remove("srv_account").remove("srv_relay_host").remove("srv_relay_port")
-                .remove("srv_gateway_fp").remove("srv_update_android").apply();
+                .remove("srv_gateway_fp").remove("srv_tls_fp").remove("srv_update_android").apply();
         loadServerPrefs(p);
     }
     static void saveServerConfig(SharedPreferences p, String url, String token) throws Exception {
+        ServerInvite inv = parseServerInvite(url);
+        String tlsFp = "";
+        if (inv != null) {
+            url = inv.url;
+            if (inv.token != null && !inv.token.isEmpty()) token = inv.token;
+            tlsFp = inv.fp == null ? "" : inv.fp;
+        }
         String base = normalizeServerUrl(url);
         if (base.isEmpty()) { clearServerPrefs(p); return; }
         HttpURLConnection c = (HttpURLConnection) new URL(base + "/rtc-config").openConnection();
+        configureServerConnection(c, tlsFp);
         c.setConnectTimeout(8000); c.setReadTimeout(8000); c.setUseCaches(false);
         if (token != null && !token.isEmpty()) c.setRequestProperty("X-Rtc-Token", token);
         try {
@@ -482,12 +542,12 @@ public final class MainActivity extends Activity {
                     break;
                 }
             }
-            String fp = o.optString("gateway_fp", "").toLowerCase();
-            if (!fp.isEmpty() && !fp.matches("[0-9a-f]{64}")) throw new java.io.IOException("服务器网关证书指纹无效");
+            String gwFp = o.optString("gateway_fp", "").toLowerCase();
+            if (!gwFp.isEmpty() && !gwFp.matches("[0-9a-f]{64}")) throw new java.io.IOException("服务器网关证书指纹无效");
             p.edit().putString("server_url", base).putString("server_token", token == null ? "" : token)
                     .putString("srv_directory", dir).putString("srv_dir_token", o.optString("directory_token", ""))
                     .putString("srv_account", acct).putString("srv_relay_host", host)
-                    .putInt("srv_relay_port", port).putString("srv_gateway_fp", fp)
+                    .putInt("srv_relay_port", port).putString("srv_gateway_fp", gwFp).putString("srv_tls_fp", tlsFp)
                     .putString("srv_update_android", o.optString("update_android", "").replaceAll("/+$", "")).apply();
             loadServerPrefs(p);
         } finally { c.disconnect(); }
@@ -522,9 +582,9 @@ public final class MainActivity extends Activity {
         tip.setTextColor(C_MUTED); tip.setTextSize(11); tip.setPadding(dp(2), dp(10), 0, dp(4));
         card.addView(tip);
         menuSection(card,"自定义服务器（留空 = 仅局域网模式）");
-        final EditText sUrl = dialogInput("服务器地址，例如 https://rtc.example.com:9444", prefs.getString("server_url",""), false, false);
+        final EditText sUrl = dialogInput("服务器地址或邀请码（推荐粘贴服务端邀请码）", prefs.getString("server_url",""), false, false);
         card.addView(sUrl, lp(-1, 46, 0));
-        final EditText sTok = dialogInput("访问令牌（服务器开启鉴权时填写）", prefs.getString("server_token",""), true, false);
+        final EditText sTok = dialogInput("访问令牌（粘贴邀请码时可留空）", prefs.getString("server_token",""), true, false);
         LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-1, dp(46)); stp.setMargins(0, dp(6), 0, 0);
         card.addView(sTok, stp);
         final TextView srvTip = new TextView(this);
@@ -738,7 +798,7 @@ public final class MainActivity extends Activity {
     static JSONObject directory(String code,boolean slot) throws Exception {
         if (!code.matches("[0-9]{9}")) throw new java.io.IOException("设备码格式不对");
         if(srvDirectory==null || srvDirectory.isEmpty()) throw new java.io.IOException("未配置服务器");
-        HttpURLConnection c=(HttpURLConnection)new URL(srvDirectory+"/resolve?code="+code+(slot?"&mobile=1":"")).openConnection();
+        HttpURLConnection c=openServerConnection(srvDirectory+"/resolve?code="+code+(slot?"&mobile=1":""));
         c.setInstanceFollowRedirects(false); c.setUseCaches(false); c.setConnectTimeout(1500);c.setReadTimeout(1800);
         if(srvDirToken!=null && !srvDirToken.isEmpty()) c.setRequestProperty("X-Dir-Token", srvDirToken);
         try {
@@ -3831,7 +3891,7 @@ public final class MainActivity extends Activity {
     void syncAccountInBackground() { new Thread(this::syncAccount, "sync").start(); }
     JSONObject accountRequest(String method, String path, JSONObject body, String tok) throws Exception {
         if (srvAccount == null || srvAccount.isEmpty()) throw new Exception("未配置服务器，无法使用账号功能");
-        HttpURLConnection c = (HttpURLConnection) new URL(srvAccount + path).openConnection();
+        HttpURLConnection c = openServerConnection(srvAccount + path);
         c.setRequestMethod(method); c.setConnectTimeout(10000); c.setReadTimeout(15000);
         c.setRequestProperty("Content-Type", "application/json");
         if (tok != null) c.setRequestProperty("Authorization", "Bearer " + tok);

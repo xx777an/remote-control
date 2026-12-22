@@ -20,10 +20,12 @@ import http.client
 import json
 import os
 import signal
+import ssl
 import subprocess
 import sys
 import threading
 import time
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -72,6 +74,30 @@ class ConfigHandler(BaseHTTPRequestHandler):
         except OSError:
             pass
 
+    def _base_url(self, cfg):
+        scheme = 'https' if getattr(self.server, 'use_ssl', False) else 'http'
+        forwarded_proto = (self.headers.get('X-Forwarded-Proto') or '').strip().lower()
+        if forwarded_proto in ('http', 'https'):
+            scheme = forwarded_proto
+        host = (self.headers.get('X-Forwarded-Host') or self.headers.get('Host') or '').strip()
+        if not host or not re.fullmatch(r'[A-Za-z0-9.\-:\[\]]+', host):
+            fallback = str(cfg.get('lan_url') or cfg.get('public_url') or '').rstrip('/')
+            if fallback:
+                return fallback
+            port = int(cfg.get('config_port', 9085))
+            return '%s://127.0.0.1:%d' % (scheme, port)
+        return '%s://%s' % (scheme, host)
+
+    def _relay_list(self, cfg):
+        values = []
+        for item in (cfg.get('relay_endpoints') or []):
+            text = str(item).strip()
+            if text and text not in values:
+                values.append(text)
+        if not values and cfg.get('relay_public'):
+            values.append(str(cfg['relay_public']).strip())
+        return values
+
     def do_GET(self):
         path = self.path.split('?', 1)[0]
         cfg = getattr(self.server, 'cfg', {})
@@ -96,19 +122,36 @@ class ConfigHandler(BaseHTTPRequestHandler):
         except Exception as exc:
             log('config files missing: %r' % (exc,))
             return self._send(500, {'error': 'server configuration incomplete'})
-        public_url = str(cfg.get('public_url') or '').rstrip('/')
+        public_url = self._base_url(cfg)
+        relay_list = self._relay_list(cfg)
+        # Prefer a relay endpoint on the same address family / scope the client used.
+        try:
+            from urllib.parse import urlparse
+            import ipaddress
+            host = urlparse(public_url).hostname or ''
+            want_private = ipaddress.ip_address(host).is_private
+            def relay_key(item):
+                h = item.rsplit(':', 1)[0].strip('[]')
+                try:
+                    return 0 if ipaddress.ip_address(h).is_private == want_private else 1
+                except ValueError:
+                    return 1
+            relay_list = sorted(relay_list, key=relay_key)
+        except Exception:
+            pass
         doc = {
             'protocol': 1,
             'name': str(cfg.get('name') or '远控服务端'),
             'base_url': public_url,
             'directory': public_url + '/rtc-dir',
             'account': public_url + '/rtc-account',
-            'relay': [str(cfg.get('relay_public') or '')],
+            'relay': relay_list,
             'gateway_fp': str(cfg.get('gateway_fp') or '').lower(),
             'gateway_cert': cert,
             'gateway_key': key,
             'directory_token': directory_token,
             'relay_secret': relay_secret,
+            'server_fp': str(cfg.get('https_fp') or '').lower(),
         }
         if cfg.get('update_android'):
             doc['update_android'] = str(cfg['update_android']).rstrip('/')
@@ -229,10 +272,53 @@ def main():
     cfg_path = Path(args.config)
     cfg = load_config(cfg_path)
     handler = ConfigHandler
-    httpd = ThreadingHTTPServer((str(cfg.get('listen_host') or '0.0.0.0'), int(cfg.get('config_port', 9085))), handler)
+    servers = []
+    listen_host = str(cfg.get('listen_host') or '0.0.0.0')
+    config_port = int(cfg.get('config_port', 9085))
+    httpd = ThreadingHTTPServer((listen_host, config_port), handler)
     httpd.cfg = cfg  # type: ignore[attr-defined]
+    httpd.use_ssl = False  # type: ignore[attr-defined]
     threading.Thread(target=httpd.serve_forever, name='rtc-config', daemon=True).start()
-    log('config endpoint listening on %s:%d' % (httpd.server_address[0], httpd.server_address[1]))
+    servers.append(httpd)
+    log('config endpoint listening on %s:%d (http)' % (httpd.server_address[0], httpd.server_address[1]))
+    https_port = int(cfg.get('https_port') or 0)
+    cert_file = str(cfg.get('https_cert_file') or '')
+    key_file = str(cfg.get('https_key_file') or '')
+    if https_port and cert_file and key_file and Path(cert_file).is_file() and Path(key_file).is_file():
+        try:
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            ctx.load_cert_chain(cert_file, key_file)
+            httpsd = ThreadingHTTPServer((listen_host, https_port), handler)
+            httpsd.cfg = cfg  # type: ignore[attr-defined]
+            httpsd.use_ssl = True  # type: ignore[attr-defined]
+            httpsd.socket = ctx.wrap_socket(httpsd.socket, server_side=True)
+            threading.Thread(target=httpsd.serve_forever, name='rtc-config-tls', daemon=True).start()
+            servers.append(httpsd)
+            log('config endpoint listening on %s:%d (https)' % (httpsd.server_address[0], httpsd.server_address[1]))
+        except Exception as exc:
+            log('https listener failed: %r' % (exc,))
+
+    def upnp_keepalive():
+        if not cfg.get('upnp_keepalive'):
+            return
+        try:
+            sys.path.insert(0, str(Path(args.app_root)))
+            import rtc_server_net
+            local_ip = str(cfg.get('lan_ip') or rtc_server_net.lan_ipv4())
+            while True:
+                try:
+                    rtc_server_net.ensure_upnp(local_ip, [
+                        {'protocol': 'TCP', 'port': int(cfg.get('https_port') or 9443), 'internal_port': int(cfg.get('https_port') or 9443)},
+                        {'protocol': 'TCP', 'port': int(cfg.get('relay_port') or 9450), 'internal_port': int(cfg.get('relay_port') or 9450)},
+                        {'protocol': 'UDP', 'port': int(cfg.get('relay_port') or 9450), 'internal_port': int(cfg.get('relay_port') or 9450)},
+                    ])
+                except Exception:
+                    pass
+                time.sleep(300)
+        except Exception:
+            return
+    if cfg.get('upnp_keepalive'):
+        threading.Thread(target=upnp_keepalive, name='upnp-keepalive', daemon=True).start()
 
     def on_term(signum, frame):
         raise KeyboardInterrupt
@@ -243,7 +329,11 @@ def main():
     try:
         run_children(cfg, cfg_path, Path(args.app_root))
     finally:
-        httpd.shutdown()
+        for srv in servers:
+            try:
+                srv.shutdown()
+            except Exception:
+                pass
     return 0
 
 

@@ -97,6 +97,7 @@ final class WakeSupport {
     static boolean wakeViaDirectory(String code, String token) throws Exception {
         if (MainActivity.srvDirectory == null || MainActivity.srvDirectory.isEmpty()) throw new java.io.IOException("未配置服务器");
         HttpURLConnection c = (HttpURLConnection) new URL(MainActivity.srvDirectory + "/wake").openConnection();
+        MainActivity.configureServerConnection(c, MainActivity.srvTlsFp);
         c.setRequestMethod("POST");
         c.setInstanceFollowRedirects(false);
         c.setUseCaches(false);

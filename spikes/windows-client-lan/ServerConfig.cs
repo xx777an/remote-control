@@ -2,6 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
+using System.Net.Security;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
@@ -12,7 +16,7 @@ internal static class ServerConfig
 {
     static readonly object Gate = new object();
     static Dictionary<string, object> cached = new Dictionary<string, object>();
-    static string savedUrl = "", savedToken = "";
+    static string savedUrl = "", savedToken = "", savedTlsFp = "";
 
     internal static string DataRoot
     {
@@ -44,7 +48,7 @@ internal static class ServerConfig
     internal static void Load()
     {
         var next = new Dictionary<string, object>();
-        string url = "", token = "";
+        string url = "", token = "", tlsFp = "";
         try
         {
             string raw = File.ReadAllText(ProfilePath, Encoding.UTF8);
@@ -54,6 +58,7 @@ internal static class ServerConfig
                 next = (Dictionary<string, object>)top["config"];
             if (top != null && top.ContainsKey("url")) url = Convert.ToString(top["url"]);
             if (top != null && top.ContainsKey("token")) token = Convert.ToString(top["token"]);
+            if (top != null && top.ContainsKey("tls_fp")) tlsFp = Convert.ToString(top["tls_fp"]);
             if (!String.IsNullOrEmpty(Environment.GetEnvironmentVariable("RTC_SERVER_URL")))
             {
                 next = new Dictionary<string, object>(next);
@@ -64,11 +69,12 @@ internal static class ServerConfig
             }
         }
         catch (Exception) { next = new Dictionary<string, object>(); }
-        lock (Gate) { cached = next; savedUrl = url; savedToken = token; }
+        lock (Gate) { cached = next; savedUrl = url; savedToken = token; savedTlsFp = (tlsFp ?? "").Trim().ToLowerInvariant(); }
     }
 
     internal static string SavedUrl { get { lock (Gate) { return savedUrl; } } }
     internal static string SavedToken { get { lock (Gate) { return savedToken; } } }
+    internal static string TlsFingerprint { get { lock (Gate) { return savedTlsFp; } } }
 
     internal static string BaseUrl { get { return Field("base_url"); } }
     internal static string ServerName { get { return Field("name"); } }
@@ -144,7 +150,43 @@ internal static class ServerConfig
 
     internal static bool Apply(string url, string token)
     {
+        string fp = "";
+        if (!String.IsNullOrEmpty(url) && url.Trim().StartsWith("yk1."))
+        {
+            try
+            {
+                string[] parts = url.Trim().Split('.');
+                if (parts.Length == 4) fp = parts[3].Trim().ToLowerInvariant();
+            }
+            catch (Exception) { }
+        }
         return RunHelper(url, token, false, out lastMessage);
+    }
+
+    static bool CertificateMatches(X509Certificate cert)
+    {
+        string expected;
+        lock (Gate) { expected = savedTlsFp; }
+        if (String.IsNullOrEmpty(expected) || cert == null) return false;
+        try
+        {
+            using (var sha = SHA256.Create())
+            {
+                byte[] hash = sha.ComputeHash(cert.GetRawCertData());
+                var sb = new StringBuilder(64);
+                foreach (byte b in hash) sb.Append(b.ToString("x2"));
+                return String.Equals(sb.ToString(), expected, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+        catch (Exception) { return false; }
+    }
+
+    internal static void PinRequest(HttpWebRequest req)
+    {
+        if (req == null || req.RequestUri == null || req.RequestUri.Scheme != "https") return;
+        if (String.IsNullOrEmpty(TlsFingerprint)) return;
+        req.ServerCertificateValidationCallback = delegate(object sender, X509Certificate cert,
+            X509Chain chain, SslPolicyErrors errors) { return CertificateMatches(cert); };
     }
 
     internal static bool Clear()

@@ -3,6 +3,8 @@
     [string]$DataDir = (Join-Path $env:ProgramData 'yuankong-server'),
     [string]$ServiceName = 'yuankong-server',
     [int]$RelayPort = 9450,
+    [int]$HttpsPort = 9443,
+    [int]$ConfigPort = 9085,
     [switch]$PurgeData
 )
 $ErrorActionPreference = 'Continue'
@@ -23,6 +25,7 @@ foreach ($proto in @('TCP', 'UDP')) {
     Get-NetFirewallRule -DisplayName "yuankong-server-relay-$RelayPort-$proto" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
 }
 Get-NetFirewallRule -DisplayName "yuankong-server-config-*" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
+Get-NetFirewallRule -DisplayName "yuankong-server-https-$HttpsPort-TCP" -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
 if ($PurgeData -and (Test-Path $DataDir)) {
     Remove-Item -Recurse -Force $DataDir -ErrorAction SilentlyContinue
 }

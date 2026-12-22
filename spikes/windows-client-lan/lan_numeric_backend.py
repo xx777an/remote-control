@@ -220,17 +220,25 @@ RELAY_ENDPOINTS = _load_relay_nodes()
 
 def _directory_request(path, payload=None, timeout=2.0):
     last = None
+    headers = {'X-Dir-Token': _DIR_TOKEN} if _DIR_TOKEN else {}
     for base in DIRECTORY_BASES:
-        req = urllib.request.Request(base + path)
-        if _DIR_TOKEN:
-            req.add_header('X-Dir-Token', _DIR_TOKEN)
-        if payload is not None:
-            data = json.dumps(payload).encode('utf-8')
-            req.data = data
-            req.add_header('Content-Type', 'application/json')
-        else:
-            req.method = 'GET'
         try:
+            if _server_cfg is not None:
+                fp = _server_cfg.tls_fingerprint() if hasattr(_server_cfg, 'tls_fingerprint') else ''
+                if payload is not None:
+                    return _server_cfg.http_json(base + path, method='POST', headers=headers,
+                                                 payload=payload, timeout=timeout, fingerprint=fp)
+                return _server_cfg.http_json(base + path, method='GET', headers=headers,
+                                             timeout=timeout, fingerprint=fp)
+            req = urllib.request.Request(base + path)
+            if _DIR_TOKEN:
+                req.add_header('X-Dir-Token', _DIR_TOKEN)
+            if payload is not None:
+                data = json.dumps(payload).encode('utf-8')
+                req.data = data
+                req.add_header('Content-Type', 'application/json')
+            else:
+                req.method = 'GET'
             with _DIRECTORY_OPENER.open(req, timeout=timeout) as r:
                 return json.loads(r.read().decode('utf-8'))
         except Exception as exc:

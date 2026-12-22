@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.5'
+DEFAULT_VERSION = '2026.12.22.6'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -45,6 +45,7 @@ def build_stage(runtime_root: Path, stage: Path):
     uploads = {
         SERVER / 'rtc_server.py': stage / 'rtc_server.py',
         SERVER / 'rtc_server_init.py': stage / 'rtc_server_init.py',
+        SERVER / 'rtc_server_net.py': stage / 'rtc_server_net.py',
         SERVER / 'show_access_token.py': stage / 'show_access_token.py',
         SERVER / 'show-access-token.bat': stage / 'show-access-token.bat',
         SERVER / 'install_server.ps1': stage / 'install_server.ps1',
@@ -109,59 +110,13 @@ Source: "{stage_dir}\\\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubd
 Filename: "{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\\\uninstall_server.ps1"" -AppRoot ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "yuankong_server_stop_service"
 
 [Code]
-var
-  ServerPage: TInputQueryWizardPage;
-
-procedure InitializeWizard;
-begin
-  ServerPage := CreateInputQueryPage(wpSelectDir,
-    '服务器配置', '填写客户端访问本服务器的地址',
-    '安装后会生成独立的访问令牌和手机网关证书。同一局域网内客户端可直接填 http://本机IP:9085；公网使用请先用 Caddy/Nginx 提供 HTTPS 并反代到 127.0.0.1:9085。');
-  ServerPage.Add('客户端访问地址（局域网可填 http://本机IP:9085；公网填 https://域名:端口）：', False);
-  ServerPage.Add('中继公网地址（留空 = 自动使用 域名:9450）：', False);
-  ServerPage.Add('服务器名称：', False);
-  ServerPage.Values[2] := '远控服务端';
-  if WizardSilent then
-  begin
-    ServerPage.Values[0] := ExpandConstant('{{param:PUBLICURL|}}');
-    ServerPage.Values[1] := ExpandConstant('{{param:RELAYPUBLIC|}}');
-    ServerPage.Values[2] := ExpandConstant('{{param:SERVERNAME|远控服务端}}');
-  end;
-end;
-
-function NextButtonClick(CurPageID: Integer): Boolean;
-begin
-  Result := True;
-  if (CurPageID = ServerPage.ID) and (not WizardSilent) then
-  begin
-    if Trim(ServerPage.Values[0]) = '' then
-    begin
-      MsgBox('请填写客户端访问地址，例如 https://rtc.example.com:9444。', mbError, MB_OK);
-      Result := False;
-    end;
-  end;
-end;
-
 function RunServerInstall(): Integer;
 var
   ResultCode: Integer;
-  Params, Url, Relay, SrvName: String;
+  Params: String;
 begin
-  if WizardSilent then
-  begin
-    Url := ExpandConstant('{{param:PUBLICURL|}}');
-    Relay := ExpandConstant('{{param:RELAYPUBLIC|}}');
-    SrvName := ExpandConstant('{{param:SERVERNAME|远控服务端}}');
-  end
-  else
-  begin
-    Url := Trim(ServerPage.Values[0]);
-    Relay := Trim(ServerPage.Values[1]);
-    SrvName := Trim(ServerPage.Values[2]);
-  end;
   Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{{app}}\\\\install_server.ps1') +
-            '" -AppRoot "' + ExpandConstant('{{app}}') + '" -PublicUrl "' + Url +
-            '" -RelayPublic "' + Relay + '" -Name "' + SrvName + '"';
+            '" -AppRoot "' + ExpandConstant('{{app}}') + '"';
   if not Exec(ExpandConstant('{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe'), Params,
               ExpandConstant('{{app}}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
     Result := -1
@@ -176,7 +131,7 @@ begin
     if ExpandConstant('{{param:SKIPSERVICE|0}}') <> '1' then
     begin
       if RunServerInstall() <> 0 then
-        MsgBox('服务端初始化或服务安装失败。请查看 C:\\ProgramData\\yuankong-server\\install.log，或重新运行安装程序。',
+        MsgBox('服务端初始化或服务安装失败。请查看 C:\\\\ProgramData\\\\yuankong-server\\\\install.log，或重新运行安装程序。',
                mbError, MB_OK);
     end;
   end;
