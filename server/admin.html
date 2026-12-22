@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>远控 · 服务端管理后台</title>
+<style>
+  :root {
+    --bg: #f3f5f9; --card: #ffffff; --text: #1c2434; --sub: #5c667a;
+    --line: #e4e8f0; --accent: #2563eb; --accent-soft: #eef4ff;
+    --ok: #15803d; --ok-bg: #e9f9ef; --off: #7b8496; --off-bg: #f1f3f7;
+    --warn: #9a5b00; --warn-bg: #fff7e6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 14px; line-height: 1.65; }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+  header p { margin: 3px 0 0; color: var(--sub); font-size: 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--text); padding: 7px 14px; }
+  button:hover { background: #f7f9fc; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #1d4ed8; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; margin-bottom: 18px; }
+  h2 { margin: 0 0 12px; font-size: 16px; }
+  h3 { margin: 0 0 4px; font-size: 14px; }
+  .sub { color: var(--sub); font-size: 12.5px; margin: 0 0 14px; }
+  .muted { color: var(--sub); font-size: 12px; }
+  .notice { display: none; border: 1px solid #f3d38a; background: var(--warn-bg); color: var(--warn);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+  .notice.show { display: block; }
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps li { margin: 5px 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .fill { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fbfcfe; }
+  .fill .tag { display: inline-block; font-size: 11px; color: var(--accent); background: var(--accent-soft);
+    border-radius: 99px; padding: 1px 8px; margin-bottom: 8px; }
+  .field { margin-top: 10px; }
+  .field-label { font-size: 12px; color: var(--sub); margin-bottom: 3px; }
+  .value { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px;
+    word-break: break-all; min-height: 31px; }
+  .value.empty { color: var(--sub); font-family: inherit; }
+  textarea.invite { width: 100%; height: 76px; resize: vertical; border: 1px solid var(--line);
+    border-radius: 7px; padding: 6px 9px; background: #fff; color: var(--text);
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 11.5px; line-height: 1.5; }
+  .fill button { margin-top: 8px; width: 100%; padding: 6px 10px; font-size: 12.5px; }
+  details.manual { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  details.manual summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+  details.manual .manual-grid { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto;
+    gap: 8px 10px; align-items: center; margin-top: 10px; }
+  details.manual code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px;
+    word-break: break-all; background: #f7f9fc; border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  th { color: var(--sub); font-weight: normal; font-size: 12px; }
+  td.code { font-family: Consolas, "Cascadia Mono", monospace; letter-spacing: .4px; }
+  .badge { display: inline-block; border-radius: 99px; padding: 1px 8px; font-size: 11px; }
+  .badge.online { color: var(--ok); background: var(--ok-bg); }
+  .badge.offline { color: var(--off); background: var(--off-bg); }
+  .empty-row { color: var(--sub); text-align: center; padding: 24px 8px; font-size: 13px; }
+  .kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+  .kv dt { color: var(--sub); }
+  .kv dd { margin: 0; word-break: break-all; }
+  .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  footer { text-align: center; color: var(--sub); font-size: 12px; margin-top: 22px; }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    header { padding: 14px 18px; }
+    main { padding: 16px 12px 36px; }
+    .card { padding: 16px; }
+    details.manual .manual-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>远控 · 服务端管理后台</h1>
+    <p>仅服务器本机可访问（127.0.0.1） · <span id="serverName">远控服务端</span></p>
+  </div>
+  <button id="refreshBtn" title="重新读取服务器状态">刷新</button>
+</header>
+<main>
+  <div id="warning" class="notice"></div>
+
+  <section class="card">
+    <h2>怎么使用</h2>
+    <ol class="steps">
+      <li>在服务器上打开本页面（安装目录里的「管理后台.bat」）。本页面只监听服务器本机 127.0.0.1，客户端和外网都打不开。</li>
+      <li>在需要被控制的 Windows 电脑上安装「远控」，打开「设置 → 自定义服务器」，按下方对应情况粘贴邀请码并保存。保存后软件会自动重启并连上本服务器。</li>
+      <li>在控制端电脑或手机上也打开「设置 → 自定义服务器」，粘贴同一台服务器的邀请码：同一 Wi-Fi 用局域网 HTTPS 邀请码，在外网用远程邀请码。</li>
+      <li>双方都连上服务器后，在「控制其他设备」里输入对方的设备码和 6 位密码发起连接，不需要输入 IP。</li>
+      <li>没有配置自定义服务器时是局域网模式，不需要本服务器：双方在同一局域网，直接输入对方设备码或对方内网 IP 即可连接。</li>
+      <li>手机和电脑之间的连接历史、保存的密码可以通过「账号」同步；这是可选项，必须配置本服务器后才会启用，局域网直连不需要账号。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>客户端填写什么</h2>
+    <p class="sub">推荐直接复制邀请码粘贴到客户端「设置 → 自定义服务器」的第一栏，访问令牌留空。邀请码里已经包含服务器地址、访问令牌和 HTTPS 证书指纹。</p>
+    <div class="grid">
+      <div class="fill">
+        <span class="tag">桌面端 · 同一局域网</span>
+        <h3>局域网邀请码</h3>
+        <div class="field"><div class="field-label">服务器地址</div><div id="lanUrl" class="value"></div></div>
+        <div class="field"><div class="field-label">邀请码（复制后粘贴）</div><textarea id="lanInvite" class="invite" readonly spellcheck="false"></textarea></div>
+        <button data-copy="lanInvite">复制局域网邀请码</button>
+      </div>
+      <div class="fill">
+        <span class="tag">手机 / 平板 · 同一 Wi-Fi</span>
+        <h3>局域网 HTTPS 邀请码</h3>
+        <div class="field"><div class="field-label">服务器地址</div><div id="lanHttpsUrl" class="value"></div></div>
+        <div class="field"><div class="field-label">邀请码（复制后粘贴）</div><textarea id="lanHttpsInvite" class="invite" readonly spellcheck="false"></textarea></div>
+        <button data-copy="lanHttpsInvite">复制局域网 HTTPS 邀请码</button>
+      </div>
+      <div class="fill">
+        <span class="tag">手机流量 / 异地电脑</span>
+        <h3>远程邀请码</h3>
+        <div class="field"><div class="field-label">服务器地址</div><div id="wanUrl" class="value"></div></div>
+        <div class="field"><div class="field-label">邀请码（复制后粘贴）</div><textarea id="wanInvite" class="invite" readonly spellcheck="false"></textarea></div>
+        <button data-copy="wanInvite">复制远程邀请码</button>
+      </div>
+    </div>
+    <details class="manual">
+      <summary>手动填写方式（服务器地址 + 访问令牌）</summary>
+      <p class="sub" style="margin:10px 0 0">不想用邀请码时，也可以在客户端第一栏填写服务器地址，第二栏填写访问令牌。服务器是自签名 HTTPS，手动填写可能遇到证书校验失败，推荐还是用邀请码。</p>
+      <div class="manual-grid">
+        <div class="muted">局域网地址</div><code id="manualLanUrl"></code><button data-copy="manualLanUrl" style="width:auto">复制</button>
+        <div class="muted">远程地址</div><code id="manualWanUrl"></code><button data-copy="manualWanUrl" style="width:auto">复制</button>
+        <div class="muted">访问令牌</div><code id="manualToken"></code><button data-copy="manualToken" style="width:auto">复制</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="head-row">
+      <h2>已有设备</h2>
+      <span id="deviceMeta" class="muted"></span>
+    </div>
+    <p class="sub">设备连接到本服务器后会登记到这里；在线状态以最近 150 秒内是否登记判断，离线设备仍保留最近记录。</p>
+    <table>
+      <thead><tr><th style="width:76px">状态</th><th style="width:170px">设备码</th><th>最近地址</th><th style="width:84px">端口</th><th style="width:190px">最近登记</th></tr></thead>
+      <tbody id="deviceBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>服务器信息</h2>
+    <dl class="kv">
+      <dt>局域网地址</dt><dd id="infoLan"></dd>
+      <dt>局域网 HTTPS</dt><dd id="infoLanHttps"></dd>
+      <dt>公网地址</dt><dd id="infoWan"></dd>
+      <dt>中继地址</dt><dd id="infoRelay"></dd>
+      <dt>HTTPS 指纹</dt><dd id="infoFp"></dd>
+      <dt>公网映射</dt><dd id="infoNat"></dd>
+      <dt>管理后台</dt><dd id="infoAdmin"></dd>
+    </dl>
+  </section>
+  <footer>本页面由远控服务端在本机生成，仅 127.0.0.1 可访问，不会通过网络对外提供。</footer>
+</main>
+<script>
+(function () {
+  var els = function (id) { return document.getElementById(id); };
+  var timer = null;
+  function setText(id, text) {
+    var el = els(id);
+    if (!el) return;
+    el.textContent = text || '（未配置）';
+    el.classList.toggle('empty', !text);
+  }
+  function setInvite(id, value) {
+    var el = els(id);
+    if (!el) return;
+    el.value = value || '';
+    el.placeholder = value ? '' : '（当前没有可用的邀请码）';
+  }
+  function fmtTime(seconds) {
+    if (!seconds) return '—';
+    var d = new Date(seconds * 1000);
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+      p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function renderDevices(rows) {
+    var body = els('deviceBody');
+    body.textContent = '';
+    var online = 0;
+    (rows || []).forEach(function (row) { if (row.online) online++; });
+    els('deviceMeta').textContent = rows && rows.length ? ('共 ' + rows.length + ' 台，在线 ' + online + ' 台') : '';
+    if (!rows || !rows.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 5; td.className = 'empty-row';
+      td.textContent = '还没有设备登记。客户端连接过本服务器后，这里会出现设备记录。';
+      tr.appendChild(td); body.appendChild(tr);
+      return;
+    }
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var status = document.createElement('td');
+      var badge = document.createElement('span');
+      badge.className = 'badge ' + (row.online ? 'online' : 'offline');
+      badge.textContent = row.online ? '在线' : '离线';
+      status.appendChild(badge);
+      var code = document.createElement('td'); code.className = 'code'; code.textContent = row.code || '';
+      var addr = document.createElement('td'); addr.textContent = row.address || row.address6 || '—';
+      var port = document.createElement('td'); port.textContent = row.port ? String(row.port) : '—';
+      var seen = document.createElement('td'); seen.textContent = fmtTime(row.last_seen);
+      tr.appendChild(status); tr.appendChild(code); tr.appendChild(addr); tr.appendChild(port); tr.appendChild(seen);
+      body.appendChild(tr);
+    });
+  }
+  function render(data) {
+    els('serverName').textContent = data.name || '远控服务端';
+    setText('lanUrl', data.lan_url); setText('lanHttpsUrl', data.lan_https_url); setText('wanUrl', data.public_url);
+    setInvite('lanInvite', data.lan_invite); setInvite('lanHttpsInvite', data.lan_https_invite); setInvite('wanInvite', data.wan_invite);
+    setText('manualLanUrl', data.lan_url); setText('manualWanUrl', data.public_url); setText('manualToken', data.access_token);
+    setText('infoLan', data.lan_url); setText('infoLanHttps', data.lan_https_url); setText('infoWan', data.public_url);
+    setText('infoRelay', (data.relay || []).join(', ')); setText('infoFp', data.https_fp);
+    setText('infoNat', data.nat_status); setText('infoAdmin', 'http://127.0.0.1:' + (data.admin_port || 9096) + '/');
+    var warning = els('warning');
+    if (data.warning) { warning.textContent = data.warning; warning.classList.add('show'); }
+    else { warning.textContent = ''; warning.classList.remove('show'); }
+    renderDevices(data.devices || []);
+  }
+  function load() {
+    fetch('/api/status', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(render).catch(function (err) {
+      els('serverName').textContent = '无法读取服务器状态：' + err.message;
+    });
+  }
+  function copyFrom(id, btn) {
+    var el = els(id);
+    var text = el ? (el.value !== undefined && el.tagName === 'TEXTAREA' ? el.value : el.textContent) : '';
+    if (!text || text === '（未配置）') { return; }
+    var done = function () {
+      var old = btn.textContent; btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-copy]');
+    if (btn) copyFrom(btn.getAttribute('data-copy'), btn);
+  });
+  els('refreshBtn').addEventListener('click', load);
+  load();
+  timer = setInterval(load, 5000);
+})();
+</script>
+</body>
+</html>

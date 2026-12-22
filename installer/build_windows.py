@@ -1,4 +1,4 @@
-"""Build the Windows desktop installer for 远控桌面端 (yuankong desktop).
+"""Build the Windows desktop installer for 远控 (yuankong desktop).
 
 The installer payload is assembled from the repository sources plus the clean
 runtime assets that live next to an existing install (runtime/, viewer/,
@@ -10,6 +10,7 @@ Usage:
                                       [--version 2026.12.21.163] [--keep-stage]
 """
 import argparse
+import base64
 import hashlib
 import os
 import re
@@ -24,7 +25,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.8'
+DEFAULT_VERSION = '2026.12.22.9'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [
@@ -178,13 +179,14 @@ def build_stage(runtime_root: Path, stage: Path, version: str):
     # Small validation of the embedded Python runtime.
     run([app / 'runtime' / 'python.exe', '-c', 'import cryptography, win32crypt, win32file, ssl; print("RUNTIME_OK")'], cwd=app)
     (app / '使用说明.txt').write_text(
-        '远控桌面端（Windows ' + version + '）\n'
-        '1. 双击桌面「远控桌面端」打开主面板。\n'
-        '2. 默认是局域网工具：无需任何中心服务器，局域网点对点连接即可。\n'
-        '3. 跨网络使用时，请先部署独立的远控服务端；然后在「设置 → 自定义服务器」填写服务器地址和访问令牌。\n'
+        '远控（Windows ' + version + '）\n'
+        '1. 双击桌面「远控」打开主面板。\n'
+        '2. 默认是局域网工具：无需任何中心服务器，直接填写对方设备码或对方内网 IP 即可连接。\n'
+        '3. 跨网络使用时，请先部署独立的远控服务端；然后在「设置 → 自定义服务器」粘贴服务器邀请码（或填写地址和访问令牌）。\n'
         '4. 手机端连接需要先给 Windows 端配置自定义服务器（会下载该服务器的手机网关证书）。\n'
         '5. 电脑锁屏、注销或停在登录界面时，后台服务仍可接受连接。\n'
-        '6. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\yuankong 与当前用户数据）；'
+        '6. 账号同步是可选项，仅用于在手机和电脑间同步连接历史和密码，必须配置自定义服务器后使用；局域网直连不需要账号。\n'
+        '7. 卸载程序默认保留设备身份和连接记录（C:\\ProgramData\\yuankong 与当前用户数据）；'
         '如需彻底清除请手动删除相关目录。\n', encoding='utf-8-sig')
     return app, payload
 
@@ -197,7 +199,21 @@ def write_iss(stage: Path, version: str, out_exe: Path, keep_stage: bool):
     base = out_exe.stem
     icon = str(WIN_SRC / 'app.ico').replace('/', '\\')
     # Inno Setup script. Paths are absolute inside the local build tree.
-    content = f'''#define MyAppName "远控桌面端"
+    stop_script = (
+        "$ErrorActionPreference='SilentlyContinue'\n"
+        "Stop-Service yuankong-service -Force\n"
+        "Stop-Process -Name yuankong-desktop,ffdec_client,vplenc-combined -Force -ErrorAction SilentlyContinue\n"
+        "for($i=0;$i -lt 25;$i++){\n"
+        "  $p=Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like 'C:\\\\Program Files\\\\yuankong\\\\*' }\n"
+        "  if(-not $p){ break }\n"
+        "  $p | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n"
+        "  Start-Sleep -Milliseconds 300\n"
+        "}\n"
+    )
+    while chr(92) + chr(92) in stop_script:
+        stop_script = stop_script.replace(chr(92) + chr(92), chr(92))
+    stop_encoded = base64.b64encode(stop_script.encode('utf-16le')).decode('ascii')
+    content = f'''#define MyAppName "远控"
 #define MyAppVersion "{version}"
 #define MyAppPublisher "yuankong"
 #define MyAppExeName "yuankong-desktop.exe"
@@ -208,9 +224,13 @@ AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
+UninstallDisplayName={{#MyAppName}}
 DefaultDirName={{autopf}}\\yuankong
 DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
+DisableWelcomePage=yes
+DisableDirPage=yes
+SetupLogging=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -225,28 +245,45 @@ CloseApplications=yes
 RestartApplications=no
 
 [Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "chinesesimplified"; MessagesFile: "ChineseSimplified.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional icons:"
-Name: "launchapp"; Description: "Launch 远控桌面端 after installation"; GroupDescription: "After installation:"; Flags: unchecked
+Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加图标："
+Name: "launchapp"; Description: "安装完成后启动远控"; GroupDescription: "安装完成后："
+
+[InstallDelete]
+Type: files; Name: "{{autodesktop}}\\远控桌面端.lnk"
+Type: files; Name: "{{userdesktop}}\\远控桌面端.lnk"
+Type: files; Name: "{{autoprograms}}\\远控桌面端.lnk"
+Type: files; Name: "{{userprograms}}\\远控桌面端.lnk"
+Type: files; Name: "{{autoprograms}}\\卸载 远控桌面端.lnk"
 
 [Files]
 Source: "{app_dir}\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{payload_dir}\\*"; DestDir: "{{app}}\\_payload"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{{autoprograms}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Comment: "远控桌面端"
+Name: "{{autoprograms}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Comment: "远控"
 Name: "{{autodesktop}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Tasks: desktopicon
-Name: "{{autoprograms}}\\卸载 远控桌面端"; Filename: "{{uninstallexe}}"
+Name: "{{autoprograms}}\\卸载 远控"; Filename: "{{uninstallexe}}"
 
 [Run]
-Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "Launch 远控桌面端"; Flags: nowait postinstall skipifsilent; Tasks: launchapp
+Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "启动远控"; Flags: nowait postinstall skipifsilent; Tasks: launchapp
 
 [UninstallRun]
 Filename: "{{sys}}\\WindowsPowerShell\\v1.0\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\uninstall_service.ps1"" -AppDir ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "yuankong_client_stop_service"
 
 [Code]
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  Exec(ExpandConstant('{{sys}}\\WindowsPowerShell\\v1.0\\powershell.exe'),
+       '-NoProfile -ExecutionPolicy Bypass -EncodedCommand {stop_encoded}',
+       '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Result := '';
+end;
+
 function RunServiceInstall(): Integer;
 var
   ResultCode: Integer;
@@ -296,6 +333,8 @@ def main():
     build_stage(runtime_root, stage, args.version)
     out_exe = Path(args.output) if args.output else (DIST / f'yuankong-desktop-setup-{args.version}.exe')
     iss = write_iss(stage, args.version, out_exe, args.keep_stage)
+    lang_src = ROOT / 'installer' / 'shared' / 'ChineseSimplified.isl'
+    (iss.parent / 'ChineseSimplified.isl').write_bytes(lang_src.read_bytes())
     if not ISCC.is_file():
         raise SystemExit('Inno Setup ISCC.exe not found: ' + str(ISCC))
     run([ISCC, f'/Qp', iss])

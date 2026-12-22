@@ -10,13 +10,15 @@ Stage layout (installed to Program Files\\yuankong-server):
   RtcSystemService.exe      Windows service host (yuankong-server)
   install_server.ps1        config generation + service registration
   uninstall_server.ps1
-  show_access_token.py / show-access-token.bat / show-logs.bat
+  show_access_token.py / show-access-token.bat / show-logs.bat / 管理后台.bat
+  admin.html / admin_open.py (本机后台管理界面，仅 127.0.0.1)
   Caddyfile.example / README-server.txt
 
 Usage:
     python installer/server/build_server.py [--version 2026.12.22.1] [--keep-stage]
 """
 import argparse
+import base64
 import os
 import shutil
 import subprocess
@@ -29,7 +31,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.8'
+DEFAULT_VERSION = '2026.12.22.9'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -49,6 +51,9 @@ def build_stage(runtime_root: Path, stage: Path):
         SERVER / 'show_access_token.py': stage / 'show_access_token.py',
         SERVER / 'show-access-token.bat': stage / 'show-access-token.bat',
         SERVER / 'show-logs.bat': stage / 'show-logs.bat',
+        SERVER / 'admin.html': stage / 'admin.html',
+        SERVER / 'admin_open.py': stage / 'admin_open.py',
+        SERVER / '管理后台.bat': stage / '管理后台.bat',
         SERVER / 'install_server.ps1': stage / 'install_server.ps1',
         SERVER / 'uninstall_server.ps1': stage / 'uninstall_server.ps1',
         SERVER / 'Caddyfile.example': stage / 'Caddyfile.example',
@@ -78,6 +83,19 @@ def write_iss(stage: Path, version: str, out_exe: Path):
     out_dir = str(out_exe.parent).replace('/', '\\')
     stage_dir = str(stage).replace('/', '\\')
     base = out_exe.stem
+    stop_script = (
+        "$ErrorActionPreference='SilentlyContinue'\n"
+        "Stop-Service yuankong-server -Force\n"
+        "for($i=0;$i -lt 25;$i++){\n"
+        "  $p=Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like 'C:\\\\Program Files\\\\yuankong-server\\\\*' }\n"
+        "  if(-not $p){ break }\n"
+        "  $p | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n"
+        "  Start-Sleep -Milliseconds 300\n"
+        "}\n"
+    )
+    while chr(92) + chr(92) in stop_script:
+        stop_script = stop_script.replace(chr(92) + chr(92), chr(92))
+    stop_encoded = base64.b64encode(stop_script.encode('utf-16le')).decode('ascii')
     content = f'''#define MyAppName "远控服务端"
 #define MyAppVersion "{version}"
 #define MyAppPublisher "yuankong"
@@ -88,8 +106,13 @@ AppName={{#MyAppName}}
 AppVersion={{#MyAppVersion}}
 AppVerName={{#MyAppName}} {{#MyAppVersion}}
 AppPublisher={{#MyAppPublisher}}
+UninstallDisplayName={{#MyAppName}}
 DefaultDirName={{autopf}}\\\\yuankong-server
+DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
+DisableWelcomePage=yes
+DisableDirPage=yes
+SetupLogging=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -102,15 +125,32 @@ CloseApplications=yes
 RestartApplications=no
 
 [Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "chinesesimplified"; MessagesFile: "ChineseSimplified.isl"
 
 [Files]
 Source: "{stage_dir}\\\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{{autoprograms}}\\远控服务端管理后台"; Filename: "{{app}}\\\\管理后台.bat"; WorkingDir: "{{app}}"; Comment: "打开仅服务器本机可访问的管理后台"
+Name: "{{autoprograms}}\\卸载 远控服务端"; Filename: "{{uninstallexe}}"
+
+[Run]
+Filename: "{{app}}\\\\管理后台.bat"; Description: "打开服务端管理后台"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 Filename: "{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{{app}}\\\\uninstall_server.ps1"" -AppRoot ""{{app}}"""; Flags: runhidden waituntilterminated; RunOnceId: "yuankong_server_stop_service"
 
 [Code]
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  Exec(ExpandConstant('{{sys}}\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe'),
+       '-NoProfile -ExecutionPolicy Bypass -EncodedCommand {stop_encoded}',
+       '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Result := '';
+end;
+
 function RunServerInstall(): Integer;
 var
   ResultCode: Integer;
@@ -138,6 +178,7 @@ begin
   end;
 end;
 '''
+    content = content.replace(chr(92) + chr(92), chr(92))
     iss = stage.parent / 'yuankong-server.iss'
     iss.write_text(content, encoding='utf-8-sig')
     return iss
@@ -160,6 +201,8 @@ def main():
     build_stage(runtime_root, stage)
     out_exe = Path(args.output) if args.output else (DIST / f'yuankong-server-setup-{args.version}.exe')
     iss = write_iss(stage, args.version, out_exe)
+    lang_src = ROOT / 'installer' / 'shared' / 'ChineseSimplified.isl'
+    (iss.parent / 'ChineseSimplified.isl').write_bytes(lang_src.read_bytes())
     if not ISCC.is_file():
         raise SystemExit('Inno Setup ISCC.exe not found: ' + str(ISCC))
     run([ISCC, '/Qp', iss])

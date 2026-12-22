@@ -11,6 +11,7 @@
     [int]$AccountPort = 9084,
     [int]$ConfigPort = 9085,
     [int]$HttpsPort = 9443,
+    [int]$AdminPort = 9096,
     [string]$LanIp = '',
     [string]$PublicIp = '',
     [switch]$SkipNat,
@@ -72,7 +73,7 @@ if (-not (Test-Path $serverJson) -or $ForceConfig) {
     }
     $argsList = @('-B', $init, '--data-dir', $DataDir,
                   '--name', $Name, '--relay-port', "$RelayPort", '--directory-port', "$DirectoryPort",
-                  '--account-port', "$AccountPort", '--config-port', "$ConfigPort", '--https-port', "$HttpsPort")
+                  '--account-port', "$AccountPort", '--config-port', "$ConfigPort", '--https-port', "$HttpsPort", '--admin-port', "$AdminPort")
     if ($PublicUrl) {
         $argsList += @('--public-url', $PublicUrl)
     } else {

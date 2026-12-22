@@ -199,6 +199,70 @@ class ConfigHandler(BaseHTTPRequestHandler):
         return self._send(404, {'error': 'not found'})
 
 
+class AdminHandler(BaseHTTPRequestHandler):
+    """Local-only server admin UI (bound to 127.0.0.1 by main())."""
+    server_version = 'rtc-admin/1'
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def _send(self, status, data, content_type):
+        if isinstance(data, str):
+            data = data.encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', content_type)
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except OSError:
+            pass
+
+    def _devices(self, cfg):
+        try:
+            conn = http.client.HTTPConnection('127.0.0.1', int(cfg.get('directory_port', 9082)), timeout=3)
+            try:
+                conn.request('GET', '/internal/devices')
+                resp = conn.getresponse()
+                body = resp.read()
+                if resp.status == 200:
+                    obj = json.loads(body.decode('utf-8'))
+                    if isinstance(obj, dict) and isinstance(obj.get('devices'), list):
+                        return obj['devices']
+            finally:
+                conn.close()
+        except Exception:
+            pass
+        return []
+
+    def do_GET(self):
+        path = self.path.split('?', 1)[0]
+        if path == '/api/status':
+            cfg = getattr(self.server, 'cfg', {})
+            try:
+                import show_access_token
+                info = show_access_token.build_info(cfg)
+            except Exception as exc:
+                log('admin info failed: %r' % (exc,))
+                return self._send(500, json.dumps({'error': 'admin unavailable'}), 'application/json; charset=utf-8')
+            info['devices'] = self._devices(cfg)
+            info['admin_port'] = int(cfg.get('admin_port') or 9096)
+            return self._send(200, json.dumps(info, ensure_ascii=False), 'application/json; charset=utf-8')
+        if path in ('/', '/index.html', '/admin'):
+            try:
+                html = (HERE / 'admin.html').read_text(encoding='utf-8')
+            except OSError:
+                return self._send(500, 'admin.html missing', 'text/plain; charset=utf-8')
+            return self._send(200, html, 'text/html; charset=utf-8')
+        if path == '/health':
+            return self._send(200, json.dumps({'ok': True}), 'application/json; charset=utf-8')
+        return self._send(404, json.dumps({'error': 'not found'}), 'application/json; charset=utf-8')
+
+
 def run_children(cfg, cfg_path, app_root):
     scripts = [app_root, HERE, HERE.parent / 'tools', HERE.parent / 'spikes' / 'windows-client-lan']
     directory = find_script('rtc_directory.py', scripts)
@@ -211,7 +275,8 @@ def run_children(cfg, cfg_path, app_root):
         'directory': [py, '-u', '-B', str(directory),
                       '--host', internal, '--port', str(int(cfg.get('directory_port', 9082))),
                       '--auth-file', str(cfg['directory_auth_file']),
-                      '--relay-auth-file', str(cfg['relay_auth_file'])],
+                      '--relay-auth-file', str(cfg['relay_auth_file']),
+                      '--devices-file', os.path.join(str(cfg.get('data_dir') or '.'), 'devices.json')],
         'relay': [py, '-u', '-B', str(relay),
                   '--host', listen, '--port', str(int(cfg.get('relay_port', 9083))),
                   '--auth-file', str(cfg['relay_auth_file'])],
@@ -281,6 +346,16 @@ def main():
     threading.Thread(target=httpd.serve_forever, name='rtc-config', daemon=True).start()
     servers.append(httpd)
     log('config endpoint listening on %s:%d (http)' % (httpd.server_address[0], httpd.server_address[1]))
+    admin_port = int(cfg.get('admin_port') or 9096)
+    try:
+        admin = ThreadingHTTPServer(('127.0.0.1', admin_port), AdminHandler)
+        admin.cfg = cfg  # type: ignore[attr-defined]
+        admin.daemon_threads = True
+        threading.Thread(target=admin.serve_forever, name='rtc-admin', daemon=True).start()
+        servers.append(admin)
+        log('admin UI listening on 127.0.0.1:%d' % admin_port)
+    except Exception as exc:
+        log('admin UI failed to start on 127.0.0.1:%d: %r' % (admin_port, exc))
     https_port = int(cfg.get('https_port') or 0)
     cert_file = str(cfg.get('https_cert_file') or '')
     key_file = str(cfg.get('https_key_file') or '')

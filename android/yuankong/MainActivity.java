@@ -2347,7 +2347,9 @@ public final class MainActivity extends Activity {
     void updateAccountLabel() {
         String user = prefs.getString("account_user", "");
         boolean logged = prefs.contains("account_token") && !user.isEmpty();
-        if (accountLabel != null) accountLabel.setText(logged ? "已登录：" + user + " · 连接历史自动同步" : "未登录 · 登录后同步连接历史");
+        boolean hasServer = prefs.contains("server_url") && !prefs.getString("server_url", "").isEmpty();
+        if (accountLabel != null) accountLabel.setText(logged ? "已登录：" + user + " · 连接历史自动同步"
+                : (hasServer ? "未登录 · 登录后同步连接历史" : "局域网模式 · 账号同步需配置服务器"));
         if (accountBtn != null) accountBtn.setText(logged ? user : "账号");
     }
 
@@ -3763,6 +3765,10 @@ public final class MainActivity extends Activity {
         return prefs.contains("account_token") && !prefs.getString("account_user", "").isEmpty();
     }
     void showAccountDialog() {
+        if (prefs.getString("server_url", "").isEmpty()) {
+            toast("账号同步只在配置自定义服务器后可用，用于在手机和电脑间同步连接历史和密码；局域网直连不需要账号");
+            return;
+        }
         FrameLayout ov = dialogOverlay();
         LinearLayout card = dialogCard(ov);
         if (accountLoggedIn()) fillAccountLoggedDialog(ov, card);
@@ -3779,7 +3785,7 @@ public final class MainActivity extends Activity {
         who.setTypeface(Typeface.DEFAULT_BOLD); who.setTextColor(C_TEXT);
         who.setPadding(0, dp(14), 0, dp(4)); card.addView(who);
         TextView tip = new TextView(this);
-        tip.setText("连接历史和保存的密码会在手机和电脑之间自动同步。"); tip.setTextColor(C_MUTED); tip.setTextSize(11);
+        tip.setText("连接历史和保存的密码会在登录同一账号的手机和电脑之间同步（需要自定义服务器）。"); tip.setTextColor(C_MUTED); tip.setTextSize(11);
         tip.setPadding(0, dp(4), 0, dp(14)); card.addView(tip);
         LinearLayout row = new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
         card.addView(row);
@@ -3825,7 +3831,7 @@ public final class MainActivity extends Activity {
         TextView tip = new TextView(this);
         tip.setText(mode == 1 ? "填写用户名、邮箱和密码完成注册；邮箱用于以后找回密码。"
                 : (mode == 2 ? "输入用户名和注册邮箱，设置新密码；验证通过后会自动登录。"
-                : "登录同一账号可在手机和电脑间同步连接历史。不登录也能直接连接。"));
+                : "登录同一账号可在手机和电脑间同步连接历史和保存的密码（需要配置自定义服务器）。不登录也能直接连接。"));
         tip.setTextColor(C_MUTED); tip.setTextSize(11); tip.setPadding(0, dp(6), 0, dp(10));
         card.addView(tip);
         card.addView(dialogLabel("用户名"));

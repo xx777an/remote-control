@@ -19,6 +19,7 @@ DISCOVERY_PORT = 49873
 LOOPBACK = '127.0.0.1'
 QUERY, REPLY = b'RCLD1Q', b'RCLD1R'
 NUMERIC_QUERY, NUMERIC_REPLY = b'RCLD2Q', b'RCLD2R'
+ANNOUNCE_QUERY, ANNOUNCE_REPLY = b'RCLD3Q', b'RCLD3R'
 NONCE_SIZE = 16
 PORT_SIZE = 2
 RESERVED = bytes(PORT_SIZE)
@@ -157,6 +158,7 @@ class _Responder(asyncio.DatagramProtocol):
         query, reply, code = wire
         self.query = query + code
         self.reply = reply + code
+        self.code = code
         self.packet_size = len(self.query) + NONCE_SIZE + PORT_SIZE
         self.port = port.to_bytes(PORT_SIZE, 'big')
         self.scope = scope
@@ -179,17 +181,27 @@ class _Responder(asyncio.DatagramProtocol):
     def connection_made(self, transport):
         self.transport = transport
 
+    def _respond(self, response, sender):
+        if self.scope is None:
+            self.transport.sendto(response, sender)
+        elif self._accepts(sender):
+            # Nonblocking direct reply from the exact TLS address. If the
+            # interface vanished or its queue is full, let the caller retry.
+            with suppress(OSError):
+                self.reply_socket.sendto(response, sender)
+
     def datagram_received(self, data, sender):
         if (len(data) == self.packet_size and data.startswith(self.query)
                 and data.endswith(RESERVED)):
-            response = self.reply + data[len(self.query):-PORT_SIZE] + self.port
-            if self.scope is None:
-                self.transport.sendto(response, sender)
-            elif self._accepts(sender):
-                # Nonblocking direct reply from the exact TLS address. If the
-                # interface vanished or its queue is full, let the caller retry.
-                with suppress(OSError):
-                    self.reply_socket.sendto(response, sender)
+            self._respond(self.reply + data[len(self.query):-PORT_SIZE] + self.port, sender)
+            return
+        # RCLD3Q + nonce + 2 reserved zeros: the device code is not known yet.
+        # Used by the Windows client when the user enters a LAN IPv4 address.
+        if (len(data) == len(ANNOUNCE_QUERY) + NONCE_SIZE + PORT_SIZE
+                and data.startswith(ANNOUNCE_QUERY) and data.endswith(RESERVED)):
+            nonce = data[len(ANNOUNCE_QUERY):-PORT_SIZE]
+            response = ANNOUNCE_REPLY + nonce + bytes((len(self.code),)) + self.code + self.port
+            self._respond(response, sender)
 
     def connection_lost(self, exc):
         if self.reply_socket is not None:

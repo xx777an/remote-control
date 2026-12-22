@@ -556,7 +556,7 @@ public final class MobileClipboard {
                 if (cm == null) return false;
                 ClipData clip = null;
                 for (Uri u : uris) {
-                    if (clip == null) clip = ClipData.newUri(ctx.getContentResolver(), "远控手机端", u);
+                    if (clip == null) clip = ClipData.newUri(ctx.getContentResolver(), "远控", u);
                     else clip.addItem(new ClipData.Item(u));
                 }
                 cm.setPrimaryClip(clip);

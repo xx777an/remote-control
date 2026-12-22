@@ -12,6 +12,8 @@ TTL = 150.0
 AUTH_TOKEN = ''
 LOCK = threading.Lock()
 ENTRIES = {}  # code -> (address, port, address6, port6, mono_time)
+DEVICES = {}  # code -> {address, port, address6, port6, last_seen} (persisted for admin UI)
+DEVICES_FILE = ''
 WAKE = {}  # code -> (mac, token)
 WAKE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wake-registry.json')
 RELAY_AUTH_FILE = os.environ.get('RTC_RELAY_AUTH_FILE', '') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'relay-auth.txt')
@@ -39,6 +41,70 @@ def _save_wake():
         os.replace(tmp, WAKE_FILE)
     except OSError:
         pass
+
+
+def _load_devices():
+    if not DEVICES_FILE:
+        return
+    try:
+        with open(DEVICES_FILE, encoding='utf-8') as f:
+            obj = json.load(f)
+        rows = obj.get('devices') if isinstance(obj, dict) else obj
+        if not isinstance(rows, dict):
+            return
+        for code, row in rows.items():
+            if not isinstance(code, str) or not CODE_RE.fullmatch(code) or not isinstance(row, dict):
+                continue
+            address = row.get('address')
+            port = row.get('port')
+            last_seen = row.get('last_seen')
+            if not _valid_address(address) or type(port) is not int or not 1 <= port <= 65535:
+                continue
+            if type(last_seen) not in (int, float):
+                continue
+            address6 = row.get('address6') or None
+            port6 = row.get('port6') or None
+            if address6 is not None or port6 is not None:
+                if not _valid_address6(address6) or type(port6) is not int or not 1 <= port6 <= 65535:
+                    address6, port6 = None, None
+                else:
+                    address6 = str(ipaddress.IPv6Address(address6))
+            DEVICES[code] = {
+                'address': str(ipaddress.ip_address(address)), 'port': port,
+                'address6': address6, 'port6': port6, 'last_seen': float(last_seen),
+            }
+        if len(DEVICES) > 512:
+            keep = sorted(DEVICES.items(), key=lambda kv: kv[1].get('last_seen', 0), reverse=True)[:512]
+            DEVICES.clear(); DEVICES.update(dict(keep))
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+def _save_devices():
+    if not DEVICES_FILE:
+        return
+    try:
+        folder = os.path.dirname(os.path.abspath(DEVICES_FILE))
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        tmp = DEVICES_FILE + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump({'protocol': 1, 'devices': DEVICES}, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, DEVICES_FILE)
+    except OSError:
+        pass
+
+
+def _device_rows():
+    now = time.time()
+    mono = time.monotonic()
+    with LOCK:
+        rows = [dict(code=k, **dict(v)) for k, v in DEVICES.items()]
+        online = {k for k, v in ENTRIES.items() if mono - v[4] <= TTL}
+    for row in rows:
+        row['online'] = row['code'] in online
+    rows.sort(key=lambda r: (not r.get('online'), -float(r.get('last_seen') or 0), r['code']))
+    return rows
 
 
 def _send_wake(mac):
@@ -131,6 +197,10 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path == '/rtc-dir/health':
             return self._send(200, {'ok': True})
+        if u.path == '/internal/devices':
+            if self.client_address[0] not in ('127.0.0.1', '::1'):
+                return self._send(403, {'error': 'forbidden'})
+            return self._send(200, {'devices': _device_rows(), 'ttl': TTL, 'now': int(time.time())})
         if u.path == '/rtc-dir/resolve':
             code = (parse_qs(u.query).get('code') or [''])[0]
             if not CODE_RE.fullmatch(code):
@@ -218,13 +288,22 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 WAKE[code] = (wake_mac.replace('-', ':').upper(), wake_token)
                 _save_wake()
+        seen = time.time()
         with LOCK:
             ENTRIES[code] = (address, port, address6, port6, time.monotonic())
+            DEVICES[code] = {
+                'address': address, 'port': port, 'address6': address6,
+                'port6': port6, 'last_seen': seen,
+            }
+            if len(DEVICES) > 512:
+                keep = sorted(DEVICES.items(), key=lambda kv: kv[1].get('last_seen', 0), reverse=True)[:512]
+                DEVICES.clear(); DEVICES.update(dict(keep))
             # lazy expiry
             if len(ENTRIES) > 512:
                 now = time.monotonic()
                 for k in [k for k, v in ENTRIES.items() if now - v[4] > TTL]:
                     ENTRIES.pop(k, None)
+        _save_devices()
         return self._send(200, {'ok': True})
 
 
@@ -234,8 +313,10 @@ def main():
     ap.add_argument('--port', type=int, default=9081)
     ap.add_argument('--auth-file', default='')
     ap.add_argument('--relay-auth-file', default=os.environ.get('RTC_RELAY_AUTH_FILE', ''))
+    ap.add_argument('--devices-file', default='')
     args = ap.parse_args()
-    global AUTH_TOKEN, RELAY_AUTH_FILE
+    global AUTH_TOKEN, RELAY_AUTH_FILE, DEVICES_FILE
+    DEVICES_FILE = args.devices_file
     if args.relay_auth_file:
         RELAY_AUTH_FILE = args.relay_auth_file
     af = args.auth_file or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'directory-auth.txt')
@@ -245,6 +326,7 @@ def main():
     except OSError:
         AUTH_TOKEN = ''
     _load_wake()
+    _load_devices()
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     srv.daemon_threads = True
     try:

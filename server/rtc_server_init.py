@@ -104,6 +104,7 @@ def main():
     ap.add_argument('--account-port', type=int, default=9084)
     ap.add_argument('--config-port', type=int, default=9085)
     ap.add_argument('--https-port', type=int, default=9443)
+    ap.add_argument('--admin-port', type=int, default=9096, help='仅本机 127.0.0.1 的后台管理界面端口')
     ap.add_argument('--nat-status', default='manual')
     ap.add_argument('--upnp-keepalive', action='store_true')
     ap.add_argument('--force', action='store_true')
@@ -193,6 +194,7 @@ def main():
         'account_port': args.account_port,
         'config_port': args.config_port,
         'https_port': args.https_port,
+        'admin_port': args.admin_port,
         'https_cert_file': str(out / 'server-cert.pem'),
         'https_key_file': str(out / 'server-key.pem'),
         'https_fp': https_fp,
