@@ -30,7 +30,7 @@ def run(*args):
 classes = out / 'classes'
 shutil.rmtree(classes, ignore_errors=True)
 classes.mkdir(exist_ok=True)
-run(jdk / 'bin/javac.exe', '--release', '8', '-encoding', 'UTF-8', '-cp', str(platform), '-d', str(classes), 'MainActivity.java', 'MobileFiles.java', 'MobileClipboard.java', 'MobileAudio.java', 'ExternalInput.java', 'WakeSupport.java', 'PrivacyLink.java', 'ClipboardFilesProvider.java')
+run(jdk / 'bin/javac.exe', '--release', '8', '-encoding', 'UTF-8', '-cp', str(platform), '-d', str(classes), 'MainActivity.java', 'AppLog.java', 'MobileFiles.java', 'MobileClipboard.java', 'MobileAudio.java', 'ExternalInput.java', 'WakeSupport.java', 'PrivacyLink.java', 'ClipboardFilesProvider.java')
 jar = out / 'app.jar'
 with zipfile.ZipFile(jar, 'w') as archive:
     for p in classes.rglob('*.class'):

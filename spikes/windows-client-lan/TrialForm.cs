@@ -107,7 +107,7 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.22.6";
+    internal const string AppVersion = "2026.12.22.7";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
     bool updating, serviceChecking;
@@ -161,6 +161,7 @@ internal sealed class TrialForm : Form
         this.backend = backend; this.store = store; this.localCode = localCode; this.offscreen = offscreen;
         this.numeric = numeric;
         ServerConfig.Load();
+        WriteLog("panel start version=" + AppVersion + " " + ServerConfig.StatusText());
         account = new TrialAccount(store, localCode, numeric);
         Text = "远控桌面端";
         Font = bodyFont;
@@ -595,6 +596,99 @@ internal sealed class TrialForm : Form
         DisposeTrayIcon();
         base.OnFormClosing(e);
     }
+    static string DesktopLogDir()
+    {
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "yuankong");
+    }
+    internal static void WriteLog(string msg)
+    {
+        try
+        {
+            string dir = DesktopLogDir();
+            Directory.CreateDirectory(dir);
+            File.AppendAllText(Path.Combine(dir, "desktop.log"),
+                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff ") + msg + "\r\n", Encoding.UTF8);
+        }
+        catch (Exception) { }
+    }
+    static string ReadLogTail(string path, int maxBytes)
+    {
+        try
+        {
+            if (!File.Exists(path)) return "";
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            {
+                long start = Math.Max(0, fs.Length - maxBytes);
+                fs.Seek(start, SeekOrigin.Begin);
+                byte[] buf = new byte[(int)(fs.Length - start)];
+                int read = 0, n;
+                while (read < buf.Length && (n = fs.Read(buf, read, buf.Length - read)) > 0) read += n;
+                return Encoding.UTF8.GetString(buf, 0, read);
+            }
+        }
+        catch (Exception ex) { return "(读取失败: " + ex.Message + ")"; }
+    }
+    static string CollectLogs()
+    {
+        var sb = new StringBuilder();
+        string pd = DesktopLogDir();
+        string service = Path.Combine(pd, "service");
+        string la = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "yuankong");
+        var files = new List<string>();
+        Action<string> add = delegate(string f) { if (File.Exists(f) && !files.Contains(f)) files.Add(f); };
+        add(Path.Combine(pd, "desktop.log"));
+        add(Path.Combine(pd, "install.log"));
+        add(Path.Combine(la, "diag.log"));
+        try
+        {
+            if (Directory.Exists(service))
+            {
+                foreach (string f in Directory.GetFiles(service, "*.log")) add(f);
+                foreach (string f in Directory.GetFiles(pd, "*.log")) add(f);
+            }
+        }
+        catch (Exception) { }
+        sb.AppendLine("远控桌面端日志  版本 " + AppVersion + "  " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine("日志目录: " + pd);
+        if (files.Count == 0) sb.AppendLine("暂无日志文件。");
+        foreach (string f in files)
+        {
+            sb.AppendLine();
+            sb.AppendLine("===== " + f + " =====");
+            sb.AppendLine(ReadLogTail(f, 48000));
+        }
+        return sb.ToString();
+    }
+    void ShowLogsDialog()
+    {
+        using (var dlg = new Form())
+        {
+            dlg.HandleCreated += delegate { ApplyThemeTitleBar(dlg); };
+            dlg.Text = "运行日志"; dlg.BackColor = ThemeBg; dlg.Font = bodyFont;
+            dlg.ClientSize = new Size(S(760), S(560));
+            dlg.MinimizeBox = dlg.MaximizeBox = false; dlg.StartPosition = FormStartPosition.CenterParent;
+            var box = new TextBox
+            {
+                Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false,
+                Bounds = new Rectangle(S(20), S(20), S(720), S(478)),
+                BackColor = ThemeInput, ForeColor = ThemeText,
+                Font = new Font("Consolas", 9f), Text = CollectLogs()
+            };
+            dlg.Controls.Add(box);
+            var refresh = Btn(dlg, "刷新", 20, 512, 90, 34); StyleSecondary(refresh);
+            var copy = Btn(dlg, "复制", 120, 512, 90, 34); StyleSecondary(copy);
+            var folder = Btn(dlg, "打开日志目录", 220, 512, 130, 34); StyleSecondary(folder);
+            var close = Btn(dlg, "关闭", 650, 512, 90, 34); StylePrimary(close);
+            refresh.Click += delegate { box.Text = CollectLogs(); };
+            copy.Click += delegate { try { Clipboard.SetText(box.Text ?? ""); } catch (Exception) { } };
+            folder.Click += delegate
+            {
+                try { Directory.CreateDirectory(DesktopLogDir()); Process.Start("explorer.exe", DesktopLogDir()); } catch (Exception) { }
+            };
+            close.Click += delegate { dlg.Close(); };
+            dlg.ShowDialog(this);
+        }
+    }
     void ShowSettingsDialog()
     {
         bool serverChanged = false;
@@ -645,15 +739,18 @@ internal sealed class TrialForm : Form
             var serverTip = LabelAt(dlg, ServerConfig.StatusText() + "；保存服务器后会重启远控生效。", 20, 370, 340, 32);
             serverTip.ForeColor = ThemeSecondary; serverTip.Font = new Font("Microsoft YaHei UI", 8.5f);
 
-            var save = Btn(dlg, "保存", 20, 426, 110, 38); StylePrimary(save);
-            var cancel = Btn(dlg, "取消", 140, 426, 110, 38); StyleSecondary(cancel);
+            var save = Btn(dlg, "保存", 20, 426, 100, 38); StylePrimary(save);
+            var cancel = Btn(dlg, "取消", 128, 426, 100, 38); StyleSecondary(cancel);
+            var logBtn = Btn(dlg, "查看日志", 236, 426, 120, 38); StyleSecondary(logBtn);
+            logBtn.Click += delegate { ShowLogsDialog(); };
             save.Click += delegate {
                 try {
                     string newUrl = (urlBox.Text ?? "").Trim();
                     string newToken = (tokenBox.Text ?? "").Trim();
                     if (newUrl != (ServerConfig.SavedUrl ?? "") || newToken != (ServerConfig.SavedToken ?? "")) {
                         bool ok = newUrl.Length == 0 ? ServerConfig.Clear() : ServerConfig.Apply(newUrl, newToken);
-                        if (!ok) { MessageBox.Show(dlg, "服务器配置失败：" + ServerConfig.LastError, "设置"); return; }
+                        if (!ok) { WriteLog("server config failed: " + ServerConfig.LastError); MessageBox.Show(dlg, "服务器配置失败：" + ServerConfig.LastError, "设置"); return; }
+                        WriteLog("server config changed (invite=" + (newUrl.IndexOf("yk1.") == 0) + ")");
                         serverChanged = true;
                     }
                     bool wasDark = darkTheme;
@@ -665,7 +762,7 @@ internal sealed class TrialForm : Form
                     if (trayIcon != null) trayIcon.Visible = trayBox.Checked;
                     dlg.Close();
                     if (wantDark != wasDark) { darkTheme = wantDark; ApplyThemeLive(); }
-                } catch (Exception ex) { MessageBox.Show(dlg, "保存设置失败：" + ex.Message, "设置"); }
+                } catch (Exception ex) { WriteLog("settings failed: " + ex.Message); MessageBox.Show(dlg, "保存设置失败：" + ex.Message, "设置"); }
             };
             cancel.Click += delegate { dlg.Close(); };
             dlg.ShowDialog(this);

@@ -24,7 +24,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent / 'windows'
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.6'
+DEFAULT_VERSION = '2026.12.22.7'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 APP_FILES = [

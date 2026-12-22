@@ -10,7 +10,7 @@ Stage layout (installed to Program Files\\yuankong-server):
   RtcSystemService.exe      Windows service host (yuankong-server)
   install_server.ps1        config generation + service registration
   uninstall_server.ps1
-  show_access_token.py / show-access-token.bat
+  show_access_token.py / show-access-token.bat / show-logs.bat
   Caddyfile.example / README-server.txt
 
 Usage:
@@ -29,7 +29,7 @@ WIN_SRC = ROOT / 'spikes' / 'windows-client-lan'
 TOOLS = ROOT / 'tools'
 INST = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
-DEFAULT_VERSION = '2026.12.22.6'
+DEFAULT_VERSION = '2026.12.22.7'
 ISCC = Path(r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')
 
 
@@ -48,6 +48,7 @@ def build_stage(runtime_root: Path, stage: Path):
         SERVER / 'rtc_server_net.py': stage / 'rtc_server_net.py',
         SERVER / 'show_access_token.py': stage / 'show_access_token.py',
         SERVER / 'show-access-token.bat': stage / 'show-access-token.bat',
+        SERVER / 'show-logs.bat': stage / 'show-logs.bat',
         SERVER / 'install_server.ps1': stage / 'install_server.ps1',
         SERVER / 'uninstall_server.ps1': stage / 'uninstall_server.ps1',
         SERVER / 'Caddyfile.example': stage / 'Caddyfile.example',

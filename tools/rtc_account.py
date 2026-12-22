@@ -1,4 +1,4 @@
-"""Minimal account service for syncing remote-control connection history.
+"""Minimal account service for syncing remote desktop connection history.
 
 The server stores only:
   - a salted PBKDF2 password hash for login;

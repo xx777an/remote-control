@@ -151,6 +151,8 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
+        AppLog.init(this);
+        AppLog.i("app", "onCreate version=" + installedApp().versionName);
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         loadServerPrefs(prefs);
         showNetBar = prefs.getBoolean("show_netbar", true);
@@ -518,6 +520,10 @@ public final class MainActivity extends Activity {
         }
         String base = normalizeServerUrl(url);
         if (base.isEmpty()) { clearServerPrefs(p); return; }
+        String logUrl = base.replaceAll("(?i)(https?://)[^/@]+@", "$1");
+        String logHost = logUrl;
+        try { java.net.URL lu = new java.net.URL(logUrl); logHost = lu.getHost() + (lu.getPort() > 0 ? ":" + lu.getPort() : ""); } catch (Throwable ignored) {}
+        AppLog.i("server", "config start host=" + logHost + " invite=" + (inv != null) + " tlsPin=" + !tlsFp.isEmpty());
         HttpURLConnection c = (HttpURLConnection) new URL(base + "/rtc-config").openConnection();
         configureServerConnection(c, tlsFp);
         c.setConnectTimeout(8000); c.setReadTimeout(8000); c.setUseCaches(false);
@@ -550,7 +556,32 @@ public final class MainActivity extends Activity {
                     .putInt("srv_relay_port", port).putString("srv_gateway_fp", gwFp).putString("srv_tls_fp", tlsFp)
                     .putString("srv_update_android", o.optString("update_android", "").replaceAll("/+$", "")).apply();
             loadServerPrefs(p);
+            AppLog.i("server", "config saved base=" + base + " relay=" + host + ":" + port);
         } finally { c.disconnect(); }
+    }
+    void showLogDialog() {
+        String text = AppLog.readAll();
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextColor(C_TEXT);
+        tv.setTextSize(11);
+        tv.setTypeface(Typeface.MONOSPACE);
+        tv.setTextIsSelectable(true);
+        tv.setPadding(dp(14), dp(12), dp(14), dp(12));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.setBackgroundColor(C_CARD);
+        sv.addView(tv);
+        new AlertDialog.Builder(this)
+                .setTitle("运行日志")
+                .setView(sv)
+                .setPositiveButton("复制", (d, w) -> {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("yuankong-log", AppLog.readAll()));
+                    toast("日志已复制");
+                })
+                .setNeutralButton("清空", (d, w) -> { AppLog.clear(); toast("日志已清空"); })
+                .setNegativeButton("关闭", null)
+                .show();
     }
     void showSettingsDialog() {
         final FrameLayout ov = dialogOverlay();
@@ -600,6 +631,7 @@ public final class MainActivity extends Activity {
                     if (u.isEmpty()) clearServerPrefs(prefs); else saveServerConfig(prefs, u, tk);
                     ui.post(() -> { toast(u.isEmpty() ? "已清除服务器，当前为局域网模式" : "服务器配置已保存"); root.removeView(ov); recreate(); });
                 } catch (Exception ex) {
+                    AppLog.e("server", "config failed: " + ex.getClass().getSimpleName() + ": " + ex.getMessage());
                     ui.post(() -> srvTip.setText("配置失败：" + ex.getMessage()));
                 }
             }, "server-config").start();
@@ -610,6 +642,10 @@ public final class MainActivity extends Activity {
         TextView check=dialogButton("检查更新",C_ACCENT_SOFT,C_ACCENT);
         check.setOnClickListener(v->{root.removeView(ov);checkUpdate();});
         card.addView(check,lp(-1,44,0));
+        TextView logs=dialogButton("查看日志",C_ACCENT_SOFT,C_ACCENT);
+        logs.setOnClickListener(v->showLogDialog());
+        LinearLayout.LayoutParams logp = new LinearLayout.LayoutParams(-1, dp(44)); logp.setMargins(0, dp(8), 0, 0);
+        card.addView(logs, logp);
         TextView close = dialogButton("关闭", C_CHIP, C_DARK);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, dp(44));
         cp.setMargins(0, dp(10), 0, 0);
@@ -983,7 +1019,7 @@ public final class MainActivity extends Activity {
             if (h.length() > 0) h.setLength(h.length() - 1);
             clientCodecs = c.toString(); clientHdrCodecs = h.toString();
         } catch (Throwable ignored) { clientCodecs = "h264"; clientHdrCodecs = ""; }
-        Log.i("yuankong", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
+        AppLog.i("yuankong", "decoder caps codecs=" + clientCodecs + " hdr=" + (clientHdrCodecs.isEmpty() ? "-" : clientHdrCodecs));
     }
     boolean supports10bitDecode(android.media.MediaCodecInfo ci, String type) {
         try {
@@ -1972,7 +2008,7 @@ public final class MainActivity extends Activity {
                 sock.setSoTimeout(fitting?45000:25000);
                 writeLine(sock.getOutputStream(), "QUALITY " + tk + " " + out + " " + action);
                 result = new JSONObject(readLine(sock.getInputStream()));
-            } catch (Exception ex) { Log.w("yuankong", "quality: " + ex.getClass().getSimpleName()); }
+            } catch (Exception ex) { AppLog.w("yuankong", "quality: " + ex.getClass().getSimpleName()); }
             final JSONObject r = result;
             ui.post(() -> {
                 if (seq != qualitySeq || !connected || !tk.equals(token)) return;
@@ -2431,7 +2467,7 @@ public final class MainActivity extends Activity {
         if (!connected || token == null) return;
         if (!recovery.pending()) {
             recovery.begin(now46()); ui.postDelayed(deadlineCheck,60000);
-            Log.i("yuankong", "recovery started");
+            AppLog.i("yuankong", "recovery started");
         }
         dropLinks();
         int id = newNetwork ? recovery.reroute() : recovery.retry();
@@ -2499,7 +2535,7 @@ public final class MainActivity extends Activity {
     void frameReady(SSLSocket video,int id) {
         if (streamSocket != video || !recovery.ready(id,now46())) return;
         ui.removeCallbacks(deadlineCheck); connLabel.setVisibility(View.GONE);
-        Log.i("yuankong", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
+        AppLog.i("yuankong", "recovery frame ready " + (videoSource==null?"—":videoSource.label()));
         requestQuality("get");
         final SSLSocket owner=inputSocket;
         final String route=activeHost, code=activeCode;
@@ -2701,7 +2737,7 @@ public final class MainActivity extends Activity {
                 } else break;
             }
         } catch (Exception e) {
-            if (cursorSocket == s) Log.i("yuankong", "cursor ended " + e.getClass().getSimpleName());
+            if (cursorSocket == s) AppLog.i("yuankong", "cursor ended " + e.getClass().getSimpleName());
         } finally { closeQuietly(s); }
     }
     CursorShape finishShape(int[] px, int w, int ht, int hx, int hy, boolean outline) {
@@ -3243,7 +3279,7 @@ public final class MainActivity extends Activity {
                         promoted=true;
                         ui.post(()->{if(streamSocket==s && !source.stopped){
                             paths.put(route,source.path());
-                            Log.i("yuankong","video direct ready "+source.path());
+                            AppLog.i("yuankong","video direct ready "+source.path());
                         }});
                     }
                     drain.feed(packet,System.nanoTime());
@@ -3257,7 +3293,7 @@ public final class MainActivity extends Activity {
                     final String transport=source.label();
                     if(now-lastLog>=2000){
                         lastLog=now;
-                        Log.i("yuankong",String.format(java.util.Locale.US,
+                        AppLog.i("yuankong",String.format(java.util.Locale.US,
                             "video %s %s rx=%.1f out=%.1f render=%.1f skip=%d decode=%.1fms receiveToSurface=%s gap=%s recvGap=%s cap=%dms q=%dms rtt=%.1fms",
                             transport,codec,rx,v.out*1000.0/ms,shown,v.dropped,v.decode,v.age>0?Math.round(v.age)+"ms":"—",v.gap>0?Math.round(v.gap)+"ms":"—",v.agap>0?Math.round(v.agap)+"ms":"—",cms,qms,rttMs));
                     }
@@ -3269,7 +3305,7 @@ public final class MainActivity extends Activity {
                             if(relaySinceMs==0)relaySinceMs=recNow;
                             else if(recNow-relaySinceMs>=6000 && recNow-lastUdpRetryMs>=18000 && udpRecoverTries<2){
                                 udpRecoverTries++; lastUdpRetryMs=recNow; relaySinceMs=0;
-                                Log.i("yuankong","video udp recover try="+udpRecoverTries);
+                                AppLog.i("yuankong","video udp recover try="+udpRecoverTries);
                                 restartVideoStream();
                                 return;
                             }
@@ -3284,7 +3320,7 @@ public final class MainActivity extends Activity {
                     statT=now;received=0;bytes=cap=queue=0;
                 }
             }catch(Exception e){
-                if(streamSocket==s)Log.w("yuankong","decoder ended "+e.getClass().getSimpleName());
+                if(streamSocket==s)AppLog.w("yuankong","decoder ended "+e.getClass().getSimpleName());
             }finally{
                 if(drain!=null)drain.stop();
                 if(mc!=null){try{mc.stop();}catch(Exception ignored){}try{mc.release();}catch(Exception ignored){}}

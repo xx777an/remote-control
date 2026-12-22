@@ -34,5 +34,7 @@
 配置文件和数据位于 C:\ProgramData\yuankong-server，默认只允许 SYSTEM 和
 Administrators 访问。卸载默认保留该目录；--PurgeData 可彻底删除。
 日志：
+  以管理员运行安装目录下的 show-logs.bat 可直接查看最近安装日志和运行日志。
+  完整日志：
   C:\ProgramData\yuankong-server\install.log
   C:\ProgramData\yuankong-server\server-stdout.log

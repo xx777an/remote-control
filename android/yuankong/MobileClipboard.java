@@ -331,7 +331,7 @@ public final class MobileClipboard {
                             if (!sig.equals(ignoreMediaSig)) {
                                 boolean ok = sendLocalMedia(conn);
                                 conn.seen = null;
-                                android.util.Log.i("yuankong", "clipboard media sent ok=" + ok);
+                                AppLog.i("yuankong", "clipboard media sent ok=" + ok);
                             }
                         }
                         String text = localText();
@@ -340,7 +340,7 @@ public final class MobileClipboard {
                                 if (validText(text)) {
                                     conn.seen = text;
                                     conn.send(TEXT, text);
-                                    android.util.Log.i("yuankong", "clipboard sent " + text.length());
+                                    AppLog.i("yuankong", "clipboard sent " + text.length());
                                 }
                             }
                             if (SystemClock.elapsedRealtime() - conn.lastWrite >= 2000) conn.send(HEARTBEAT, null);
@@ -489,7 +489,7 @@ public final class MobileClipboard {
                 return false;
             } catch (Exception e) {
                 try { if (in != null) in.close(); } catch (Exception ignored) {}
-                android.util.Log.w("yuankong", "clipboard send media: " + e.getClass().getSimpleName());
+                AppLog.w("yuankong", "clipboard send media: " + e.getClass().getSimpleName());
                 return false;
             }
         }
@@ -516,7 +516,7 @@ public final class MobileClipboard {
                 ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (cm == null) return false;
                 cm.setPrimaryClip(ClipData.newPlainText("", text));
-                android.util.Log.i("yuankong", "clipboard applied " + text.length());
+                AppLog.i("yuankong", "clipboard applied " + text.length());
                 return true;
             } catch (RuntimeException e) {
                 return false;
@@ -561,7 +561,7 @@ public final class MobileClipboard {
                 }
                 cm.setPrimaryClip(clip);
                 ignoreMediaSig = clipboardSig();
-                android.util.Log.i("yuankong", "clipboard media applied " + uris.size());
+                AppLog.i("yuankong", "clipboard media applied " + uris.size());
                 return true;
             } catch (RuntimeException e) { return false; }
         }

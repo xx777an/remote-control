@@ -4,9 +4,9 @@
 
 | 安装包 | 作用 |
 | --- | --- |
-| `yuankong-desktop-setup-2026.12.22.6.exe` | Windows 10/11 客户端「远控桌面端」（主控面板 + 无人值守被控服务） |
-| `yuankong-mobile-0.83.apk` | Android 控制端「远控手机端」 |
-| `yuankong-server-setup-2026.12.22.6.exe` | 可选独立服务端「远控服务端」（目录 / 中继 / 账号 / HTTPS / 自动端口映射） |
+| `yuankong-desktop-setup-2026.12.22.7.exe` | Windows 10/11 客户端「远控桌面端」（主控面板 + 无人值守被控服务） |
+| `yuankong-mobile-0.84.apk` | Android 控制端「远控手机端」 |
+| `yuankong-server-setup-2026.12.22.7.exe` | 可选独立服务端「远控服务端」（目录 / 中继 / 账号 / HTTPS / 自动端口映射） |
 
 客户端安装包**不内置任何中心服务器地址、令牌或证书**。不配置服务器时是纯局域网工具；需要跨网络连接时，自己安装远控服务端，然后在远控桌面端或手机端「设置 → 自定义服务器」粘贴服务端生成的邀请码即可。邀请码包含服务器地址、访问令牌和自签名 HTTPS 证书指纹。
 
@@ -20,21 +20,21 @@
 
 ### 1. 远控桌面端（Windows）
 
-1. 运行 `yuankong-desktop-setup-2026.12.22.6.exe`（需要管理员权限），默认安装到 `C:\Program Files\yuankong`。
+1. 运行 `yuankong-desktop-setup-2026.12.22.7.exe`（需要管理员权限），默认安装到 `C:\Program Files\yuankong`。
 2. 安装程序安装 `yuankong-service` 系统服务并设置开机自启，放行必要的防火墙规则；卸载默认保留 `C:\ProgramData\yuankong` 中的设备身份和连接记录。
 3. 打开「远控桌面端」，面板显示本机设备码；可设置 6 位密码。同一局域网无需服务器即可互连。
 4. 跨网络：先安装远控服务端，打开远控桌面端「设置 → 自定义服务器」，粘贴服务端生成的局域网或远程邀请码（也支持手填地址 + 访问令牌），保存后自动重启生效。
 
 ### 2. 远控手机端（Android）
 
-1. 安装 `yuankong-mobile-0.83.apk`，应用名「远控手机端」。
+1. 安装 `yuankong-mobile-0.84.apk`，应用名「远控手机端」。
 2. 打开「设置 → 自定义服务器」，粘贴服务端生成的局域网 HTTPS 邀请码或远程邀请码，点击「保存服务器配置」。
 3. 未配置服务器时为局域网模式；配置后可在 Wi-Fi 或蜂窝网络下通过服务端目录/中继连接已配置的 Windows 被控端。
 4. 安装未知应用需要手动允许；安装包使用调试签名，未上架应用商店。
 
 ### 3. 远控服务端（可选，跨网络用）
 
-1. 在作为服务器的 Windows 电脑上运行 `yuankong-server-setup-2026.12.22.6.exe`，安装过程不需要填地址/域名，也不需要安装 Caddy/Nginx。
+1. 在作为服务器的 Windows 电脑上运行 `yuankong-server-setup-2026.12.22.7.exe`，安装过程不需要填地址/域名，也不需要安装 Caddy/Nginx。
 2. 安装程序自动检测局域网 IP 和公网 IP，生成该部署专属的访问令牌、目录/中继密钥、手机网关证书和自签名 HTTPS 证书，注册 `yuankong-server` 服务。
 3. 防火墙自动放行中继 `9450/tcp+udp`、HTTPS `9443/tcp`（公网/手机）和 `9085/tcp`（仅本地子网）。
 4. 如果服务器在支持 UPnP 的路由器后面，安装程序自动映射路由器的 `9443/tcp`、`9450/tcp`、`9450/udp` 并定期续期；如果路由器不支持 UPnP 或没有公网 IP（CGNAT），需要手工端口转发或改用云服务器/公网中继。
@@ -44,6 +44,16 @@
    - 局域网 HTTPS 邀请码（手机同一 Wi-Fi）
    - 远程邀请码（非局域网/手机）
 6. 把对应邀请码粘贴到桌面端或手机端设置即可；卸载默认保留配置和数据，彻底删除用 `uninstall_server.ps1 -PurgeData`。
+
+## 日志与排障
+
+三个安装包安装后都会写本地日志，不需要额外工具：
+
+- Windows 桌面端：打开「设置 → 查看日志」，可查看安装日志、后台服务日志和面板日志，支持刷新、复制、打开日志目录。日志文件在 `C:\ProgramData\yuankong\`（`desktop.log`、`install.log`、`service\*.log`）。
+- 远控服务端：安装目录运行 `show-logs.bat`，或直接查看 `C:\ProgramData\yuankong-server\install.log`、`server-stdout.log`；`connect-info.txt` 里也有连接信息。
+- 远控手机端：打开「设置 → 查看日志」，可查看并复制本机运行日志；日志文件位于应用私有目录 `files/yuankong.log`。
+
+反馈问题时请附上对应日志和版本号；日志中不包含访问令牌、密码或私钥。
 
 ## 部署场景
 

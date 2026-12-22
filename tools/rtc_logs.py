@@ -1,4 +1,4 @@
-"""Always-on diagnostic logs for the remote-control stack.
+"""Always-on diagnostic logs for the remote desktop stack.
 
 Logging is a product feature, not a debugging leftover: when a session shows an
 empty window or the pointer lands on the other display, the session is often gone
