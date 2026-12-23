@@ -91,7 +91,7 @@
   <section class="card">
     <h2>怎么使用</h2>
     <ol class="steps">
-      <li>在服务器上打开本页面（安装目录里的「管理后台.bat」）。本页面只监听服务器本机 127.0.0.1，客户端和外网都打不开。</li>
+      <li>在服务器上打开本页面（安装目录里的「管理后台.bat」）。本页面默认只监听服务器本机 127.0.0.1；需要外网查看时，通过带登录保护的 HTTPS 域名反向代理访问。</li>
       <li>在需要被控制的 Windows 电脑上安装「远控」，打开「设置 → 自定义服务器」，按下方对应情况粘贴邀请码并保存。保存后软件会自动重启并连上本服务器。</li>
       <li>在控制端电脑或手机上也打开「设置 → 自定义服务器」，粘贴同一台服务器的邀请码：同一 Wi-Fi 用局域网 HTTPS 邀请码，在外网用远程邀请码。</li>
       <li>双方都连上服务器后，在「控制其他设备」里输入对方的设备码和 6 位密码发起连接，不需要输入 IP。</li>
@@ -142,9 +142,9 @@
       <h2>已有设备</h2>
       <span id="deviceMeta" class="muted"></span>
     </div>
-    <p class="sub">设备连接到本服务器后会登记到这里；在线状态以最近 150 秒内是否登记判断，离线设备仍保留最近记录。</p>
+    <p class="sub">设备连接到本服务器后会登记到这里；设备名称取客户端电脑名，在线状态以最近 150 秒内是否登记判断，离线设备仍保留最近记录。</p>
     <table>
-      <thead><tr><th style="width:76px">状态</th><th style="width:170px">设备码</th><th>最近地址</th><th style="width:84px">端口</th><th style="width:190px">最近登记</th></tr></thead>
+      <thead><tr><th style="width:76px">状态</th><th style="width:160px">设备名称</th><th style="width:150px">设备码</th><th>最近地址</th><th style="width:84px">端口</th><th style="width:190px">最近登记</th></tr></thead>
       <tbody id="deviceBody"></tbody>
     </table>
   </section>
@@ -161,7 +161,7 @@
       <dt>管理后台</dt><dd id="infoAdmin"></dd>
     </dl>
   </section>
-  <footer>本页面由远控服务端在本机生成，仅 127.0.0.1 可访问，不会通过网络对外提供。</footer>
+  <footer>本页面由远控服务端在本机生成，默认仅 127.0.0.1 可访问；外网查看请使用带登录保护的 HTTPS 反向代理。</footer>
 </main>
 <script>
 (function () {
@@ -195,7 +195,7 @@
     if (!rows || !rows.length) {
       var tr = document.createElement('tr');
       var td = document.createElement('td');
-      td.colSpan = 5; td.className = 'empty-row';
+      td.colSpan = 6; td.className = 'empty-row';
       td.textContent = '还没有设备登记。客户端连接过本服务器后，这里会出现设备记录。';
       tr.appendChild(td); body.appendChild(tr);
       return;
@@ -207,11 +207,12 @@
       badge.className = 'badge ' + (row.online ? 'online' : 'offline');
       badge.textContent = row.online ? '在线' : '离线';
       status.appendChild(badge);
+      var name = document.createElement('td'); name.textContent = row.name || '—';
       var code = document.createElement('td'); code.className = 'code'; code.textContent = row.code || '';
       var addr = document.createElement('td'); addr.textContent = row.address || row.address6 || '—';
       var port = document.createElement('td'); port.textContent = row.port ? String(row.port) : '—';
       var seen = document.createElement('td'); seen.textContent = fmtTime(row.last_seen);
-      tr.appendChild(status); tr.appendChild(code); tr.appendChild(addr); tr.appendChild(port); tr.appendChild(seen);
+      tr.appendChild(status); tr.appendChild(name); tr.appendChild(code); tr.appendChild(addr); tr.appendChild(port); tr.appendChild(seen);
       body.appendChild(tr);
     });
   }

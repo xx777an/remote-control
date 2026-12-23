@@ -889,6 +889,14 @@ class NumericBackend(Backend):
 
     async def directory_loop(self, port, port6=None):
         payload = {'code': self.cfg.device_code, 'address': self.cfg.listen[0], 'port': int(port)}
+        try:
+            raw_name = getattr(self, 'device_name', None)
+            name = raw_name.decode('utf-8') if isinstance(raw_name, (bytes, bytearray)) else str(raw_name or '')
+            name = name.strip()
+            if name:
+                payload['name'] = name
+        except Exception:
+            pass
         if port6 and getattr(self.cfg, 'listen6', None):
             payload.update(address6=self.cfg.listen6, port6=int(port6))
         try:

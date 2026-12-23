@@ -12,7 +12,7 @@ TTL = 150.0
 AUTH_TOKEN = ''
 LOCK = threading.Lock()
 ENTRIES = {}  # code -> (address, port, address6, port6, mono_time)
-DEVICES = {}  # code -> {address, port, address6, port6, last_seen} (persisted for admin UI)
+DEVICES = {}  # code -> {name, address, port, address6, port6, last_seen} (persisted for admin UI)
 DEVICES_FILE = ''
 WAKE = {}  # code -> (mac, token)
 WAKE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wake-registry.json')
@@ -43,6 +43,20 @@ def _save_wake():
         pass
 
 
+def _clean_device_name(value):
+    if not isinstance(value, str):
+        return ''
+    try:
+        value = value.strip()
+        if not value or len(value.encode('utf-8')) > 96:
+            return ''
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+            return ''
+        return value
+    except (UnicodeError, ValueError):
+        return ''
+
+
 def _load_devices():
     if not DEVICES_FILE:
         return
@@ -70,6 +84,7 @@ def _load_devices():
                 else:
                     address6 = str(ipaddress.IPv6Address(address6))
             DEVICES[code] = {
+                'name': _clean_device_name(row.get('name')),
                 'address': str(ipaddress.ip_address(address)), 'port': port,
                 'address6': address6, 'port6': port6, 'last_seen': float(last_seen),
             }
@@ -262,6 +277,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {'error': 'bad length'})
             obj = json.loads(self.rfile.read(n).decode('utf-8'))
             code = obj.get('code')
+            name = _clean_device_name(obj.get('name'))
             address = obj.get('address')
             port = obj.get('port')
             address6 = obj.get('address6')
@@ -292,7 +308,7 @@ class Handler(BaseHTTPRequestHandler):
         with LOCK:
             ENTRIES[code] = (address, port, address6, port6, time.monotonic())
             DEVICES[code] = {
-                'address': address, 'port': port, 'address6': address6,
+                'name': name, 'address': address, 'port': port, 'address6': address6,
                 'port6': port6, 'last_seen': seen,
             }
             if len(DEVICES) > 512:
