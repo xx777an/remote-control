@@ -107,9 +107,10 @@ internal sealed class TrialForm : Form
     TrialHistory history;
     readonly string localCode;
     readonly bool offscreen, numeric;
-    internal const string AppVersion = "2026.12.23.10";
+    internal const string AppVersion = "2026.12.23.11";
     const string UpdateSignModulus = "st8WQx5EZxmCMlt/+62pU8CyUdVnjSNCv0JTmSQyYMw60UyhgLbRZaw2TB7/DrxAIu5sHWDxoFYbUkVnG4rbCGiObIO746azRn1Q9BelmB1xB/E0AlTClvTNWspUhrQ6TJ6BsYbc6RwPZenkbVGfZwYS9JF5y70DLoMds20n6Ku8g1vHTUOWifs6ZG455t5egi4iuKeVYFdE8l5xNtriQV6g0gUGEvr6ix90232biR8OsKNnYDrgRA2W64OpmejyKhyusyoqaSbnzxXjlL0EMiQMTGczPb8jc3R53q0SsxLbxx9rJHcoSooBBDvcmDoH0tH4KWLT5TDMaSJmsHA84w==";
     const string UpdateSignExponent = "AQAB";
+    const string GitHubReleasesLatest = "https://api.github.com/repos/xx777an/yuankong/releases/latest";
     bool updating, serviceChecking;
     Form updateWindow;
     ProgressBar updateProgress;
@@ -782,6 +783,8 @@ internal sealed class TrialForm : Form
     {
         var req = (HttpWebRequest)WebRequest.Create(url);
         req.Timeout = timeoutMs; req.ReadWriteTimeout = timeoutMs; req.Proxy = null;
+        req.UserAgent = "yuankong-desktop/" + AppVersion;
+        req.Accept = "application/vnd.github+json, application/json";
         using (var resp = (HttpWebResponse)req.GetResponse())
         using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
             return reader.ReadToEnd();
@@ -819,39 +822,34 @@ internal sealed class TrialForm : Form
     void CheckForUpdate()
     {
         if (updating) return;
-        string updateBase = ServerConfig.UpdateBase;
-        if (String.IsNullOrEmpty(updateBase)) {
-            string reason = ServerConfig.Configured ? "当前自定义服务器未提供在线更新。" : "局域网模式下不支持在线更新，请先在「设置」中配置自定义服务器。";
-            MessageBox.Show(this, reason, "检查更新");
-            return;
-        }
         updating = true;
         Status.Text = "正在检查更新…";
         var worker = new System.Threading.Thread(new System.Threading.ThreadStart(delegate {
-            string error = null, version = null, file = null, sha = null, notes = null, sig = null;
+            string error = null, latest = null;
             try {
-                string json = HttpGet(updateBase + "version.json", 8000);
-                version = JsonField(json, "version"); file = JsonField(json, "file");
-                sha = JsonField(json, "sha256"); notes = JsonField(json, "notes"); sig = JsonField(json, "signature");
-                if (string.IsNullOrEmpty(sig) || !VerifyUpdateSignature(version + "|" + file + "|" + sha, sig))
-                    throw new Exception("更新包签名校验失败");
+                try { ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol | (SecurityProtocolType)3072; } catch (Exception) { }
+                string json = HttpGet(GitHubReleasesLatest, 10000);
+                string tag = JsonField(json, "tag_name");
+                if (!string.IsNullOrEmpty(tag)) {
+                    latest = tag.Trim();
+                    if (latest.StartsWith("v", StringComparison.OrdinalIgnoreCase)) latest = latest.Substring(1);
+                }
+                if (string.IsNullOrEmpty(latest)) throw new Exception("GitHub 返回的内容无法识别");
             } catch (Exception e) { error = e.Message; }
             try {
                 BeginInvoke((MethodInvoker)delegate {
                     updating = false;
-                    if (error != null) { Status.Text = "检查更新失败"; MessageBox.Show(this, "无法连接更新服务器：" + error, "检查更新"); return; }
-                    if (version == null || file == null) { Status.Text = "检查更新失败"; MessageBox.Show(this, "更新服务器返回的内容无法识别。", "检查更新"); return; }
-                    if (CompareVersion(version, AppVersion) <= 0) {
+                    if (error != null) { Status.Text = "检查更新失败"; MessageBox.Show(this, "无法连接 GitHub 检查更新：" + error, "检查更新"); return; }
+                    if (CompareVersion(latest, AppVersion) <= 0) {
                         Status.Text = "已是最新版本 " + AppVersion;
                         MessageBox.Show(this, "当前已是最新版本（" + AppVersion + "）。", "检查更新");
                         return;
                     }
-                    string msg = "发现新版本 " + version + "（当前 " + AppVersion + "）。" + (string.IsNullOrEmpty(notes) ? "" : "\n\n" + notes) + "\n\n是否立即下载并更新？";
-                    if (MessageBox.Show(this, msg, "检查更新", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { Status.Text = "已取消更新"; return; }
-                    updating = true;
-                    ShowUpdateWindow(version);
-                    var dl = new System.Threading.Thread(new System.Threading.ThreadStart(delegate { DownloadAndApply(file, sha, version); }));
-                    dl.IsBackground = true; dl.Start();
+                    Status.Text = "发现新版本 " + latest;
+                    string msg = "发现新版本 " + latest + "（当前 " + AppVersion + "）。\n\n是否打开 GitHub 发布页查看并下载？";
+                    if (MessageBox.Show(this, msg, "检查更新", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes) {
+                        try { Process.Start(new ProcessStartInfo("https://github.com/xx777an/yuankong/releases/latest") { UseShellExecute = true }); } catch (Exception) { }
+                    }
                 });
             } catch (InvalidOperationException) { }
         }));
